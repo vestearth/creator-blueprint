@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "content_id": "003-mcp",
+  "title": "จากคำสั่งหนึ่งบรรทัด ไปถึงงานที่สร้างผ่าน MCP",
+  "duration": 34,
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "scenes": [
+    {"start":0,"end":4,"kind":"prompt","eyebrow":"หนึ่งคำสั่ง → หนึ่งการกระทำ","title":"AI สร้างงาน\nให้เราได้ยังไง?","caption":"เริ่มจากสิ่งที่เราอยากให้ทำ","claim_refs":["C-001","C-011"]},
+    {"start":4,"end":9,"kind":"discover","eyebrow":"01 / รู้จักเครื่องมือ","title":"มีเครื่องมือ\nอะไรให้ใช้?","caption":"Client ขอรายการ Tool จาก Server","claim_refs":["C-002","C-004"]},
+    {"start":9,"end":14,"kind":"select","eyebrow":"02 / เลือกและเตรียมข้อมูล","title":"Agent เลือก\nเครื่องมือสร้างงาน","caption":"Host คุม Tool และสิทธิ์ที่เปิดให้","claim_refs":["C-004","C-006","C-011"]},
+    {"start":14,"end":20,"kind":"call","eyebrow":"03 / ส่งคำขอ","title":"ส่งคำขอ\nผ่าน MCP","caption":"Server เรียกเครื่องมือในระบบงาน","claim_refs":["C-004","C-011"]},
+    {"start":20,"end":25,"kind":"execute","eyebrow":"04 / ระบบทำงาน","title":"งานใหม่\nปรากฏบนบอร์ด","caption":"ตัวอย่างจำลอง · ใช้ระบบและสิทธิ์ที่รองรับ","claim_refs":["C-001","C-002","C-004"]},
+    {"start":25,"end":29,"kind":"return","eyebrow":"05 / ส่งผลกลับ","title":"ผลกลับมา\nให้ Agent ตรวจ","caption":"Host นำผลกลับเข้า context","claim_refs":["C-005","C-011"]},
+    {"start":29,"end":34,"kind":"recap","eyebrow":"ตามเส้นทางของคำขอ","title":"เลือก → เรียก\n→ รับผล","caption":"MCP กำหนดรูปแบบการคุยระหว่างระบบ","claim_refs":["C-001","C-004","C-011","C-012"]}
+  ]
+}

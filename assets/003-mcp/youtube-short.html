@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><title>MCP · Short review</title>
+<style>
+@font-face{font-family:Thai;src:url('../../node_modules/@fontsource/noto-sans-thai/files/noto-sans-thai-thai-700-normal.woff2');font-weight:700}
+@font-face{font-family:Thai;src:url('../../node_modules/@fontsource/noto-sans-thai/files/noto-sans-thai-latin-700-normal.woff2');font-weight:700;unicode-range:U+0000-00FF}
+@font-face{font-family:Thai;src:url('../../node_modules/@fontsource/noto-sans-thai/files/noto-sans-thai-thai-400-normal.woff2');font-weight:400}
+@font-face{font-family:Thai;src:url('../../node_modules/@fontsource/noto-sans-thai/files/noto-sans-thai-latin-400-normal.woff2');font-weight:400;unicode-range:U+0000-00FF}
+@font-face{font-family:Mono;src:url('../../node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-700-normal.woff2');font-weight:700}
+:root{--canvas:#101923;--surface:#192631;--rule:#3a4b59;--ink:#eff6ee;--muted:#a5b5c3;--signal:#a3ef72;--warning:#f2bd72}
+*{box-sizing:border-box}body{margin:0;background:var(--canvas);color:var(--ink);font-family:Thai,sans-serif}#canvas{width:1080px;height:1920px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 25% 52%,#1c2c30 0,transparent 58%),var(--canvas)}
+.grid{position:absolute;inset:0;background-image:linear-gradient(#ffffff03 1px,transparent 1px),linear-gradient(90deg,#ffffff03 1px,transparent 1px);background-size:54px 54px}
+.mast{position:absolute;top:135px;left:88px;right:130px;display:flex;align-items:center;justify-content:space-between;font:700 29px Mono;letter-spacing:2px;color:var(--muted)}.mark{display:flex;gap:14px;align-items:center;color:var(--signal)}.mark i{height:22px;width:22px;display:block;background:var(--signal)}
+.eyebrow{position:absolute;top:242px;left:88px;right:130px;color:var(--signal);font-size:34px;font-weight:700;letter-spacing:1px}.title{position:absolute;top:307px;left:88px;right:122px;font-size:83px;line-height:1.28;font-weight:700;white-space:pre-line;letter-spacing:-2px;margin:0}.hook .title{font-size:106px;line-height:1.24}
+#visual{position:absolute;top:674px;left:88px;width:862px;height:590px}.hook #visual{top:790px;height:474px}.caption{position:absolute;top:1390px;left:88px;right:130px;font-size:45px;line-height:1.55;white-space:pre-line;border-top:2px solid var(--rule);padding-top:32px;color:var(--ink)}.footer{position:absolute;top:1660px;left:88px;right:130px;font:700 26px Mono;color:var(--muted);display:flex;justify-content:space-between}.progress{position:absolute;left:88px;right:130px;top:1728px;height:5px;background:var(--rule)}.progress i{display:block;height:100%;width:0;background:var(--signal)}
+.node{background:var(--surface);border:2px solid var(--rule);padding:28px 24px;text-align:center;border-radius:14px;font:700 37px Mono}.node small{display:block;font:400 30px Thai;color:var(--muted);margin-top:12px}.active{border-color:var(--signal);color:var(--signal);background:#213626}.arrow{color:var(--signal);font-size:56px;text-align:center}.row{display:flex;align-items:center;gap:16px}.row .node{flex:1}.host{border:2px dashed var(--rule);border-radius:20px;padding:35px 27px}.host-label{font:700 26px Mono;color:var(--muted);margin-bottom:24px}.host-note{font-size:34px;color:var(--muted);margin-top:25px;text-align:center}.large-mcp{font:700 178px Mono;color:var(--signal);text-align:center;letter-spacing:-6px}.definition{text-align:center;font-size:39px;color:var(--muted);line-height:1.5}.tools{display:grid;gap:20px}.tool{display:flex;align-items:center;justify-content:space-between;background:var(--surface);border:2px solid var(--rule);padding:23px 28px;border-radius:12px;font-size:41px}.tool b{font:700 28px Mono;color:var(--muted)}.tool.chosen{border-color:var(--signal);background:#213626;color:var(--signal)}.tool.chosen b{color:var(--signal)}.protocol{font:700 30px Mono;color:var(--signal);margin-bottom:24px}.note{font-size:29px;color:var(--muted);margin-top:24px}.request{padding:32px;border:2px solid var(--signal);border-radius:16px;background:var(--surface)}.request-label{font:700 30px Mono;color:var(--muted)}.math{font:700 109px Mono;letter-spacing:-3px;color:var(--signal);margin-top:25px}.call-stack{display:flex;justify-content:space-between;align-items:center;margin-top:34px}.call-stack .node{font-size:28px;padding:25px}.result-number{font:700 224px Mono;color:var(--signal);text-align:center;line-height:1.2}.result-label{text-align:center;font:700 28px Mono;color:var(--muted);margin-top:20px}.loop{display:flex;justify-content:center;align-items:center;gap:22px;margin-top:50px;font:700 32px Mono}.role{display:flex;gap:28px;border-bottom:2px solid var(--rule);align-items:baseline;padding:20px 0}.role b{font:700 38px Mono;width:210px;color:var(--signal)}.role span{font-size:44px}.roles .role:last-child{border:0}.entry{will-change:transform,opacity}.pill{font:700 27px Mono;background:var(--signal);color:#102018;padding:10px 18px;display:inline-block;border-radius:5px}
+</style></head><body><main id="canvas"><div class="grid"></div><header class="mast"><div class="mark"><i></i>TECH / FIELD NOTES</div><span>SYS.003</span></header><div class="eyebrow entry"></div><h1 class="title entry"></h1><section id="visual" class="entry"></section><div class="caption entry"></div><div class="footer"><span>MCP / TOOL CALL</span><span id="counter"></span></div><div class="progress"><i></i></div></main>
+<script>
+const model=__SHORT_DATA__;
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+let last=-1;
+function view(s,p){
+ const chosen=p>2.5;
+ if(s.kind==='hook')return `<div class="host"><div class="host-label">AI APPLICATION / HOST</div><div class="row"><div class="node">AGENT<small>เลือก</small></div><div class="arrow">→</div><div class="node active">MCP<small>เชื่อม</small></div><div class="arrow">→</div><div class="node">TOOL<small>ลงมือ</small></div></div><div class="host-note">หนึ่งคำขอ · หนึ่งผลลัพธ์</div></div>`;
+ if(s.kind==='bridge')return `<div class="large-mcp">MCP</div><div class="definition">Model Context Protocol</div><div style="height:48px"></div><div class="row"><div class="node">AI APP</div><div class="arrow">↔</div><div class="node active">SERVER<small>ข้อมูล + เครื่องมือ</small></div></div>`;
+ if(s.kind==='discover')return `<div class="protocol">tools/list</div><div class="tools"><div class="tool"><span>ค้นข้อมูล</span><b>SEARCH</b></div><div class="tool ${chosen?'chosen':''}"><span>คำนวณ</span><b>${chosen?'← SELECTED':'CALCULATE'}</b></div><div class="tool"><span>เรียก API</span><b>API CALL</b></div></div><div class="note">ตัวอย่างเชิงแนวคิด · ใช้ Tool ที่แอปเปิดให้</div>`;
+ if(s.kind==='call')return `<div class="protocol">tools/call</div><div class="request"><div class="request-label">CALCULATE / INPUT</div><div class="math">12 × 8</div></div><div class="call-stack"><div class="node">CLIENT</div><div class="arrow">→</div><div class="node ${p>2?'active':''}">SERVER</div><div class="arrow">→</div><div class="node ${p>4?'active':''}">TOOL</div></div><div class="note">ตัวอย่างเชิงแนวคิดของคำขอคำนวณ</div>`;
+ if(s.kind==='result')return `<div class="result-label">TOOL RESULT</div><div class="result-number">${p>.4?'96':'··'}</div><div class="loop"><span class="pill">RESULT</span><span>→</span><span>OBSERVE</span></div><div class="host-note">ตรวจผล → เลือกขั้นถัดไป</div>`;
+ return `<div class="roles"><div class="role"><b>AGENT</b><span>เลือกขั้นถัดไป</span></div><div class="role"><b>HOST</b><span>คุมขอบเขตและสิทธิ์</span></div><div class="role"><b>MCP</b><span>เชื่อมคำขอและผล</span></div><div class="role"><b>TOOL</b><span>ทำงานกับระบบจริง</span></div></div>`;
+}
+window.renderAt=function(t){
+ t=Math.max(0,Math.min(model.duration-.001,t));
+ let i=model.scenes.findIndex(s=>t>=s.start&&t<s.end);let s=model.scenes[i],p=t-s.start;
+ document.getElementById('canvas').className=s.kind;
+ document.querySelector('.eyebrow').textContent=s.eyebrow;
+ document.querySelector('.title').textContent=s.title;
+ document.querySelector('.caption').textContent=s.caption;
+ document.getElementById('visual').innerHTML=view(s,p);
+ document.getElementById('counter').textContent=`${String(i+1).padStart(2,'0')} / 06`;
+ document.querySelector('.progress i').style.width=`${t/model.duration*100}%`;
+ document.querySelectorAll('.entry').forEach((el,n)=>{const q=Math.max(0,Math.min(1,(p-n*.09)/.42));const e=1-Math.pow(1-q,3);el.style.opacity=e;el.style.transform=`translateY(${(1-e)*22}px)`});
+ // Move a small signal along the call route without changing the reading layout.
+ const a=document.querySelectorAll('.arrow');a.forEach((el,n)=>{el.style.opacity=.38+.62*Math.max(0,Math.sin(p*2.2-n))});
+ return {scene:i+1,time:t};
+};
+window.audit=function(){return {fonts:document.fonts.check('700 83px Thai','เครื่องมือ'),width:1080,height:1920,overflows:[...document.querySelectorAll('.title,.caption,.node,.tool,.role,.definition,.note')].filter(e=>e.scrollWidth>e.clientWidth+2||e.getBoundingClientRect().right>960||e.getBoundingClientRect().bottom>1640).map(e=>e.textContent)}};
+window.renderAt(1);
+if(!location.search.includes('export')){let start=performance.now();function tick(now){window.renderAt(((now-start)/1000)%model.duration);requestAnimationFrame(tick)}requestAnimationFrame(tick)}
+</script></body></html>

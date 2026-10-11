@@ -1,0 +1,44 @@
+[
+  {
+    "time": 3,
+    "fonts": true,
+    "width": 1080,
+    "height": 1920,
+    "overflows": []
+  },
+  {
+    "time": 8,
+    "fonts": true,
+    "width": 1080,
+    "height": 1920,
+    "overflows": []
+  },
+  {
+    "time": 14,
+    "fonts": true,
+    "width": 1080,
+    "height": 1920,
+    "overflows": []
+  },
+  {
+    "time": 23,
+    "fonts": true,
+    "width": 1080,
+    "height": 1920,
+    "overflows": []
+  },
+  {
+    "time": 31,
+    "fonts": true,
+    "width": 1080,
+    "height": 1920,
+    "overflows": []
+  },
+  {
+    "time": 38,
+    "fonts": true,
+    "width": 1080,
+    "height": 1920,
+    "overflows": []
+  }
+]

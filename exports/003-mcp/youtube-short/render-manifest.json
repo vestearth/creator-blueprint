@@ -1,0 +1,17 @@
+{
+  "content_id": "003-mcp",
+  "rendered_at": "2026-10-11T20:55:17.648Z",
+  "duration": 42,
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "render_fps": 15,
+  "inputs": {
+    "scenes": "de587cbb06d78a4971f554a6fd360993c93453f710eb1c99bed0b6e1cdd7a038",
+    "template": "c0c443b9685be115f698740035e484da8d506cccd9808c0fd72df1d20ca88dee",
+    "renderer": "44e1d97edf6537731eb3c858102212850688f50c3d30c2590a1c790180d211f7"
+  },
+  "video_sha256": "505548da7656f7aff0369fddb1eab67983204350eff54135867ac5612bb0c5d0",
+  "audio_basis": "Original procedural synthesis; no samples or narration",
+  "audio_gain": 4
+}

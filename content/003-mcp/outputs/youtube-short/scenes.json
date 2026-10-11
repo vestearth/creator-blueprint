@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "content_id": "003-mcp",
+  "title": "AI ไปใช้เครื่องมือได้ยังไง? รู้จัก MCP ใน 42 วินาที",
+  "duration": 42,
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "scenes": [
+    {"start":0,"end":5,"kind":"hook","eyebrow":"จากคำตอบ → ลงมือทำ","title":"AI ไปใช้\nเครื่องมือ\nได้ยังไง?","caption":"ตามหนึ่งคำขอ\nจาก Agent ไปถึงผลลัพธ์","claim_refs":["C-001","C-011"]},
+    {"start":5,"end":11,"kind":"bridge","eyebrow":"MODEL CONTEXT PROTOCOL","title":"MCP ช่วยให้\nระบบคุยกัน","caption":"มาตรฐานเปิดสำหรับเชื่อม\nแอป AI กับข้อมูลและเครื่องมือ","claim_refs":["C-001","C-002"]},
+    {"start":11,"end":20,"kind":"discover","eyebrow":"01 / รู้จักเครื่องมือ","title":"มี Tool อะไร\nให้ใช้บ้าง?","caption":"Server บอกความสามารถ\nHost เลือกเปิดให้ Agent เห็น","claim_refs":["C-002","C-004","C-006"]},
+    {"start":20,"end":28,"kind":"call","eyebrow":"02 / เรียกใช้งาน","title":"Agent เลือก Tool\nแล้วส่งข้อมูล","caption":"Client ส่งคำขอผ่าน MCP\nให้ Server เรียกเครื่องมือ","claim_refs":["C-004","C-011"]},
+    {"start":28,"end":35,"kind":"result","eyebrow":"03 / รับผลกลับ","title":"Tool ทำงาน\nผลกลับเข้า Loop","caption":"Host นำผลกลับให้ Agent\nตรวจและเลือกขั้นถัดไป","claim_refs":["C-005","C-011"]},
+    {"start":35,"end":42,"kind":"recap","eyebrow":"จำบทบาทให้ชัด","title":"ใครทำ\nหน้าที่อะไร?","caption":"ตอนต่อไป\nPermission / Approval อยู่ตรงไหน?","claim_refs":["C-002","C-006","C-011","C-012"]}
+  ]
+}

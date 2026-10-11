@@ -1,0 +1,17 @@
+{
+  "content_id": "002-ai-agent",
+  "variant": "motion",
+  "rendered_at": "2026-10-11T21:29:23.102Z",
+  "duration": 40,
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "render_fps": 15,
+  "inputs": {
+    "scenes": "d4880647b4960843ef7561b22801301fda22cea8705b85a062a4e953050e1adb",
+    "template": "9da787f7e3b8b518cbfdaee6254088a2e374fa5382740fa6db6ee195cf854868",
+    "renderer": "65630f967823fa4ec429022092bf8f5558cbd5731af2ead840e918b478b6f1ce"
+  },
+  "video_sha256": "727ae94b467eff078515da0d3e023a33870a7732614b03317483882754f1e98e",
+  "audio_basis": "Original procedural synthesis; no samples or narration"
+}

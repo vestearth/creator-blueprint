@@ -1,0 +1,40 @@
+schema_version: 1
+platform: youtube-short
+variant: motion
+state: reviewing
+title: "จากคำสั่งหนึ่งบรรทัด ไปถึงงานที่สร้างผ่าน MCP"
+render_data: scenes-motion.json
+direction: motion-direction.md
+export:
+  filename: 003-mcp-short-v2-motion.mp4
+  width: 1080
+  height: 1920
+  fps: 30
+  duration_seconds: 34
+  narration: none
+  audio: original-procedural-instrumental
+source_verification:
+  canonical_human_approval: "Earth / 2026-10-09"
+  ledger: ../../core/research.md
+  reference: "https://www.instagram.com/p/DeEDEpXMFN9/"
+  reference_role: "Motion storytelling only; no reference media reused."
+checks:
+  claim_mapping_complete: true
+  original_asset_basis_recorded: true
+  render_verified: true
+  text_bounds_checked: true
+  interaction_preview_checked: true
+  human_editorial_approval: true
+  human_reviewer: "Earth"
+  human_review_date: "2026-10-12"
+publication:
+  target_account: null
+  published_at: null
+  url: null
+notes:
+  - "Original simulated UI; create_task and TASK-104 are placeholders."
+  - "The MP4 depicts interaction; the browser review supports play/pause/seek."
+  - "All 510 sampled frame layouts passed font, text-bound and selected overlap checks."
+  - "MP4 fully decoded with FFmpeg; existing 13 repository tests passed."
+  - "Earth accepted the motion prototype 2026-10-12; narration absent, upload settings and disclosure review remain pending."
+  - "No new OpenArt generation or credits were used for this version."

@@ -1,0 +1,39 @@
+schema_version: 1
+platform: youtube-short
+variant: motion
+state: reviewing
+title: "AI Agent ตรวจแล้ววนแก้ยังไง?"
+render_data: scenes-motion.json
+direction: motion-direction.md
+script: script.md
+caption_file: caption.md
+export:
+  filename: 002-ai-agent-short-v2-motion.mp4
+  width: 1080
+  height: 1920
+  fps: 30
+  duration_seconds: 40
+  narration: none
+  audio: original-procedural-instrumental
+source_verification:
+  canonical_human_approval: "Earth / 2026-10-09"
+  freshness_checked: "2026-10-12 / Anthropic environmental feedback and stop conditions"
+  ledger: ../../core/research.md
+checks:
+  claim_mapping_complete: true
+  original_asset_basis_recorded: true
+  render_verified: true
+  text_bounds_checked: true
+  interaction_preview_checked: true
+  human_editorial_approval: false
+publication:
+  target_account: null
+  published_at: null
+  url: null
+notes:
+  - "Simulated search, report, sources, and check; no live tools called."
+  - "Source-count check does not establish source quality or factual accuracy."
+  - "No narration. Final human review and upload disclosure decision are pending."
+  - "Companion to 003-mcp: Agent controls the work loop; MCP connects tools and data."
+  - "No OpenArt credits spent."
+  - "QA 2026-10-12: all 600 sampled frame layouts passed; full MP4 decode and render source hashes verified."

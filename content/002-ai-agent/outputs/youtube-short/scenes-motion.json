@@ -1,0 +1,15 @@
+{
+  "schema_version":1,"content_id":"002-ai-agent",
+  "title":"AI Agent ตรวจแล้ววนแก้ยังไง?",
+  "duration":40,"width":1080,"height":1920,"fps":30,
+  "scenes":[
+    {"start":0,"end":4,"kind":"goal","eyebrow":"จากคำสั่ง → งานที่ตรวจได้","title":"AI Agent\nเดินงานยังไง?","caption":"ตามหนึ่งเป้าหมาย ผ่านวงจรการทำงาน","claim_refs":["C-002","C-010","C-011"]},
+    {"start":4,"end":9,"kind":"decide","eyebrow":"01 / เลือกขั้นถัดไป","title":"เริ่มจาก\nสิ่งที่ต้องหา","caption":"Agent เลือกขั้นตอนภายใต้ขอบเขตของระบบ","claim_refs":["C-002","C-005","C-011"]},
+    {"start":9,"end":14,"kind":"act","eyebrow":"02 / ลงมือด้วยเครื่องมือ","title":"เรียก Tool\nแล้วรับผลจริง","caption":"ผลจาก Tool ใช้ประเมินความคืบหน้า","claim_refs":["C-005","C-011"]},
+    {"start":14,"end":18,"kind":"draft","eyebrow":"03 / เก็บความคืบหน้า","title":"มีร่างแล้ว\nแต่งานเสร็จหรือยัง?","caption":"State เก็บว่างานถึงไหน และมีข้อมูลอะไร","claim_refs":["C-004","C-010","C-011"]},
+    {"start":18,"end":24,"kind":"verify","eyebrow":"04 / ตรวจตามเงื่อนไข","title":"ตรวจพบว่า\nยังขาด 1 แหล่ง","caption":"ตรวจแล้วพบปัญหา → เลือกขั้นถัดไปใหม่","claim_refs":["C-005","C-011","C-012"]},
+    {"start":24,"end":30,"kind":"retry","eyebrow":"05 / วนแก้จากผลตรวจ","title":"ค้นเพิ่ม\nแล้วแก้รายงาน","caption":"การทำต่อขึ้นกับผลของรอบก่อน","claim_refs":["C-005","C-007","C-011"]},
+    {"start":30,"end":35,"kind":"recheck","eyebrow":"06 / ตรวจซ้ำ","title":"ครบเงื่อนไข\nพร้อมส่งให้คนตรวจ","caption":"ตรวจจำนวนแหล่งผ่าน ≠ รับรองเนื้อหาทั้งหมด","claim_refs":["C-005","C-011","C-012"]},
+    {"start":35,"end":40,"kind":"stop","eyebrow":"สองตอนที่ต่อกัน","title":"Agent คุม Loop\nMCP เชื่อม Tool","caption":"Prompt กำหนดทิศ · Loop พางานเดินต่อ","claim_refs":["C-008","C-009","C-010"]}
+  ]
+}

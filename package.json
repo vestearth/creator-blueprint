@@ -2,6 +2,8 @@
   "name": "creator-blueprint",
   "private": true,
   "scripts": {
+    "package:short-review": "node tools/package-short-review.mjs",
+    "render:short": "node tools/render-short.mjs",
     "render:001": "node tools/render-001-video.mjs",
     "render:001:v1": "node tools/render-001-video-v1.mjs",
     "render:001:master": "node tools/render-001-master-v1.mjs",

@@ -1,0 +1,36 @@
+schema_version: 1
+platform: youtube-short
+state: reviewing
+title: "AI ไปใช้เครื่องมือได้ยังไง? รู้จัก MCP ใน 42 วินาที"
+render_data: scenes.json
+script: script.md
+caption_file: caption.md
+export:
+  filename: 003-mcp-short-v1.mp4
+  width: 1080
+  height: 1920
+  fps: 30
+  duration_seconds: 42
+  audio: original-procedural-instrumental
+  narration: none
+source_verification:
+  canonical_human_approval: "Earth / 2026-10-09"
+  freshness_checked: "2026-10-12"
+  ledger: ../../core/research.md
+checks:
+  claim_mapping_complete: true
+  rights_basis_recorded: true
+  render_verified: true
+  phone_readability_checked: true
+  youtube_disclosure_review_complete: true
+  human_editorial_approval: false
+publication:
+  target_account: null
+  published_at: null
+  url: null
+notes:
+  - "Calculation is a conceptual illustration, not footage of a connected MCP tool."
+  - "OpenArt connected 2026-10-12; optional visual trial tracked in openart-trial.md. The v1 export uses original local diagrams."
+  - "Human approval of canonical MCP facts is reused; this video adaptation still needs editorial review."
+  - "Disclosure reviewed 2026-10-12: propose AI use = Yes because of AI-authored synthesized music; final upload decision remains with operator."
+  - "QA: six scenes reviewed at phone scale; fonts loaded; no text overflow; MP4 decode checked."
