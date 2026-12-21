@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="th"><meta charset="utf-8">
+<link rel="stylesheet" href="../switch-field-notes-v1/tokens.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:36px/1.43 var(--thai);color:var(--ink)}
+main{width:1080px;height:1440px;padding:76px;background:var(--paper);display:flex;flex-direction:column}
+header{display:flex;justify-content:space-between;color:var(--blue);font:700 29px var(--mono)}
+h1{font-size:64px;line-height:1.16;margin:51px 0 24px;letter-spacing:-1px}
+p{margin:0;color:#414e61;font-size:38px}
+article{flex:1;display:flex;justify-content:center;flex-direction:column;gap:20px;min-height:0}
+aside{font-size:35px;font-weight:bold;background:var(--blue);color:white;padding:23px 30px;border-radius:18px}
+footer{font-size:28px;margin-top:42px;padding-top:20px;border-top:2px solid #9da7b8}
+.cover{background:#101f3b;color:white}
+.cover header{color:#9dbaff}
+.cover h1{font-size:90px;margin-top:86px}
+.cover p{color:#f7cf88;font-size:46px;font-weight:bold}
+.cover aside{background:#eff4ff;color:#101f3b}
+.cover footer{color:#dbe6ff}
+svg{width:100%;display:block;overflow:visible}
+text{font:700 34px var(--thai);fill:var(--ink)}
+.row{border-radius:20px;background:var(--panel);display:flex;gap:28px;align-items:center;padding:27px 28px;font-size:34px}
+.row b{color:#1948cf;display:block;font-size:36px}
+.row svg{width:160px;flex:none}
+.fit .row{display:grid;grid-template-columns:185px 1fr}.fit svg{grid-row:1/3}.fit .row{row-gap:6px}.recap .row{min-height:137px}
+.recap .row b{width:178px;flex:none}
+.graph{background:var(--panel);padding:24px 30px;border-radius:20px}
+.graph b{font:700 32px var(--mono)}
+.graph span{float:right;font-size:30px}
+.bar{display:flex;align-items:center;gap:18px;margin-top:16px;font-size:33px;font-weight:bold}
+.track{width:520px;background:#e3e8f3;border-left:4px solid #142445}
+.track i{display:block;height:31px;background:#2457ff}
+.graph:nth-child(2) i{background:#cb6415}
+small{font-size:28px;color:#414e61}
+</style>
+<main></main>
+<script id="data" type="application/json">__CARD_DATA__</script>
+<script>
+const model=JSON.parse(document.querySelector('#data').textContent);
+const c=model.cards[Number(new URLSearchParams(location.search).get('card'))-1];
+const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('\n','<br>');
+const labels=c.items;
+const blue='#2457ff', orange='#ffb357', ink='#142445';
+const svg=(h,body,w=928)=>`<svg viewBox="0 0 ${w} ${h}">${body}</svg>`;
+function label(x,y,value,size=34,color=ink,anchor='middle'){
+  return `<text x="${x}" y="${y}" text-anchor="${anchor}" style="font-size:${size}px;fill:${color}">${esc(value)}</text>`;
+}
+function line(x,y,X,Y,color=ink,dash=''){
+  return `<path d="M${x} ${y} L${X} ${Y}" stroke="${color}" stroke-width="4" stroke-dasharray="${dash}"/>`;
+}
+function cap(x,y,w,h,color){
+  return `<g transform="translate(${x} ${y}) scale(${w/100} ${h/60})" stroke="${ink}" stroke-width="3" stroke-linejoin="round">
+    <path d="M12 5 Q14 0 20 0 H80 Q86 0 88 5 L99 52 Q100 60 93 60 H7 Q0 60 1 52Z" fill="${color}"/>
+    <path d="M12 6 L18 21 Q20 25 26 25 H74 Q80 25 82 21 L88 6" fill="white" fill-opacity=".35"/>
+    <path d="M4 49 H96 V56 H4Z" fill="${ink}" opacity=".16" stroke="none"/></g>`;
+}
+function board(x,y,height,low){
+  const color=low?orange:'#84aaff';
+  const top=y-height;
+  const h=low?38:66;
+  let keys='';
+  for(let i=0;i<5;i++){
+    const left=x+8+i*62, yy=top-i*6;
+    keys+=`<rect x="${left+12}" y="${yy+h-6}" width="34" height="30" fill="#8c9aad" stroke="${ink}" stroke-width="3"/>`+cap(left,yy,58,h,color);
+  }
+  return keys+`<path d="M${x} ${top+h+14} l323 -31 V${y-13} q0 11 -12 11 H${x+12} q-12 0 -12 -11Z" stroke="${ink}" stroke-width="4" fill="#becbdc"/>
+    <path d="M${x+12} ${y-19} h298" stroke="#71849e" stroke-width="10" stroke-linecap="round"/>`;
+}
+function compare(cover){
+  const y=420, heights=cover?[265,141]:c.heights.map(v=>v*8);
+  let body=line(0,y,928,y,cover?'#cfddff':ink);
+  heights.forEach((h,i)=>{
+    const x=110+461*i, color=cover?'#fff':ink;
+    body+=board(x,y,h,i===1)+label(x+155,497,labels[i],36,color);
+    body+=line(x-49,y,x-49,y-h,color)+line(x-66,y-h,x+20,y-h,color)+line(x-66,y,x-32,y,color);
+    if(!cover) body+=label(x-44,y-h-34,c.heights[i]+' '+labels[2],42,i?'#a1470c':blue,'start');
+  });
+  if(!cover)body+=label(464,473,labels[3],30);
+  return svg(550,body);
+}
+function mechanism(x,y,offset=0){
+  return `<g transform="translate(${x} ${y})" stroke="${ink}" stroke-width="5" stroke-linejoin="round">
+    <rect x="60" y="${offset}" width="80" height="150" rx="7" fill="${orange}"/>
+    <path d="M15 92 H185 L200 138 V240 H0 V138Z" fill="#ccd7e8"/>
+    <rect x="45" y="103" width="110" height="124" fill="white"/>
+    <path d="M100 ${126+offset} l-30 ${(95-offset)/5} 60 ${(95-offset)/5} -60 ${(95-offset)/5} 60 ${(95-offset)/5} -30 ${(95-offset)/5}" fill="none"/>
+    <rect x="50" y="104" width="100" height="${21+offset}" fill="${orange}"/>
+  </g>`;
+}
+function parts(){
+  const art=cap(66,14,258,119,'#84aaff')+mechanism(95,185)+board(32,643,137,true);
+  return svg(670,art+labels.map(([name,desc],i)=>{
+    const y=76+225*i;
+    return line(365,y,445,y,blue)+label(465,y+8,name,36,blue,'start')+
+      desc.split('\n').map((v,j)=>label(465,y+59+44*j,v,33,ink,'start')).join('');
+  }).join(''));
+}
+function stroke(){
+  let body='';
+  [0,40,80].forEach((offset,i)=>{
+    const x=48+314*i;
+    body+=label(x+100,54,labels[i],37)+mechanism(x,245,offset)+cap(x-25,155+offset,250,90,'#84aaff');
+  });
+  [155,195,235].forEach((y,i)=>{
+    const x=23+i*314;
+    body+=line(x,y,925,y,i===1?blue:ink,'9 9');
+  });
+  const distances=[462,776].map((end,i)=>{
+    const y=558+i*94;
+    const color=i?ink:blue;
+    return line(148,y,end,y,color)+line(148,y-12,148,y+12,color)+
+      line(end,y-12,end,y+12,color)+label((148+end)/2,y-12,labels[3+i],30,color);
+  });
+  return svg(680,body+line(10,490,918,490)+distances.join(''));
+}
+function distance(){
+  return labels.map(([name,type,length,tolerance])=>`<div class="graph"><span>${esc(type)}</span><b>${esc(name)}</b>
+    <div class="bar"><div class="track"><i style="width:${Number(length)/c.scale*100}%"></i></div>${Number(length).toFixed(1)} ${esc(tolerance)} ${esc(c.unit)}</div></div>`).join('')+`<small>${esc(c.legend)}</small>`;
+}
+function desk(){
+  return svg(590,`
+    <g stroke="${ink}" stroke-width="6" stroke-linejoin="round">
+      <path d="M125 490 V176 Q135 95 218 127 L267 169 L290 330 V490" fill="#83aaff"/>
+      <path d="M186 177 L237 376 Q244 414 284 409 L623 399 L714 407 Q743 422 756 391 L682 353 L618 338 L322 338 L268 161" fill="#ffce97"/>
+      <path d="M440 465 H920 V495 H440Z" fill="#d5ad7b"/>
+      <path d="M625 463 V413 L885 395 V463Z" fill="#a2b4ce"/>
+      <path d="M644 414 V397 H689 V409 M707 408 V391 H751 V405 M770 404 V388 H814 V400 M831 399 V384 H874 V396" fill="${orange}"/>
+    </g>`+line(190,66,190,124,blue)+label(190,48,labels[0])+
+    line(287,414,287,516,blue)+label(287,561,labels[1])+
+    line(582,212,582,338,blue)+label(602,187,labels[2])+
+    line(320,369,679,369,blue,'12 9'));
+}
+function rows(fit){
+  return labels.map(([name,body],i)=>{
+    const art=i?svg(270,cap(0,65,200,130,'#84aaff'),200):svg(270,mechanism(0,10),200);
+    return `<div class="row">${fit?art:''}<b>${esc(name)}</b><div>${esc(body)}</div></div>`;
+  }).join('');
+}
+const render={cover:()=>compare(true),height:()=>compare(false),parts,stroke,distance,desk,fit:()=>rows(true),recap:()=>rows(false)};
+const main=document.querySelector('main');
+main.className=c.template;
+main.innerHTML=`<header>${esc(c.eyebrow)}<span>${c.order}/${model.cards.length}</span></header>
+<h1>${esc(c.title)}</h1><p>${esc(c.lead)}</p><article>${render[c.template]()}</article>
+<aside>${esc(c.signal)}</aside><footer>${esc(c.footer)}</footer>`;
+</script></html>
