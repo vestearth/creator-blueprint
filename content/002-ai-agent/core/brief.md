@@ -65,6 +65,11 @@ developer แต่ยังไม่ชัดว่า AI Agent คืออะ
 
 ## Expected platform outputs
 
+ช่องทางปัจจุบันคือ X Article ให้ใช้ต้นฉบับนี้ร่างบทความใน `outputs/x-article/`
+และให้ผู้เขียนตรวจบทความก่อนโพสต์เอง
+
+### งานเดิมที่เก็บไว้อ้างอิง
+
 Canonical content ที่ไม่ผูกกับแพลตฟอร์ม และ Lemon8 carousel 10 ใบพร้อม caption,
 source notes, package metadata, visual plans และไฟล์ PNG 1080×1440 สำหรับ human review
 

@@ -1,7 +1,7 @@
 schema_version: 1
 platform: x-article
 status: adapter-v0
-purpose: "Adapt verified canonical content into a sourced X Article draft for human review and manual publishing."
+purpose: "Adapt verified AI topics, including AI in developer workflows, into sourced X Article drafts for human review and manual publishing."
 
 format:
   primary: article

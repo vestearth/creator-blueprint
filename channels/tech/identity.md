@@ -28,7 +28,9 @@ more effectively, or avoid a practical mistake.
 
 ## Format direction
 
-- Primary v0: evergreen Lemon8 carousel posts built from verified canonical content
+- Lemon8 covers keyboards only, with practical comparisons and visual guides.
+- X Articles cover AI and how people use it, including developer workflows.
+  AI may draft. The operator reviews, publishes and replies personally.
 - Presentation: diagram-led and mobile-readable, with real screenshots or product
   photos when factual detail requires them
 - Future adapters: YouTube, TikTok, Instagram Reels, blog, and podcast; these do

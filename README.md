@@ -14,14 +14,11 @@ It does **not** own reusable AI capabilities or durable cross-project knowledge:
 
 ## Version 0 scope
 
-Lemon8 carousel posts are the primary implementation target for v0. The core
-remains platform-independent so later targets can be added as adapters rather
-than forcing a rewrite.
+Choose the destination using the [Tech channel plan](channels/tech/content-pillars.md).
+Both formats start from a verified, platform-independent narrative.
 
-- Channel: Tech
-- Pillars: AI/developer workflow and mechanical keyboards
-- Primary format: Lemon8 carousel/card post
-- Pilot: `content/001-keyboard-layout/`
+- Lemon8 carousels cover keyboards only, including layout, switches and profiles.
+- X Articles cover AI, including agents, MCP and AI in developer workflows.
 - Deferred adapters: YouTube, TikTok, Instagram Reels, blog, podcast, and music
 
 Video is deferred, not removed. The existing YouTube experiment and render tools
@@ -32,7 +29,8 @@ remain as reference material, but they do not drive v0 complexity.
 ```text
 Idea → Canonical Content → Verification → Platform Adaptation → Production
                                       │
-                                      └── Lemon8 (primary v0)
+                                      ├── Keyboards → Lemon8 carousel
+                                      └── AI → X Article draft → Human review
 ```
 
 Every content item keeps this boundary:
@@ -56,7 +54,20 @@ content/<id>-<slug>/       State and artifacts for one content item
 assets/ and exports/       Existing production assets and generated exports
 ```
 
-## Start a Lemon8 content item
+## Draft an AI article for X
+
+1. Start with the item's verified core or use `templates/core/` for a new item.
+   Recheck changing facts and record sources before drafting.
+2. Follow [the X Article profile](platforms/x-article.yaml). Keep the draft and
+   images under `content/<id>-<slug>/outputs/x-article/`. Link material claims
+   to sources and record image usage rights.
+3. AI may draft only. The operator makes the final editorial decision, publishes
+   the article and handles replies. Each article needs its own review.
+
+The earlier Lemon8 packages for #002 AI Agent and #003 MCP are archived.
+Use their existing core directories when drafting for X.
+
+## Start a keyboard carousel for Lemon8
 
 1. Create `content/<id>-<slug>/core/` from `templates/core/`.
 2. Complete the brief, research, and platform-independent canonical narrative.

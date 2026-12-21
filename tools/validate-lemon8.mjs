@@ -25,7 +25,9 @@ if (result.errors.length) {
   process.exit(1);
 }
 
-if (result.state === "published") {
+if (result.state === "archived") {
+  console.log(`Archived Lemon8 package outside the publishing queue: ${label}`);
+} else if (result.state === "published") {
   console.log(`Lemon8 publication record is complete: ${label}`);
 } else if (result.state === "published-metadata-incomplete") {
   console.log(`Lemon8 post is published; metadata still outstanding for ${label}:`);

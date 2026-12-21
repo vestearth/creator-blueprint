@@ -1,7 +1,8 @@
 # Lemon8 Carousel Workflow v0
 
-Lemon8 is the primary v0 adapter. The stages through verification are platform-
-independent; Lemon8 decisions begin only at `/adapt`.
+Use this workflow for keyboards only. Follow [the channel plan](../channels/tech/content-pillars.md)
+for topic selection. AI topics go to [X Article](../platforms/x-article.yaml).
+Keep the narrative platform-independent through verification.
 
 ## States
 
@@ -13,6 +14,9 @@ idea → briefed → researching → core-draft → verified → adapting → de
                                                                                   ↓ metadata completed
                                                                                published
 ```
+
+`archived` keeps an earlier adaptation outside the publishing queue. Its
+approval and files remain available for reference. It has no scheduled upload.
 
 `published-metadata-incomplete` records that the upload happened but the
 publication record is not yet complete. It must transition to `published` before
