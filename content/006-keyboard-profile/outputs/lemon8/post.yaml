@@ -1,0 +1,18 @@
+schema_version: 1
+platform: lemon8
+state: ready-to-publish
+render_data: cards.json
+source:
+  brief: ../../core/brief.md
+  research: ../../core/research.md
+  core_script: ../../core/core-script.md
+  verification: ../../core/verification.md
+strategy:
+  angle: "เทียบระดับมือจากภาพด้านข้าง แล้วลองอ่านระยะกดจากสเปกจริง"
+  hook: "คีย์บอร์ด 75% สองรุ่นสูงต่างกันราว 15 มม."
+  card_count: 9
+  density: "หนึ่งคำถามต่อหน้า ใช้แผนภาพและกราฟประกอบ"
+  summary: "เทียบความสูง ระยะกด โต๊ะ และอะไหล่"
+  cta: "ชวนเล่าว่าอะไรสำคัญที่สุดเวลาเลือกคีย์บอร์ด"
+  caption_role: "ขยายตัวอย่างการอ่านสเปกและการพกพา"
+card_visual_plans: cards/

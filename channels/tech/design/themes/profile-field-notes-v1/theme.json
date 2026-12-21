@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "name": "profile-field-notes-v1",
+  "description": "Keyboard side views and travel comparisons",
+  "template": "lemon8-cards.html",
+  "canvas": {
+    "width": 1080,
+    "height": 1440
+  },
+  "model_fields": [],
+  "card_fields": [
+    "order",
+    "template",
+    "eyebrow",
+    "title",
+    "lead",
+    "items",
+    "signal",
+    "footer",
+    "claim_refs",
+    "asset_refs"
+  ],
+  "templates": {
+    "cover": [],
+    "height": [
+      "heights"
+    ],
+    "parts": [],
+    "stroke": [],
+    "distance": [
+      "scale",
+      "unit",
+      "legend"
+    ],
+    "desk": [],
+    "fit": [],
+    "recap": []
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "content_id": "006-keyboard-profile",
+  "theme": "profile-field-notes-v1",
+  "rendered_at": "2026-12-21T13:14:31.955Z",
+  "browser": "159.0.8154.108",
+  "inputs": {
+    "content/006-keyboard-profile/outputs/lemon8/cards.json": "a8bf34b0fcbb19059fd117994d2ac6ab77c3c99941ced36cc403ad66ed6cad0a",
+    "channels/tech/design/themes/profile-field-notes-v1/theme.json": "8028294c89c71487e5b4636dc72394a66327958a145f51ab1da89455d1472830",
+    "channels/tech/design/themes/profile-field-notes-v1/lemon8-cards.html": "441829e60b7b3694726e25252c460393f98535fe6995949b9fe56b92eb9874a9",
+    "channels/tech/design/themes/switch-field-notes-v1/tokens.css": "588c5c9e35d633e24f95d836006422b0ff2c939dfe9f6afc5b6038e405f62de3"
+  },
+  "outputs": {
+    "006-keyboard-profile-lemon8-01.png": "508ca31d0f13e0ffe84e949cc766bb618f0df312b2d26681476a0647b8acff24",
+    "006-keyboard-profile-lemon8-02.png": "e78aa1261d2db5452b20d7b664af2e5c4f69c11d012d3ad4e657cae30dbad962",
+    "006-keyboard-profile-lemon8-03.png": "6bc04855b7f994e18a3b1a888568fefb2e6c6f1cadfaa6397fb89dc866f92623",
+    "006-keyboard-profile-lemon8-04.png": "b61d8ef43a9fbcddf365def67d26a001df861762386b30896f1675a06aa8922e",
+    "006-keyboard-profile-lemon8-05.png": "42cf6f8ed898fad541344e4c8ed11ff6cf05778d6a9448b22fd36b9d32bf9246",
+    "006-keyboard-profile-lemon8-06.png": "1198a541b29f4eac888c5f1abef377de7b1043e218544b34c3ea423330e45685",
+    "006-keyboard-profile-lemon8-07.png": "e0c44da446fb90b40f9b0971c7707214a24dc5197b9fd416e76a9408304f2ec6",
+    "006-keyboard-profile-lemon8-08.png": "3cc4f7d47d4dba148ef7e50a8572425469475377531d8b53c17d2526997c18ac",
+    "006-keyboard-profile-lemon8-09.png": "27bf1254d1100a8ddf98c47042d37f9dd141fd72c75c32cf5c56940a176f50a2"
+  }
+}
