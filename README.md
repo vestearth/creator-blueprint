@@ -2,7 +2,9 @@
 
 `creator-blueprint` is the operating system for an AI-assisted, content-first
 creator workflow. It owns channel direction, production workflows, platform
-profiles, templates, and the working state of each content item.
+profiles, templates, and the working state of each content item. All work here
+is independent creator work, separate from company work, and must not use
+SparqLab internal data.
 
 It does **not** own reusable AI capabilities or durable cross-project knowledge:
 

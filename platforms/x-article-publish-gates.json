@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "platform": "x-article",
+  "states": [
+    "draft",
+    "packaged",
+    "ready-for-human-review",
+    "ready-to-publish",
+    "published",
+    "published-metadata-incomplete"
+  ],
+  "publish_required_checks": [
+    "verification_passed",
+    "phone_readability_checked",
+    "source_freshness_checked",
+    "rights_checked",
+    "disclosure_checked",
+    "promise_alignment_checked",
+    "rendered_assets_present",
+    "human_editorial_approval",
+    "sources_linked",
+    "facts_separated_from_opinion",
+    "no_internal_company_data",
+    "human_publish_approval"
+  ],
+  "publication_required_fields": [
+    "target_account",
+    "published_at",
+    "url",
+    "package_version"
+  ]
+}

@@ -1,5 +1,10 @@
 # Tech Channel Editorial Policy
 
+## Company boundary
+
+This channel is independent creator work. Do not use SparqLab internal data,
+internal documents, or unpublished company details.
+
 ## Originality
 
 Each content item must contain a recognizable editorial contribution: a useful model,

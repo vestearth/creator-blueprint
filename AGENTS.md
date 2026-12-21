@@ -3,7 +3,8 @@
 ## Ownership
 
 This repository owns creator workflow, channel configuration, templates, and
-per-content working state.
+per-content working state. All work in this repository is independent creator
+work, separate from company work.
 
 - Keep drafts, canonical narratives, platform adaptations, asset notes, and
   publishing metadata here.
@@ -11,6 +12,7 @@ per-content working state.
   repeated need is demonstrated.
 - Put validated, durable knowledge in the sibling `knowledge-base` repository.
 - Do not add creator work to `AI-office-agency`.
+- Do not use SparqLab internal data.
 
 ## Working principles
 
@@ -23,6 +25,11 @@ per-content working state.
 6. Prefer a small manual workflow before adding automation or dependencies.
 7. Keep one content item in one `content/<id>-<slug>/` directory.
 8. Promote lessons only after evidence from actual production or analytics.
+
+## X Content
+
+- AI may draft only. It must not post or reply on the operator's behalf.
+- Keep X article drafts and images under `content/<id>-<slug>/outputs/x-article/`.
 
 ## Required checks
 

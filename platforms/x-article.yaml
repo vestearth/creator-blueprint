@@ -1,0 +1,88 @@
+schema_version: 1
+platform: x-article
+status: adapter-v0
+purpose: "Adapt verified canonical content into a sourced X Article draft for human review and manual publishing."
+
+format:
+  primary: article
+  model: "article -> title, opening, body, optional images"
+  length_guidance: "Use the shortest length that fulfills the promise and keeps sourced claims intact."
+  image_orientation: "unspecified; verify current X Article media behavior before export."
+  aspect_ratio_assumption: "No locked canvas yet; record the observed crop before treating any ratio as a rule."
+
+cover:
+  goal: "Make the article promise legible from the title and first visible lines."
+  rules:
+    - "One promise, question, or tension; do not summarize the whole article."
+    - "The opening must make sense to a reader who does not know the author."
+    - "Do not imply a result the body does not deliver."
+
+body:
+  reading_pattern: "One idea per section, sequenced as a continuous explanation."
+  density: "Prefer a clear heading, one primary point, and the minimum supporting detail a stranger needs."
+  continuity: "Keep the same promise, claim labels, and source trail from title through close."
+  accessibility:
+    - "Check at phone size; X hides most of a long post behind Show more."
+    - "Do not place required meaning only in an image or a small caption."
+    - "Keep factual claims readable without opening every linked source first."
+
+caption:
+  style: "The feed post that points at the article should promise the same outcome as the article itself."
+  structure: [hook, compact_summary, caveat_or_source_context]
+
+cta:
+  behavior: "Invite a relevant reply or a saved re-read; avoid engagement bait. A human publishes and replies."
+
+hashtags:
+  strategy: "Do not treat hashtags as required. Recheck current X Article discovery behavior before publishing."
+  avoid: ["Unrelated trending tags", "Claims of guaranteed reach"]
+
+authenticity:
+  expectations:
+    - "Retain a recognizable human editorial angle."
+    - "Label uncertainty, examples, and experience-based recommendations."
+    - "Separate sourced facts from opinion."
+    - "Link sources for material claims."
+    - "Do not use SparqLab internal data."
+    - "Record the source or usage basis for every non-original asset."
+    - "AI may draft; a human publishes and replies."
+
+freshness_policy: "Volatile limits and UI behavior belong in a pre-publish check, not in framework architecture."
+
+drafting_hypotheses:
+  status: hypotheses
+  promotion: "Do not promote these items to durable rules until this account has evidence from actual production or analytics (AGENTS.md principle 8)."
+  source:
+    author: "Maxim Levoshin"
+    handle: "@MaximLevoshin"
+    title: "How to grow on X when nobody knows you exist"
+    url: "https://x.com/MaximLevoshin/status/2134111191274328459"
+    accessed: "2026-12-21"
+    note: "These notes summarize one author's public account of growing on X. They are drafting hypotheses for this channel, not verified platform rules, and they are not a license to copy the source article."
+  items:
+    - id: stranger-readable
+      hypothesis: "Draft so a stranger who does not know the author can understand the point without insider context."
+    - id: opening-is-the-article
+      hypothesis: "On a phone, most readers see only the first lines before Show more, so the opening has to carry the promise."
+    - id: opening-must-pay-off
+      hypothesis: "The next lines should deliver what the opening promised; a mismatched hook is treated as bait."
+    - id: reader-as-subject
+      hypothesis: "Frame the piece around a problem or choice the reader recognizes, except when the article is an introduction or a milestone."
+    - id: lived-detail-over-generic-opinion
+      hypothesis: "A specific lived detail or observed result is more distinctive than a generic opinion on a crowded topic."
+    - id: one-article-over-long-thread
+      hypothesis: "Prefer one complete article over a long numbered thread when the format allows it."
+    - id: spoken-voice
+      hypothesis: "Write closer to spoken explanation than to stiff announcement copy, then edit for accuracy."
+    - id: specific-numbers
+      hypothesis: "When a claim depends on a number, size, or date, include that detail and keep it checkable."
+    - id: answerable-close
+      hypothesis: "Close with a question a reader can answer from their own experience rather than a vague prompt."
+    - id: ai-drafts-human-publishes
+      hypothesis: "Use AI to find sources, test an opening, or argue with a draft; a human writes the final words, publishes, and replies."
+    - id: recheck-every-number
+      hypothesis: "Recheck every number and quoted claim before a human publishes; the published error would carry this account's name."
+    - id: skip-hashtags-until-tested
+      hypothesis: "Do not rely on hashtags for discovery until this account has its own evidence."
+    - id: algorithm-claims-are-volatile
+      hypothesis: "Treat published feed-ranking claims, time windows, and reach anecdotes as volatile and unverified for this account."
