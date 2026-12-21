@@ -1,7 +1,7 @@
 schema_version: 1
 platform: lemon8
 status: primary-v0
-purpose: "Adapt verified canonical content into useful, saveable carousel posts."
+purpose: "Create keyboard-only carousels from verified canonical content."
 
 format:
   primary: carousel

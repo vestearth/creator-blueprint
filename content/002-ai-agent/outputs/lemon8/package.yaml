@@ -1,6 +1,6 @@
 schema_version: 1
 platform: lemon8
-state: ready-to-publish
+state: archived
 render_data: cards.json
 title: "Prompt เก่งแค่ไหน ก็ยังไม่ใช่ AI Agent"
 cover_copy: "Prompt เก่งแค่ไหน ก็ยังไม่ใช่ AI Agent"
@@ -54,6 +54,7 @@ checks:
   rendered_assets_present: true
   human_editorial_approval: true
 review_notes:
+  - "Retained for reference after the channel decision to reserve Lemon8 for keyboards. AI topics now go to X Article for separate review."
   - "Evidence audit is complete; human verification decision is still required."
   - "All ten cards were rendered and visually checked at full size and as a sequence contact sheet."
   - "No realistic synthetic media is present; recheck Lemon8 disclosure requirements immediately before publishing."

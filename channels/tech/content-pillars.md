@@ -1,14 +1,18 @@
 # Tech Channel Content Pillars
 
-## Initial experiment
+## Where each topic belongs
 
-Use the first three posts to test demand rather than treating this mix as a
-permanent commitment.
+Choose the platform from the main question the reader wants answered.
 
-| Pillar | Initial weight | Example |
-| --- | ---: | --- |
-| AI and developer workflow | 60% | How AI fits into a real coding workflow |
-| Mechanical keyboards | 40% | Choosing a keyboard layout or switch type |
+| Platform | Topic | Example |
+| --- | --- | --- |
+| Lemon8 carousel | Keyboards only | Which layout, switch or profile suits our desk and typing habits? |
+| X Article | AI, including AI in developer workflows | When should we use an agent, and what does MCP connect? |
+
+For a mixed idea, follow the reader's decision. Choosing a keyboard for coding
+belongs on Lemon8. Evaluating an AI coding workflow belongs in an X Article.
+The previous 60/40 experiment is complete. Keep earlier Lemon8 AI packages as
+references and reuse their verified core for X drafts.
 
 ## Selection criteria
 

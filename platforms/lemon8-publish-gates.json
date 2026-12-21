@@ -3,6 +3,7 @@
   "platform": "lemon8",
   "states": [
     "draft",
+    "archived",
     "packaged",
     "ready-for-human-review",
     "ready-to-publish",

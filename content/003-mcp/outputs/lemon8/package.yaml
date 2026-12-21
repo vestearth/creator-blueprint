@@ -1,6 +1,6 @@
 schema_version: 1
 platform: lemon8
-state: ready-to-publish
+state: archived
 render_data: cards.json
 title: "Agent ใช้ Tool ได้ยังไง? รู้จัก MCP"
 cover_copy: "Agent ใช้ Tool ได้ยังไง?"
@@ -49,6 +49,7 @@ checks:
   rendered_assets_present: true
   human_editorial_approval: true
 review_notes:
+  - "Retained for reference after the channel decision to reserve Lemon8 for keyboards. AI topics now go to X Article for separate review."
   - "Evidence audit is complete; human verification decision is still required."
   - "Protocol claims target MCP specification 2026-07-28."
   - "All ten cards were rendered and visually checked at phone scale."

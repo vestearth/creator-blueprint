@@ -27,7 +27,8 @@ created: ""
 
 ## Expected platform outputs
 
-Describe the deliverable without putting platform-specific writing into the core.
+Choose the destination from `channels/tech/content-pillars.md`.
+Use Lemon8 for keyboards and X Article for AI. Keep platform copy in outputs.
 
 ## Rights-safe production approach
 

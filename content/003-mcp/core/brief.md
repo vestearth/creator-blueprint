@@ -69,6 +69,11 @@ follows: "002-ai-agent"
 
 ## Expected platform outputs
 
+ช่องทางปัจจุบันคือ X Article ให้ใช้ต้นฉบับนี้ร่างบทความใน `outputs/x-article/`
+และให้ผู้เขียนตรวจบทความก่อนโพสต์เอง
+
+### งานเดิมที่เก็บไว้อ้างอิง
+
 Canonical content และ Lemon8 carousel 10 ใบพร้อม caption, source notes, package metadata,
 visual plans และ PNG 1080×1440 สำหรับ human review
 

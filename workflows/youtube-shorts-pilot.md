@@ -1,7 +1,7 @@
 # YouTube Shorts pilot
 
-Status: `pilot-reference`. Explicitly requested 2026-10-12. Lemon8 remains the
-primary v0 adapter; this adds a small video experiment without changing the core.
+Status: `pilot-reference`. Explicitly requested 2026-10-12. This video experiment
+is separate from the [channel plan](../channels/tech/content-pillars.md).
 
 1. Choose canonical content with traceable claims and recorded human verification.
 2. Read channel identity and editorial policy. Recheck facts that need freshness.
