@@ -1,0 +1,66 @@
+schema_version: 1
+platform: x-article
+state: published
+title: "Agent ทำผิดซ้ำ อย่าแค่เติมคำห้าม - เปลี่ยนบทเรียนให้เป็นกฎที่เครื่องตรวจได้"
+draft_title: "agent ทำผิดซ้ำ อย่าแค่เติมคำห้าม: เปลี่ยนบทเรียนให้เป็นกฎที่เครื่องตรวจได้"
+draft_file: article-draft.md
+cover_image: cover.png
+inline_images:
+  - loops.png
+  - layers.png
+source:
+  brief: ../../core/brief.md
+  research: ../../core/research.md
+  core_script: ../../core/core-script.md
+  verification: ../../core/verification.md
+asset_manifest:
+  - id: A-001
+    asset: cover.png
+    use: "X Article top cover slot only"
+    source: "provided with the published article files"
+    usage_basis: not-recorded
+    observed_size: "2400x960"
+  - id: A-002
+    asset: loops.png
+    use: "Inline image in the published article draft"
+    source: "provided with the published article files"
+    usage_basis: not-recorded
+    observed_size: "2400x1350"
+  - id: A-003
+    asset: layers.png
+    use: "Inline image in the published article draft"
+    source: "provided with the published article files"
+    usage_basis: not-recorded
+    observed_size: "2400x1350"
+source_notes:
+  - "Full source ledger: ../../core/research.md"
+  - "Published sources section remains in article-draft.md"
+publication:
+  target_account: "@vestearth"
+  published_at: "2026-12-21T16:53:00+07:00"
+  url: "https://x.com/vestearth/status/2134950265950490948"
+  article_url: "https://x.com/i/article/2134948345194172416"
+  package_version: "x-article-007-2026-12-21"
+checks:
+  verification_passed: null
+  phone_readability_checked: null
+  source_freshness_checked: null
+  rights_checked: null
+  disclosure_checked: null
+  promise_alignment_checked: null
+  rendered_assets_present: null
+  human_editorial_approval: null
+  sources_linked: null
+  facts_separated_from_opinion: null
+  no_internal_company_data: null
+  human_publish_approval: null
+publication_notes:
+  - "Owner-provided publication record: published on X by @vestearth at 2026-12-21 16:53 Asia/Bangkok (UTC+7)."
+  - "Seconds were not provided; published_at uses 00 seconds at the given minute."
+  - "publication.url is the X post URL. publication.article_url is the X Article URL."
+  - "package.title is the published title from the publication record. The draft heading is kept verbatim in article-draft.md."
+  - "package_version was assigned when recording the already published article; no earlier package version was captured."
+  - "Feed-post caption text was not provided and is not recorded."
+  - "checks values are null because those publish checks were not recorded. null is not a pass."
+  - "The PNG files listed above are present in this package after recording. That observation is not a recorded pre-publish rendered_assets_present check."
+  - "article-draft.md is a verbatim copy of the supplied published draft, including the sources section."
