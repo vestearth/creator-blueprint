@@ -1,0 +1,68 @@
+schema_version: 1
+platform: x-article
+state: published
+title: "AI skill คืออะไร และไฟล์ SKILL.md มีอะไรบ้าง"
+draft_file: article-draft.md
+cover_image: cover.png
+inline_images:
+  - folder.png
+  - stages.png
+source:
+  brief: ../../core/brief.md
+  research: ../../core/research.md
+  core_script: ../../core/core-script.md
+  verification: ../../core/verification.md
+asset_manifest:
+  - id: A-001
+    asset: cover.png
+    use: "X Article top cover slot only"
+    source: "provided with the published article files"
+    usage_basis: not-recorded
+    observed_size: "2400x960"
+  - id: A-002
+    asset: folder.png
+    use: "Inline image in the published article draft"
+    source: "provided with the published article files"
+    usage_basis: not-recorded
+    observed_size: "2400x1350"
+  - id: A-003
+    asset: stages.png
+    use: "Inline image in the published article draft"
+    source: "provided with the published article files"
+    usage_basis: not-recorded
+    observed_size: "2400x1350"
+source_notes:
+  - "Full source ledger: ../../core/research.md"
+  - "Published sources section remains in article-draft.md"
+publication:
+  target_account: "@vestearth"
+  published_at: "2026-12-22T11:44:40+07:00"
+  url: "https://x.com/vestearth/status/2135235047053820072"
+  article_url: null
+  package_version: "x-article-008-2026-12-22"
+checks:
+  verification_passed: null
+  phone_readability_checked: null
+  source_freshness_checked: null
+  rights_checked: null
+  disclosure_checked: null
+  promise_alignment_checked: null
+  rendered_assets_present: null
+  human_editorial_approval: true
+  sources_linked: null
+  facts_separated_from_opinion: null
+  no_internal_company_data: null
+  human_publish_approval: true
+publication_notes:
+  - "Published on X by @vestearth. created_at from the X API is 2026-12-22T04:44:40.000Z, recorded as published_at 2026-12-22T11:44:40+07:00."
+  - "publication.url is the X post URL."
+  - "The post link expands to https://x.com/i/article/2133539449665679360, but the X API marked that URL status 404. publication.article_url is therefore null and unconfirmed. That expanded URL is not recorded as a verified article URL."
+  - "package_version was assigned when recording the already published article; no earlier package version was captured."
+  - "Feed-post caption text is only the article link. No separate caption was recorded."
+  - "Sichol approved this article on 2026-12-22, writing \"ผมอนุมัติบทความทั้งหมดไว้แล้ว\" and later \"ผมอนุมัติ\". Approval is not publication."
+  - "human_editorial_approval and human_publish_approval are true from that 2026-12-22 approval. The other checks remain null because they were not recorded. null is not a pass."
+  - "The PNG files listed above are present in this package after recording. That observation is not a recorded pre-publish rendered_assets_present check."
+  - "article-draft.md is a verbatim copy of the supplied local draft, including the sources section."
+  - "cover.png is recorded for the X Article top cover slot only. Inline images are folder.png then stages.png."
+  - "Published-vs-draft comparison: the X API returned an empty plain_text, so the full published body could not be compared. Title, opening preview, the my-skill/ code block, the five source links, and the three images match the local draft and images. The stored draft is the local draft, consistent with everything the API exposed, but the full published body text was not verified."
+  - "Metrics were not recorded."

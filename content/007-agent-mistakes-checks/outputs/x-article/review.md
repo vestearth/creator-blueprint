@@ -18,8 +18,9 @@ window. No analytics were provided with the publication record.
 
 ## Pre-publish checklist
 
-Required checks from `platforms/x-article-publish-gates.json`. None of these
-were recorded before publication.
+Required checks from `platforms/x-article-publish-gates.json`. The two human
+approvals were recorded afterwards from Sichol's approval on 2026-12-22. The
+other checks remain not-recorded.
 
 - [ ] verification_passed — not-recorded
 - [ ] phone_readability_checked — not-recorded
@@ -28,11 +29,11 @@ were recorded before publication.
 - [ ] disclosure_checked — not-recorded
 - [ ] promise_alignment_checked — not-recorded
 - [ ] rendered_assets_present — not-recorded
-- [ ] human_editorial_approval — not-recorded
+- [x] human_editorial_approval — approved by Sichol on 2026-12-22 ("ผมอนุมัติบทความทั้งหมดไว้แล้ว", "ผมอนุมัติ")
 - [ ] sources_linked — not-recorded
 - [ ] facts_separated_from_opinion — not-recorded
 - [ ] no_internal_company_data — not-recorded
-- [ ] human_publish_approval — not-recorded
+- [x] human_publish_approval — approved by Sichol on 2026-12-22 ("ผมอนุมัติบทความทั้งหมดไว้แล้ว", "ผมอนุมัติ")
 
 ## Post-publish record
 

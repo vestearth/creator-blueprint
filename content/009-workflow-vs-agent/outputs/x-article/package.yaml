@@ -1,0 +1,74 @@
+schema_version: 1
+platform: x-article
+state: published
+title: "workflow กับ agent ต่างกันอย่างไร และควรเริ่มจากแบบไหน"
+draft_file: article-draft.md
+feed_post_file: feed-post.md
+cover_image: cover.png
+inline_images:
+  - compare.png
+  - patterns.png
+source:
+  brief: ../../core/brief.md
+  research: ../../core/research.md
+  core_script: ../../core/core-script.md
+  verification: ../../core/verification.md
+asset_manifest:
+  - id: A-001
+    asset: cover.png
+    use: "X Article top cover slot only"
+    source: "provided with the published article files"
+    usage_basis: not-recorded
+    observed_size: "2400x960"
+  - id: A-002
+    asset: compare.png
+    use: "Inline image in the approved article draft stored with this package"
+    source: "provided with the published article files"
+    usage_basis: not-recorded
+    observed_size: "2400x1350"
+  - id: A-003
+    asset: patterns.png
+    use: "Inline image in the approved article draft stored with this package"
+    source: "provided with the published article files"
+    usage_basis: not-recorded
+    observed_size: "2400x1350"
+source_notes:
+  - "Full source ledger: ../../core/research.md"
+  - "Draft sources section remains in article-draft.md"
+publication:
+  target_account: "@vestearth"
+  published_at: "2026-12-23T17:15:36+07:00"
+  url: "https://x.com/vestearth/status/2135680718084943989"
+  article_url: null
+  published_title: "Workflow กับ Agent ต่างกันอย่างไร"
+  package_version: "x-article-009-2026-12-23"
+checks:
+  verification_passed: null
+  phone_readability_checked: null
+  source_freshness_checked: null
+  rights_checked: null
+  disclosure_checked: null
+  promise_alignment_checked: null
+  rendered_assets_present: null
+  human_editorial_approval: true
+  sources_linked: null
+  facts_separated_from_opinion: null
+  no_internal_company_data: null
+  human_publish_approval: true
+publication_notes:
+  - "Published on X by @vestearth. created_at from the X API is 2026-12-23T10:15:36.000Z, recorded as published_at 2026-12-23T17:15:36+07:00. An account check on 2026-12-24 found this publication."
+  - "publication.url is the X post URL."
+  - "The post link expands to https://x.com/i/article/2135235715168690176, but the X API marked that URL status 404. publication.article_url is therefore null and unconfirmed. That expanded URL is not recorded as a verified article URL."
+  - "The published title is \"Workflow กับ Agent ต่างกันอย่างไร\". The title field above is the draft title stored with this package."
+  - "Published-vs-draft comparison: the published title differs from the draft title. In the body, the draft paragraph starting \"คำว่า agent ถูกใช้เรียกหลายแบบ\" is not in the published text. Two published sentences drop the draft's opening \"บทความบอกว่า\". The closing heading is \"สรุปส่งท้าย\" in the published text and \"ปิดท้าย\" in the draft, and the published closing paragraph starts at \"ก่อนเลือกว่าจะใช้ workflow หรือ agent\" instead of the draft's \"ถ้ายังลังเลว่าควรเริ่มจาก workflow หรือ agent ให้เริ่มจาก workflow หรือพรอมป์ต์ง่าย ๆ ก่อน แล้วลองถามว่างานนี้...\". The other body text and the source match. article-draft.md was not changed and remains the approved Hook, Build, Payoff draft."
+  - "An account check on 2026-12-22 found this item not published on @vestearth."
+  - "Sichol approved this draft on 2026-12-22, writing \"ผมอนุมัติบทความทั้งหมดไว้แล้ว\" and later \"ผมอนุมัติ และบทความที่ Draft ไว้ด้วย\". Approval is not publication."
+  - "human_editorial_approval and human_publish_approval are true from that 2026-12-22 approval. The other checks remain null because they were not recorded. null is not a pass."
+  - "The PNG files listed above are present in this package after recording. That observation is not a recorded pre-publish rendered_assets_present check."
+  - "article-draft.md is the Hook, Build, Payoff revision of the earlier draft, including the sources section."
+  - "On 2026-12-22, article-draft.md was replaced with the Hook, Build, Payoff revision that Sichol reviewed in chat. Sichol replied \"โอเคครับ\" at 13:39 UTC+7 to the request to replace the earlier draft with that revision."
+  - "feed-post.md is the draft feed post for this X Article: the opening hook, a short summary, and the source names, following the caption structure in platforms/x-article.yaml. The published post text is only the article link, and no separate feed-post caption was found."
+  - "The [รูปปก: cover.png] marker was removed from the body of article-draft.md. cover.png remains the image for the X Article top cover slot only."
+  - "cover.png is recorded for the X Article top cover slot only. Inline images are compare.png then patterns.png."
+  - "package_version was assigned when recording the published article; the draft package version was x-article-009-draft-2026-12-22-hook-build-payoff."
+  - "Metrics were not recorded."
