@@ -1,0 +1,70 @@
+schema_version: 1
+platform: x-article
+state: ready-to-publish
+title: "ให้คนยังคุม AI agent ได้ เริ่มจากดูว่า agent ประกอบด้วยอะไร"
+draft_file: article-draft.md
+feed_post_file: feed-post.md
+cover_image: cover.png
+inline_images:
+  - parts.png
+  - control-three.png
+source:
+  brief: ../../core/brief.md
+  research: ../../core/research.md
+  core_script: ../../core/core-script.md
+  verification: ../../core/verification.md
+asset_manifest:
+  - id: A-001
+    asset: cover.png
+    use: "X Article top cover slot only"
+    source: "provided with the draft article files"
+    usage_basis: not-recorded
+    observed_size: "2400x960"
+  - id: A-002
+    asset: parts.png
+    use: "Inline image in the approved article draft"
+    source: "provided with the draft article files"
+    usage_basis: not-recorded
+    observed_size: "2400x1350"
+  - id: A-003
+    asset: control-three.png
+    use: "Inline image in the approved article draft"
+    source: "provided with the draft article files"
+    usage_basis: not-recorded
+    observed_size: "2400x1350"
+source_notes:
+  - "Full source ledger: ../../core/research.md"
+  - "Draft sources section remains in article-draft.md"
+publication:
+  target_account: "@vestearth"
+  published_at: null
+  url: null
+  article_url: null
+  package_version: "x-article-010-draft-2026-12-22-hook-build-payoff"
+checks:
+  verification_passed: null
+  phone_readability_checked: null
+  source_freshness_checked: null
+  rights_checked: null
+  disclosure_checked: null
+  promise_alignment_checked: null
+  rendered_assets_present: null
+  human_editorial_approval: true
+  sources_linked: null
+  facts_separated_from_opinion: null
+  no_internal_company_data: null
+  human_publish_approval: true
+publication_notes:
+  - "State ready-to-publish means approved but not published."
+  - "publication.target_account is the intended account. published_at, url, and article_url are null because this article is not published."
+  - "An account check on 2026-12-22 found this title not published on @vestearth."
+  - "Sichol approved this draft on 2026-12-22, writing \"ผมอนุมัติบทความทั้งหมดไว้แล้ว\" and later \"ผมอนุมัติ และบทความที่ Draft ไว้ด้วย\". Approval is not publication."
+  - "human_editorial_approval and human_publish_approval are true from that 2026-12-22 approval. The other checks remain null because they were not recorded. null is not a pass."
+  - "The PNG files listed above are present in this package after recording. That observation is not a recorded pre-publish rendered_assets_present check."
+  - "article-draft.md is the Hook, Build, Payoff revision of the earlier draft, including the sources section."
+  - "On 2026-12-22, article-draft.md was replaced with the Hook, Build, Payoff revision that Sichol reviewed in chat. Sichol replied \"โอเคครับ\" at 13:39 UTC+7 to the request to replace the earlier draft with that revision."
+  - "feed-post.md is the draft feed post for this X Article: the opening hook, a short summary, and the source names, following the caption structure in platforms/x-article.yaml. It is not published."
+  - "The [รูปปก: cover.png] marker was removed from the body of article-draft.md. cover.png remains the image for the X Article top cover slot only."
+  - "cover.png is recorded for the X Article top cover slot only. Inline images are parts.png then control-three.png. No other image was added."
+  - "package_version was assigned when recording the approved unpublished draft."
+  - "Metrics were not recorded."
