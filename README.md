@@ -107,9 +107,12 @@ Set `STUDIO_PORT` to change the port. Stop with Ctrl+C. Use a trusted checkout
 on a private machine. The server checks host and origin but has no user login.
 Other local processes can read the catalog. Do not proxy it onto a network.
 
-Use **Adjust glass** (the sliders icon on phones) to switch between Clear
-and Frosted. Clear starts at 4 px blur and 14% tint opacity. Both controls
-can go to zero in Clear. Frosted keeps the earlier 26 px and 60% defaults.
+Switch light themes in the header without leaving the selected item.
+[A · Crystal](http://127.0.0.1:4317/#a) starts with 3 px blur and 24% white tint.
+[B · Cream](http://127.0.0.1:4317/#b) uses 11 px blur and 40% warm tint.
+The first visit after this update opens A unless a theme link is used.
+Use **Adjust glass** (the sliders icon on phones) for fine tuning or to
+return to Clear dark or Frosted. Clear dark starts at 4 px blur and 14% tint opacity. Frosted keeps the earlier 26 px and 60% defaults.
 Each mode remembers its own values in this browser. Reset defaults affects
 only the selected mode. The system reduced transparency setting takes priority. The lounge photograph is an
 AI-generated Studio background served locally. It never enters content exports.

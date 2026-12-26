@@ -107,11 +107,33 @@ test(
     await send("Page.navigate", { url: base });
     await wait(() => evaluate('!!document.querySelector(".title")'));
     await shot("board");
+    await shot("light-a");
+    const headingColor = 'getComputedStyle(document.querySelector("h1")).color';
+    const lightInk = await evaluate(headingColor);
+    assert.equal(await evaluate("document.documentElement.dataset.glass"), "crystal");
+    await click('header [data-mode="cream"]');
+    assert.equal(await evaluate("document.documentElement.dataset.glass"), "cream");
+    assert.equal(await evaluate(headingColor), lightInk);
+    await shot("light-b");
+    await size(390, 844);
+    await shot("light-b-phone");
+    await click('header [data-mode="crystal"]');
+    await shot("light-a-phone");
+    for (const [suffix, name] of [
+      ["#b", "cream"],
+      ["#a", "crystal"],
+    ]) {
+      await send("Page.navigate", { url: base + "/" + suffix });
+      await wait(() => evaluate("document.documentElement.dataset.glass").then((value) => value === name));
+    }
+    await size(1440, 1000);
     await click("#adjust");
     await wait(() => evaluate('document.querySelector("#glass-settings").matches(":popover-open")'));
+    await click('[data-mode="clear"]');
     assert.equal(await evaluate("document.documentElement.dataset.glass"), "clear");
     await shot("clear-settings");
     await click('[data-mode="frosted"]');
+    assert.equal(lightInk, await evaluate(headingColor), "Light glass uses the same dark text as Frosted");
     await evaluate(`for (const [id, value] of [["blur", 14], ["opacity", 55]]) {
       const control = document.getElementById(id);
       control.value = value;

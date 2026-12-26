@@ -403,15 +403,22 @@ refresh();
 
 const settings = $("#glass-settings");
 const sliders = settings.querySelectorAll("input");
-const modes = settings.querySelectorAll("[data-mode]");
-const defaults = { clear: { blur: 4, opacity: 14 }, frosted: { blur: 26, opacity: 60 } };
+const modes = document.querySelectorAll("[data-mode]");
+const defaults = {
+  crystal: { blur: 3, opacity: 24 },
+  cream: { blur: 11, opacity: 40 },
+  clear: { blur: 4, opacity: 14 },
+  frosted: { blur: 26, opacity: 60 },
+};
 const preferences = structuredClone(defaults);
-let mode = "clear";
+const storageKey = (name) => (name === "frosted" ? "studio.glass." : "studio.glass." + name + ".");
+let mode = "crystal";
 try {
-  if (localStorage.getItem("studio.glass.mode") === "frosted") mode = "frosted";
+  const saved = localStorage.getItem("studio.glass.theme");
+  if (Object.hasOwn(defaults, saved)) mode = saved;
   for (const name of Object.keys(defaults)) {
     for (const { id } of sliders) {
-      const key = name === "clear" ? "studio.glass.clear." : "studio.glass.";
+      const key = storageKey(name);
       preferences[name][id] = localStorage.getItem(key + id) ?? defaults[name][id];
     }
   }
@@ -427,8 +434,8 @@ function applyGlass() {
     preferences[mode][control.id] = control.value;
   }
   try {
-    localStorage.setItem("studio.glass.mode", mode);
-    const key = mode === "clear" ? "studio.glass.clear." : "studio.glass.";
+    localStorage.setItem("studio.glass.theme", mode);
+    const key = storageKey(mode);
     for (const { id, value } of sliders) localStorage.setItem(key + id, value);
   } catch {
     /* Use in-memory values. */
@@ -439,13 +446,21 @@ function selectMode(name) {
   document.documentElement.dataset.glass = mode;
   for (const btn of modes) btn.setAttribute("aria-pressed", btn.dataset.mode === mode);
   for (const control of sliders) {
-    control.min = mode === "clear" ? 0 : control.id === "blur" ? 8 : 48;
+    control.min = mode !== "frosted" ? 0 : control.id === "blur" ? 8 : 48;
     control.defaultValue = defaults[mode][control.id];
     control.value = preferences[mode][control.id];
   }
   applyGlass();
 }
-for (const button of modes) button.onclick = () => selectMode(button.dataset.mode);
+for (const button of modes)
+  button.onclick = () => {
+    if (["#a", "#b"].includes(location.hash)) history.replaceState(null, "", location.pathname);
+    selectMode(button.dataset.mode);
+  };
 settings.oninput = applyGlass;
 settings.onreset = () => queueMicrotask(applyGlass);
-selectMode(mode);
+function openTheme() {
+  selectMode(location.hash === "#a" ? "crystal" : location.hash === "#b" ? "cream" : mode);
+}
+window.addEventListener("hashchange", openTheme);
+openTheme();
