@@ -1,6 +1,17 @@
 # Lemon8 editorial review — Content #004
 
-Status: `approved-for-publication`
+Status: `published`
+
+## Publication
+
+- Account: EarTh (`@sichol_korjitmate`)
+- Published title: คีย์บอร์ดว่าด้วย Switch แต่ละประเภทต่างกันยังไง
+- URL: `https://www.lemon8-app.com/@sichol_korjitmate/7721717717341930002?region=th`
+- Published at: `2026-12-21T18:44:34+07:00`
+- Local package version: `lemon8-switch-field-notes-v3-2026-10-09`
+
+Verified on 2026-12-26 using the public Lemon8 post and its publication timestamp, converted to Bangkok time.
+The cover identifies Keyboard Field Notes 004. The live caption adds an introduction before the switch color examples.
 
 ## Review focus
 
@@ -29,4 +40,4 @@ Validation: shared renderer completed all ten PNGs and render manifest; contact 
 
 vestearth explicitly stated “อนุมัติ final editorial” after receiving the review checklist for the ten-card sequence, color caveat, Red/Silver comparison, sound wording and caption. The approved package is lemon8-switch-field-notes-v3-2026-10-09; editorial content and rendered images are unchanged. Final upload preview (mobile readability, crop and applicable in-app disclosure prompts) is checked at actual posting. This records approval, not publication.
 
-Validation after approval: `npm run validate:lemon8 -- 004-keyboard-switch` passed all publish gates; package and post state moved to `ready-to-publish`. Publication URL and timestamp remain empty until manual posting.
+Validation after approval: `npm run validate:lemon8 -- 004-keyboard-switch` passed all publish gates; package and post state moved to `ready-to-publish`.

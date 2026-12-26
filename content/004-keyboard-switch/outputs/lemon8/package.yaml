@@ -1,6 +1,6 @@
 schema_version: 1
 platform: lemon8
-state: ready-to-publish
+state: published
 render_data: cards.json
 title: "Linear / Tactile / Clicky ต่างกันยังไง? เลือก Switch จากการใช้งาน ไม่ใช่แค่เสียง"
 cover_copy: "cards.json#cards[0].title"
@@ -33,10 +33,10 @@ source_notes:
   - "Full source ledger: ../../core/research.md"
   - "Card mapping: source-notes.md"
 publication:
-  target_account: ""
+  target_account: "@sichol_korjitmate"
   scheduled_at: null
-  published_at: null
-  url: null
+  published_at: "2026-12-21T18:44:34+07:00"
+  url: "https://www.lemon8-app.com/@sichol_korjitmate/7721717717341930002?region=th"
   package_version: "lemon8-switch-field-notes-v3-2026-10-09"
 checks:
   verification_passed: true
@@ -56,3 +56,6 @@ review_notes:
   - "No realistic synthetic media or third-party assets; disclosure check found no required media attribution in current draft."
   - "Official Lemon8 Singapore guidance recommends 3:4; verify crop in upload preview before posting."
   - "Final human editorial approved by vestearth in task conversation on 2026-10-09. Check crop/readability and applicable disclosure prompts in the actual upload preview before posting."
+publication_notes:
+  - "Confirmed on the public EarTh profile and post on 2026-12-26. Published title: คีย์บอร์ดว่าด้วย Switch แต่ละประเภทต่างกันยังไง"
+  - "The cover identifies Keyboard Field Notes 004. The live caption adds an introduction before the switch color examples."

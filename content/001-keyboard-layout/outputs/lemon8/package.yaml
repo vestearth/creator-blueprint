@@ -1,6 +1,6 @@
 schema_version: 1
 platform: lemon8
-state: published-metadata-incomplete
+state: published
 render_data: cards.json
 title: "Keyboard Layout เลือกยังไง? ดูปุ่มที่ใช้ ไม่ใช่แค่เปอร์เซ็นต์"
 cover_copy: "Keyboard Layout เลือกยังไง?"
@@ -48,10 +48,10 @@ source_notes:
   - "Full source ledger: ../../core/research.md"
   - "Card mapping: source-notes.md"
 publication:
-  target_account: ""
+  target_account: "@sichol_korjitmate"
   scheduled_at: null
-  published_at: "2026-09-21"
-  url: null
+  published_at: "2026-09-21T00:53:11+07:00"
+  url: "https://www.lemon8-app.com/@sichol_korjitmate/7687669637181440520?region=th"
   package_version: "lemon8-v0-2026-09-21"
 checks:
   verification_passed: true
@@ -65,5 +65,6 @@ checks:
   human_editorial_approval: true
 publication_notes:
   - "Owner confirmed upload to Lemon8 on 2026-09-21."
-  - "Post URL and target account were not captured during this session."
   - "Source freshness check remains unrecorded; retain as a process improvement."
+  - "Confirmed on the public EarTh profile and post on 2026-12-26. Published title: คีย์บอร์ดแต่ละแบบต่างกันอย่างไร"
+  - "The cover and layout sequence match this item. The live caption differs from the local draft."
