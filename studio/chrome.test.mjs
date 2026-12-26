@@ -28,7 +28,11 @@ test(
       ...fs.readdirSync(path.join(repo, "exports")).map((id) => "exports/" + id + "/lemon8"),
     ]) {
       const source = path.join(repo, dir);
-      if (fs.existsSync(source)) fs.cpSync(source, path.join(root, dir), { recursive: true });
+      if (fs.existsSync(source))
+        fs.cpSync(source, path.join(root, dir), {
+          recursive: true,
+          filter: (src) => path.basename(src) !== "activity.json",
+        });
     }
     const server = studio(root).listen(0, "127.0.0.1");
     await once(server, "listening");
@@ -285,6 +289,22 @@ test(
     await click("nav [data-view=history]");
     await visible(".record");
     assert.equal(await evaluate('document.querySelectorAll(".record").length'), 8);
+    async function alignedCards() {
+      await evaluate("document.fonts.ready.then(()=>true)");
+      const cards = await evaluate(`Array.from(document.querySelectorAll(".record"),el=>({
+        width:el.offsetWidth,height:el.offsetHeight,top:el.offsetTop,
+        actions:el.lastElementChild.getBoundingClientRect().bottom
+      }))`);
+      assert.ok(cards.length >= 4);
+      for (const [index, card] of cards.entries()) {
+        assert.ok(Math.abs(card.width - cards[0].width) <= 1, JSON.stringify(cards));
+        const first = cards[index - (index % 2)];
+        assert.equal(card.top, first.top);
+        assert.equal(card.height, first.height);
+        assert.ok(Math.abs(card.actions - first.actions) < 1);
+      }
+    }
+    await alignedCards();
     await shot("history");
     await size(390, 844);
     await shot("history-phone");
@@ -375,6 +395,8 @@ test(
     });
     await shot("performance-phone");
     await size(1440, 1000);
+    await alignedCards();
+    assert.ok(await evaluate('document.querySelector(".growth").offsetHeight <= 52'));
     await shot("performance");
     await click("nav [data-view=history]");
     await visible(".record");

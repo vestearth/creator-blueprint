@@ -1183,7 +1183,21 @@ dialog p {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 370px), 1fr));
   gap: 14px;
   margin-top: 20px;
-  align-items: start;
+  align-items: stretch;
+}
+.record {
+  margin: 0;
+  max-width: none;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.record > .pbar:last-child,
+.record > .growth {
+  margin-top: auto;
+}
+.record > .growth + .pbar {
+  margin-top: 0;
 }
 .record,
 .compare-posts {
@@ -1232,12 +1246,38 @@ dialog p {
   min-width: 0;
 }
 .growth {
-  padding: 14px;
-  margin: 14px 0;
-  border-radius: 16px;
+  padding: 8px 12px;
+  margin-bottom: 12px;
+  border-radius: 11px;
+  font-size: 13px;
+  line-height: 1.5;
   background: #ffffff40;
 }
-.growth svg {
+.metric-strip,
+.check-ins,
+.metric-strip strong {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.metric-strip {
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.metric-strip strong {
+  white-space: nowrap;
+}
+.check-ins {
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--gray);
+}
+.check-ins span {
+  white-space: nowrap;
+}
+.growth > svg {
   display: block;
   width: 100%;
   height: 100px;
@@ -1502,7 +1542,7 @@ nav .has-due::after {
   & .notice {
     background: #f59e0b14;
   }
-  & :is(.ok, .green, .growth svg) {
+  & :is(.ok, .green, .growth > svg) {
     color: #75e4c0;
   }
   & :is(.blue, .planner a, nav button:hover) {

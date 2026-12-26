@@ -15,7 +15,10 @@ function fixture(t) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "studio-fixture-"));
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
   for (const dir of ["content/" + id, "exports/" + id, "platforms", "channels/tech/design/themes"]) {
-    fs.cpSync(path.join(repo, dir), path.join(root, dir), { recursive: true });
+    fs.cpSync(path.join(repo, dir), path.join(root, dir), {
+      recursive: true,
+      filter: (src) => path.basename(src) !== "activity.json",
+    });
   }
   return root;
 }

@@ -213,6 +213,7 @@ export function planner({ main, esc, modal, label, go, lookup }) {
     async function save(kind) {
       if (dialog.dataset.busy) return;
       dialog.dataset.busy = "1";
+      box.querySelector("[role=alert]").textContent = "";
       try {
         const data = Object.fromEntries(new FormData(f));
         const body = {
@@ -313,10 +314,23 @@ export function planner({ main, esc, modal, label, go, lookup }) {
       82 - (72 * s.values[metric]) / max,
     ]);
     const names = book.metrics[item(p.owner).platform];
-    return `<div class="growth"><strong>${metric} · ${samples.at(-1)?.values[metric].toLocaleString() ?? "—"}</strong>
+    const checkIns = archived(item(p.owner))
+      ? ""
+      : [7, 30]
+          .map((n) => {
+            const due = dateKey(dueAt(p, n));
+            const status = pending(p, n)
+              ? `<time datetime="${due}">${due}</time>`
+              : '<span aria-label="Completed">✓</span>';
+            return `<span><b>Day ${n}</b> · ${status}</span>`;
+          })
+          .join("");
+    return `<div class="growth">
+    <div class="metric-strip"><strong>${metric === "Views" ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12Q12-4 22 12Q12 28 2 12Z"/><ellipse cx="12" cy="12" rx="3.5" ry="3.5"/></svg>' : ""}${metric} · ${samples.at(-1)?.values[metric].toLocaleString() ?? "—"}</strong>
+    <div class="check-ins">${checkIns}</div></div>
  ${points.length ? `<svg viewBox="0 0 320 92" role="img" aria-label="${metric} over time"><path d="M8 82H312" stroke="currentColor" opacity=".25"/><polyline fill="none" stroke="currentColor" stroke-width="2" points="${points.join(" ")}"/>${points.map(([x, y], j) => `<circle cx="${x}" cy="${y}" r="4" fill="currentColor"><title>${display(samples[j].at)} · ${samples[j].values[metric]}</title></circle>`).join("")}</svg><small>Posted → ${display(samples.at(-1).at)}</small>` : ""}
  ${p.samples.length ? `<details><summary>${p.samples.length} snapshots</summary>${p.samples.map((s) => `<p>${display(s.at)}<br>${names.map((k) => k + " " + (s.values[k] ?? "—")).join(" · ")}</p>`).join("")}</details>` : ""}
- ${archived(item(p.owner)) ? "" : `<p>${[7, 30].map((n) => "Day " + n + " · " + (pending(p, n) ? dateKey(dueAt(p, n)) : "✓")).join("　")}</p>`}</div>`;
+</div>`;
   }
   function navigate(action, ref) {
     const base = new Date(cursor);
