@@ -135,3 +135,120 @@ test("invalid manifest is flagged and can be regenerated", (t) => {
   assert.equal(row.renderable, true);
   assert.equal(row.canExport, false);
 });
+
+async function draftFixture(t) {
+  const root = fixture(t);
+  fs.cpSync(path.join(repo, "templates"), path.join(root, "templates"), { recursive: true });
+  const { get } = await api(t, root);
+  const origin = new URL((await get("/")).url).origin;
+  const write = (data, headers = {}) =>
+    fetch(origin + "/api/draft", {
+      method: "POST",
+      headers: { origin, "content-type": "application/json", "x-studio": "1", ...headers },
+      body: JSON.stringify(data),
+    });
+  const open = async (item) => (await get("/api/draft/" + item.id + "/" + item.platform)).json();
+  return { root, write, open, get };
+}
+const newX = { action: "create", title: "ทดสอบ AI", slug: "test-ai", platform: "x-article" };
+test("New content is unique and unapproved, and stale draft saves fail closed", async (t) => {
+  const { root, write, open } = await draftFixture(t);
+  const created = await (await write(newX)).json();
+  assert.deepEqual(created, { id: "007-test-ai", platform: "x-article" });
+  assert.equal((await write(newX)).status, 409);
+  const row = inspect(root, created.id, created.platform).row;
+  assert.equal(row.title, newX.title);
+  assert.equal(row.checks.human_editorial_approval, "Pending");
+  assert.equal(row.state, "draft");
+  assert.equal(row.status, "pending-human-review");
+  assert.equal(row.canExport, false);
+  const { revision } = await open(created);
+  const update = { ...created, action: "save", revision, file: "article-draft.md", text: "บทความ" };
+  assert.equal((await write(update)).status, 200);
+  assert.equal((await write({ ...update, text: "stale" })).status, 409);
+  assert.equal((await open(created)).docs[update.file], "บทความ");
+  const current = await open(created);
+  const pkg = path.join(root, "content", created.id, "outputs/x-article/package.yaml");
+  fs.appendFileSync(pkg, "\n# external edit\n");
+  assert.equal((await write({ ...update, revision: current.revision })).status, 409);
+});
+test("Draft endpoint rejects invalid origin, path and metadata writes, including linked targets", async (t) => {
+  const { write, open, root } = await draftFixture(t);
+  for (const headers of [
+    { origin: "https://invalid.example" },
+    { "x-studio": "0" },
+    { "sec-fetch-site": "cross-site" },
+  ])
+    assert.equal((await write(newX, headers)).status, 403);
+  for (const extra of [
+    { slug: "../../test" },
+    { title: "title\nstate: published" },
+    { platform: "../core" },
+    { title: "" },
+  ])
+    assert.equal((await write({ ...newX, ...extra })).status, 400);
+  const created = await (await write(newX)).json();
+  const { revision } = await open(created);
+  const update = { ...created, action: "save", revision, text: "replace" };
+  for (const file of ["package.yaml", "review.md", "../../core/verification.md", "cards.json"])
+    assert.equal((await write({ ...update, file })).status, 400);
+  const base = path.join(root, "content", created.id, "outputs/x-article");
+  const target = path.join(base, "feed-post.md");
+  const pkg = path.join(base, "package.yaml");
+  const before = fs.readFileSync(pkg);
+  fs.unlinkSync(target);
+  fs.symlinkSync(pkg, target);
+  const blocked = await write({ ...update, file: "feed-post.md" });
+  assert.ok(!blocked.ok);
+  assert.deepEqual(fs.readFileSync(pkg), before);
+});
+test("Approved originals are protected and copies start with fresh checks", async (t) => {
+  const { write, open, get, root } = await draftFixture(t);
+  const original = { id, platform: "lemon8" };
+  const { revision, docs, editable } = await open(original);
+  assert.equal(editable, false);
+  const edit = { ...original, file: "caption.md", revision, action: "save", text: "changed" };
+  assert.equal((await write(edit)).status, 403);
+  const copy = await write({
+    ...edit,
+    action: "copy",
+    slug: "new-profile",
+    title: "Revision",
+    cards: JSON.parse(docs["cards.json"]).cards.map(() => ({})),
+  });
+  assert.equal(copy.status, 200);
+  const created = await copy.json();
+  const draft = await open(created);
+  assert.equal(draft.editable, true);
+  assert.equal(draft.docs["caption.md"], "changed");
+  assert.equal((await open(original)).revision, revision);
+  const model = JSON.parse(draft.docs["cards.json"]);
+  assert.equal(model.content_id, created.id);
+  assert.deepEqual(model.cards[0].asset_refs, []);
+  const pkg = path.join(root, out, "package.yaml");
+  fs.writeFileSync(pkg, fs.readFileSync(pkg, "utf8").replace("ready-to-publish", "archived"));
+  assert.equal((await get("/api/draft/" + id + "/lemon8")).status, 403);
+  assert.equal((await write(edit)).status, 403);
+});
+test("Card writes allow just text and keep pending gates and render metadata intact", async (t) => {
+  const { write, open, root } = await draftFixture(t);
+  const item = await (await write({ ...newX, platform: "lemon8", slug: "compact" })).json();
+  const { revision } = await open(item);
+  const edit = { ...item, revision, action: "save", file: "cards.json" };
+  for (const card of [
+    { order: 9 },
+    { assets: ["../outside"] },
+    { claim_refs: ["fake"] },
+    { title: "<script>" },
+  ])
+    assert.equal((await write({ ...edit, cards: [card] })).status, 400);
+  assert.equal(
+    (await write({ ...edit, cards: [{ title: "New title" }, { title: "Second card" }] })).status,
+    200,
+  );
+  const row = inspect(root, item.id, item.platform).row;
+  assert.equal(row.canExport, false);
+  assert.equal(row.draftCards[1].order, 2);
+  assert.equal(row.draftCards[0].title, "New title");
+  assert.equal(row.checks.human_editorial_approval, "Pending");
+});

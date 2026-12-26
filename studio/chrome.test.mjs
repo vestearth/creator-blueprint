@@ -17,7 +17,11 @@ test(
     t.after(() => fs.rmSync(root, { recursive: true, force: true }));
     const repo = path.resolve(import.meta.dirname, "..");
     for (const dir of [
-      "content",
+      "templates",
+      ...fs
+        .readdirSync(path.join(repo, "content"))
+        .filter((id) => /^0(0[1-9]|10)-/.test(id))
+        .map((id) => "content/" + id),
       "channels/tech/design/themes",
       "platforms",
       "assets/001-keyboard-layout",
@@ -238,5 +242,138 @@ test(
     assert.ok(
       await evaluate('document.body.innerText.includes("<img id=") && !document.querySelector("#unsafe")'),
     );
+
+    const fill = (selector, value) =>
+      evaluate(`{
+      const control=document.querySelector(${JSON.stringify(selector)});
+      control.value=${JSON.stringify(value)};
+      control.dispatchEvent(new Event("input",{bubbles:true}));
+    }`);
+    const visible = (selector) =>
+      wait(() => evaluate("!!document.querySelector(" + JSON.stringify(selector) + ")"));
+    const submitted = async () => {
+      await wait(() =>
+        evaluate(
+          '!document.querySelector("dialog[open]") || !!document.querySelector("dialog[open] [role=alert]")?.textContent',
+        ),
+      );
+      assert.equal(
+        await evaluate('document.querySelector("dialog[open] [role=alert]")?.textContent || ""'),
+        "",
+      );
+    };
+    await click("nav [data-view=board]");
+    await click('header [data-mode="cream"]');
+    await click("[data-layout=kanban]");
+    assert.equal(await evaluate('document.querySelectorAll(".tile").length'), 8);
+    await shot("kanban-filtered");
+    await click("[data-filter=archive]");
+    assert.equal(await evaluate('document.querySelectorAll(".tile").length'), 2);
+    await click("[data-filter=all]");
+    await click("[data-layout=table]");
+    await click("#new-content");
+    await fill("#create [name=title]", "ทดสอบ AI");
+    await fill("#create [name=slug]", "editor-test");
+    await click("#create button");
+    await visible("#markdown");
+    await fill("#markdown", "# บทความ\n\n**ตัวอย่าง** <img id=evil>");
+    assert.ok(await evaluate('!!document.querySelector("#proof strong")&&!document.querySelector("#evil")'));
+    await shot("editor-escape");
+    await fill(
+      "#markdown",
+      "# บทความ AI\n\n## จุดเริ่มต้นของงาน\n\nเลือกร่างที่ต้องการแก้ แล้วตรวจ **ข้อความสำคัญ** ได้จากตัวอย่างด้านข้างทันที",
+    );
+    await shot("editor");
+    await click("#editor .primary");
+    await submitted();
+    await visible("#item");
+    await wait(() => evaluate('document.querySelector("#item")?.value.startsWith("011-")'));
+    assert.match(
+      fs.readFileSync(path.join(root, "content/011-editor-test/outputs/x-article/article-draft.md"), "utf8"),
+      /บทความ/,
+    );
+    await click('[data-edit="feed-post.md"]');
+    await visible("#markdown");
+    await fill("#markdown", "Feed post test");
+    await click("#editor .primary");
+    await submitted();
+    await visible('[data-copy="feed-post.md"]');
+    await send("Emulation.setFocusEmulationEnabled", { enabled: true });
+    await send("Browser.grantPermissions", {
+      origin: base,
+      permissions: ["clipboardReadWrite", "clipboardSanitizedWrite"],
+    });
+    async function copied(file) {
+      await send("Runtime.evaluate", {
+        expression: `document.querySelector('[data-copy="${file}"]').click()`,
+        userGesture: true,
+      });
+      await wait(() => evaluate('document.querySelector("#copy-status").textContent.startsWith("Copied")'));
+      return evaluate("navigator.clipboard.readText()");
+    }
+    assert.equal(await copied("feed-post.md"), "Feed post test");
+    assert.match(await copied("article-draft.md"), /บทความ/);
+    await click("nav [data-view=board]");
+    await click('[data-preview^="004"]');
+    const caption = await copied("caption.md");
+    assert.match(caption, /#MechanicalKeyboard/);
+    assert.doesNotMatch(caption, /Claim\/source notes|claim ledger/);
+    await click('[data-edit="cards.json"]');
+    await visible("[data-field=title]");
+    await fill("[data-field=title]", "Revised cover");
+    await click("#editor .primary");
+    await submitted();
+    await wait(() => evaluate('document.querySelector("#item")?.value.startsWith("012-")'));
+    assert.equal(
+      JSON.parse(
+        fs.readFileSync(path.join(root, "content/012-keyboard-switch-revision/outputs/lemon8/cards.json")),
+      ).cards[0].title,
+      "Revised cover",
+    );
+    await size(390, 844);
+    await click("nav [data-view=board]");
+    await click("#new-content");
+    await fill("#create [name=title]", "Keyboard sample");
+    await fill("#create select", "lemon8");
+    await click("#create button");
+    await visible("[data-field=title]");
+    await fill("[data-field=title]", "Cover test");
+    await click("#add-card");
+    await fill("[data-field=title]", "Card two");
+    assert.equal(await evaluate('document.querySelector("#proof h2").textContent'), "Card two");
+    await shot("card-editor-phone");
+    await click("#editor .primary");
+    await submitted();
+    await wait(() => evaluate('document.querySelector("#item")?.value.startsWith("013-")'));
+    assert.equal(await evaluate('document.querySelectorAll(".paper").length'), 2);
+    await click("nav [data-view=board]");
+    await click("[data-layout=kanban]");
+    assert.equal(await evaluate('document.querySelectorAll(".tile").length'), 11);
+    await shot("kanban-phone");
+    await size(1440, 1000);
+    await shot("kanban");
+    await click('[data-preview^="013"]');
+    await click('[data-edit="caption.md"]');
+    await visible("#markdown");
+    await fill(
+      "#markdown",
+      "# Caption\n\n## Publish copy\n\nPublic text\n\n## Claim/source notes\n\nNot for posting\n\n## Disclosure or attribution copy\n\nImage credit",
+    );
+    assert.equal(await evaluate('document.querySelector("#proof").textContent'), "Public textImage credit");
+    await click("#editor .primary");
+    await submitted();
+    await visible('[data-copy="caption.md"]');
+    assert.equal(await copied("caption.md"), "Public text\n\nImage credit");
+    await click('[data-edit="caption.md"]');
+    await visible("#markdown");
+    await fill("#markdown", "Unsaved edits");
+    const captionFile = path.join(root, "content/013-keyboard-sample/outputs/lemon8/caption.md");
+    fs.writeFileSync(captionFile, "External edits");
+    await click("#editor .primary");
+    await wait(() =>
+      evaluate('document.querySelector("#editor [role=alert]")?.textContent.includes("changed")'),
+    );
+    assert.equal(await evaluate('document.querySelector("#markdown").value'), "Unsaved edits");
+    assert.equal(fs.readFileSync(captionFile, "utf8"), "External edits");
   },
 );

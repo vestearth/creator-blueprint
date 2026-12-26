@@ -1,3 +1,4 @@
+import { openDraft, payload, writeDraft } from "./drafts.mjs";
 import http from "node:http";
 import fs from "node:fs";
 import os from "node:os";
@@ -122,6 +123,8 @@ export function studio(root = home) {
         if (mime.has(page)) return send(200, read(home, "studio/" + page), mime.get(page));
         if (Object.hasOwn(fonts, page)) return send(200, read(home, fonts[page]), "font/woff2");
         if (url === "/api/items") return send(200, catalog(root, renders));
+        const draft = url.match(/^\/api\/draft\/([a-z0-9-]+)\/(x-article|lemon8)$/);
+        if (draft) return send(200, openDraft(root, draft[1], draft[2]));
         const match = url.match(/^\/image\/([\da-z-]+)\/(lemon8|x-article)\/([\w-]+\.png)$/);
         if (match && idPattern.test(match[1])) {
           const [, id, platform, name] = match;
@@ -132,6 +135,13 @@ export function studio(root = home) {
       }
       if (method === "POST") {
         if (headers.origin !== origin || headers["x-studio"] !== "1") return reject();
+        if (url === "/api/draft") {
+          const data = await payload(req);
+          if (busy) return send(409, { log: "A command is running" });
+          const saved = writeDraft(root, data);
+          renders.delete(saved.id);
+          return send(200, saved);
+        }
         const match = url.match(/^\/api\/(render|validate|export|reset)\/([a-z0-9-]+)$/);
         if (!match || !idPattern.test(match[2])) return reject();
         if (busy) return send(409, { log: "A command is running" });
@@ -161,7 +171,7 @@ export function studio(root = home) {
       }
       send(404, { log: "Not found" });
     } catch (error) {
-      send(500, {
+      send(error.status ?? 500, {
         log: [error.stdout, error.stderr, error.message].filter(Boolean).join("\n"),
         exit: error.code ?? "error",
       });

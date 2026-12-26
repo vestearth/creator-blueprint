@@ -1,0 +1,31 @@
+schema_version: 1
+platform: x-article
+state: draft
+title: ""
+draft_file: article-draft.md
+feed_post_file: feed-post.md
+source:
+  brief: ../../core/brief.md
+  research: ../../core/research.md
+  core_script: ../../core/core-script.md
+  verification: ../../core/verification.md
+asset_manifest: []
+publication:
+  target_account: ""
+  published_at: null
+  url: null
+  article_url: null
+  package_version: ""
+checks:
+  verification_passed: false
+  phone_readability_checked: false
+  source_freshness_checked: false
+  rights_checked: false
+  disclosure_checked: false
+  promise_alignment_checked: false
+  rendered_assets_present: false
+  human_editorial_approval: false
+  sources_linked: false
+  facts_separated_from_opinion: false
+  no_internal_company_data: false
+  human_publish_approval: false

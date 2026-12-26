@@ -105,7 +105,7 @@ npm run studio
 Open [Creator Studio](http://127.0.0.1:4317) using the numeric loopback address.
 Set `STUDIO_PORT` to change the port. Stop with Ctrl+C. Use a trusted checkout
 on a private machine. The server checks host and origin but has no user login.
-Other local processes can read the catalog. Do not proxy it onto a network.
+Other local processes can read the catalog and submit draft changes. Do not proxy it onto a network.
 
 Switch light themes in the header without leaving the selected item.
 [A · Crystal](http://127.0.0.1:4317/#a) starts with 3 px blur and 24% white tint.
@@ -123,6 +123,27 @@ AI-generated Studio background served locally. It never enters content exports.
   Package stage comes from YAML. A published or approved item can still have
   missing evidence. Needs attention includes these historical gaps. Use ↻
   after editing the source files. Escape returns to the board.
+- **Kanban** groups the same filtered records by the recorded stage. Empty
+  stages show their counts above the lanes. Switching to Table keeps the
+  search and filters. Neither view moves items through approval.
+- **New Content** takes a title, platform and unique lowercase ASCII slug.
+  Create draft writes a new numbered content folder immediately. It uses
+  templates/core and the platform templates for X Article or Lemon8.
+  Closing the editor leaves this starter on disk. Complete the source ledger,
+  canonical narrative and verification in the files before adapting the story.
+- **Live Preview** edits platform Markdown or card text. Use Save draft to
+  replace only the selected file in an unchecked draft. A conflict keeps
+  edits visible for copying. Approved, checked and published packages offer
+  Save as new draft with a new ID, fresh core templates and no inherited
+  approval, images or claim references. Reconcile image markers, captions
+  and sources before use. Only standard carousels support adding cards.
+  The immediate card preview approximates typography. Finish the references,
+  metadata and visual plan on disk and run Render for the actual artwork.
+- **Copy** writes saved article Markdown (including image markers), feed post
+  or caption text to the clipboard. The caption template includes Publish
+  copy, Hashtags and Disclosure or attribution copy in the clipboard and
+  excludes Claim/source notes. Check these sections before manual posting.
+  Copying a draft never counts as review or authorization to publish.
 - **Preview Studio** shows ordered Lemon8 PNGs with manifest checks. Use the
   arrow keys or thumbnails to change cards. X Article preview handles headings,
   basic emphasis, inline code and the repository's Thai image markers. Links
@@ -137,8 +158,9 @@ AI-generated Studio background served locally. It never enters content exports.
   Lemon8 metadata, no outstanding Studio issues and a fresh successful
   validation of the exact snapshot. It downloads PNGs, the render manifest,
   caption and package YAML for local use. YAML may contain private notes.
-  Archived packages are read-only. No action writes to content or exports,
-  records approval, publishes, replies or collects analytics.
+  Archived packages are read-only. Only draft creation and explicit saves
+  write content. Studio never records approval, publishes, replies, changes
+  repository exports or collects analytics.
 
 Scope is the current numeric ID and lowercase slug layout, package YAML
 subset, standard file names, PNG images and trusted repository render tools
@@ -150,6 +172,7 @@ displayed from package records without an automated X publication validator.
 Run `npm test` for existing and Studio API tests (requires zip and unzip).
 Run `node --test studio/chrome.test.mjs` for a separate headless Chrome test
 with a temporary browser profile and fixture copies of the current ten
-items. It exercises a real render and validation and expects the current
+items. It exercises draft creation, editing, the browser clipboard, real
+rendering and validation. It expects the original
 sample IDs, states and counts. Set `STUDIO_SHOTS` to an existing local
 directory to save screenshots.

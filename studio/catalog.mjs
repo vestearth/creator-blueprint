@@ -70,6 +70,7 @@ export function inspect(root, id, platform, renders = new Map()) {
     state: "unknown",
     issues: [],
     checks: {},
+    canExport: false,
     docs: {},
     images: [],
     assets: [],
@@ -169,7 +170,13 @@ export function inspect(root, id, platform, renders = new Map()) {
       if (spec.template !== "lemon8-cards.html" || !take(dir + spec.template))
         throw Error("Invalid theme template");
       const theme = loadTheme(root, model.theme);
+      if (row.state === "draft" && Array.isArray(model.cards)) row.draftCards = model.cards;
       const errors = checkModel(model, theme);
+      if (errors.length && row.state === "draft") {
+        row.exports = "Incomplete draft";
+        issues.push(...errors);
+        return { row, files, out, exp };
+      }
       if (errors.length) throw Error(errors.join(", "));
       for (const card of model.cards) {
         for (const asset of card.assets || [])
