@@ -402,25 +402,50 @@ document.addEventListener("keydown", (e) => {
 refresh();
 
 const settings = $("#glass-settings");
+const sliders = settings.querySelectorAll("input");
+const modes = settings.querySelectorAll("[data-mode]");
+const defaults = { clear: { blur: 4, opacity: 14 }, frosted: { blur: 26, opacity: 60 } };
+const preferences = structuredClone(defaults);
+let mode = "clear";
+try {
+  if (localStorage.getItem("studio.glass.mode") === "frosted") mode = "frosted";
+  for (const name of Object.keys(defaults)) {
+    for (const { id } of sliders) {
+      const key = name === "clear" ? "studio.glass.clear." : "studio.glass.";
+      preferences[name][id] = localStorage.getItem(key + id) ?? defaults[name][id];
+    }
+  }
+} catch {
+  /* Preferences stay in memory when storage is blocked. */
+}
+
 function applyGlass() {
-  for (const control of settings.querySelectorAll("input")) {
+  for (const control of sliders) {
     const value = control.value + (control.id === "blur" ? "px" : "%");
     document.documentElement.style.setProperty("--" + control.id, value);
     control.previousElementSibling.value = value;
-    try {
-      localStorage.setItem("studio.glass." + control.id, control.value);
-    } catch {
-      /* Browsers may disable storage. Keep the current tab usable. */
-    }
+    preferences[mode][control.id] = control.value;
   }
-}
-for (const control of settings.querySelectorAll("input")) {
   try {
-    control.value = localStorage.getItem("studio.glass." + control.id) ?? control.defaultValue;
+    localStorage.setItem("studio.glass.mode", mode);
+    const key = mode === "clear" ? "studio.glass.clear." : "studio.glass.";
+    for (const { id, value } of sliders) localStorage.setItem(key + id, value);
   } catch {
-    /* Use the form defaults. */
+    /* Use in-memory values. */
   }
 }
+function selectMode(name) {
+  mode = name;
+  document.documentElement.dataset.glass = mode;
+  for (const btn of modes) btn.setAttribute("aria-pressed", btn.dataset.mode === mode);
+  for (const control of sliders) {
+    control.min = mode === "clear" ? 0 : control.id === "blur" ? 8 : 48;
+    control.defaultValue = defaults[mode][control.id];
+    control.value = preferences[mode][control.id];
+  }
+  applyGlass();
+}
+for (const button of modes) button.onclick = () => selectMode(button.dataset.mode);
 settings.oninput = applyGlass;
 settings.onreset = () => queueMicrotask(applyGlass);
-applyGlass();
+selectMode(mode);

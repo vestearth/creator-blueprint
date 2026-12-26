@@ -697,3 +697,105 @@ pre {
     backdrop-filter: none;
   }
 }
+
+.modes {
+  display: flex;
+  background: #37281212;
+  border-radius: 14px;
+  padding: 4px;
+  margin-top: 14px;
+}
+.modes button {
+  flex: 1;
+  padding: 7px;
+  font-size: 14px;
+  border-radius: 11px;
+}
+.modes [aria-pressed="true"] {
+  background: white;
+  box-shadow: 0 1px 5px #26140422;
+}
+
+@media not (prefers-reduced-transparency: reduce) {
+  [data-glass="clear"] body:before {
+    filter: brightness(0.64) saturate(0.83);
+  }
+  [data-glass="clear"] .glass {
+    --ink: #fff;
+    --gray: #fcf6ed;
+    --line: #ffffff35;
+    color: var(--ink);
+    background:
+      linear-gradient(125deg, #ffffff20, transparent 36%, #ffffff09 75%, #fff1),
+      rgb(17 13 10 / var(--opacity));
+    border-color: #ffffff65;
+    box-shadow:
+      inset 0 1px 1px #ffffff59,
+      inset 1px 0 1px #ffffff27,
+      inset 0 -1px 1px #ffffff25,
+      0 10px 36px #12090226;
+    backdrop-filter: blur(var(--blur)) saturate(1.1);
+    text-shadow: 0 1px 4px #1e10086b;
+  }
+  [data-glass="clear"] .glass :is(button, select, input) {
+    text-shadow: inherit;
+  }
+  [data-glass="clear"] .sheet {
+    background: #140f0b52;
+    border-color: #ffffff42;
+    box-shadow: inset 0 1px 1px #fff2;
+  }
+  [data-glass="clear"] :is(.labels, .row:hover) {
+    background: #ffffff14;
+  }
+  [data-glass="clear"] .glass :is(select, .btn, .search) {
+    background: #100b072e;
+    border-color: #fff6;
+  }
+  [data-glass="clear"] select {
+    color-scheme: dark;
+  }
+  [data-glass="clear"] :is(.local, p, i) {
+    color: var(--gray);
+  }
+  [data-glass="clear"] :is(.green, .ok) {
+    color: #a7ffdb;
+  }
+  [data-glass="clear"] .alert {
+    color: #ffdda9;
+  }
+  [data-glass="clear"] :is(.badge, .empty, .notice, pre),
+  [data-glass="clear"]
+    :is(
+      nav button[aria-pressed="true"],
+      #refresh,
+      #filters button[aria-pressed="true"],
+      .glass .btn.primary
+    ) {
+    background: #fffffff0;
+    color: #28211c;
+    text-shadow: none;
+  }
+  [data-glass="clear"] .badge.lemon {
+    background: #fff6ad;
+  }
+  [data-glass="clear"] .notice {
+    background: #fff2d9;
+  }
+
+  [data-glass="clear"] .glass :focus-visible {
+    outline-color: white;
+  }
+  [data-glass="clear"] .glass .btn:hover:not(:disabled) {
+    background: white;
+    color: #28211c;
+    text-shadow: none;
+  }
+}
+@media (min-width: 801px) {
+  [data-glass="clear"] nav button span {
+    background: #fff;
+    color: #28211c;
+    text-shadow: none;
+  }
+}

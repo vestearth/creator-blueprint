@@ -109,6 +109,9 @@ test(
     await shot("board");
     await click("#adjust");
     await wait(() => evaluate('document.querySelector("#glass-settings").matches(":popover-open")'));
+    assert.equal(await evaluate("document.documentElement.dataset.glass"), "clear");
+    await shot("clear-settings");
+    await click('[data-mode="frosted"]');
     await evaluate(`for (const [id, value] of [["blur", 14], ["opacity", 55]]) {
       const control = document.getElementById(id);
       control.value = value;
@@ -130,6 +133,17 @@ test(
     await click("#glass-settings [type=reset]");
     assert.match(await evaluate(glassStyle + ".backdropFilter"), /blur\(26px\)/);
     assert.match(await evaluate(glassStyle + ".backgroundColor"), /0\.6\)/);
+    await click('[data-mode="clear"]');
+    assert.match(await evaluate(glassStyle + ".backdropFilter"), /blur\(4px\)/);
+    assert.match(await evaluate(glassStyle + ".backgroundColor"), /0\.14/);
+    await evaluate(`for (const el of document.querySelectorAll("#glass-settings input")) {
+      el.value = 0;
+      el.dispatchEvent(new Event("input", {bubbles:true}));
+    }`);
+    assert.match(await evaluate(glassStyle + ".backdropFilter"), /blur\(0px\)/);
+    assert.match(await evaluate(glassStyle + ".backgroundColor"), /, 0\)/);
+    await click("#glass-settings [type=reset]");
+    assert.equal(await evaluate('document.querySelector("#opacity").value'), "14");
     await click("#adjust");
     await click("[data-filter=archive]");
     assert.equal(await evaluate('document.querySelectorAll(".row").length'), 2);

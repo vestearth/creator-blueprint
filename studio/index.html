@@ -33,6 +33,10 @@
   </header>
   <form id="glass-settings" popover aria-label="Glass settings">
     <strong>Adjust glass</strong>
+    <div class="modes" role="group" aria-label="Glass style">
+      <button type="button" data-mode="clear">Clear</button>
+      <button type="button" data-mode="frosted">Frosted</button>
+    </div>
     <label
       >Blur <output for="blur"></output><input id="blur" type="range" min="8" max="48" value="26"
     /></label>
