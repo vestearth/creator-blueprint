@@ -52,7 +52,7 @@ function board() {
     platform = e.target.value;
     rows();
   };
-  $("input").oninput = (e) => {
+  $(".search input").oninput = (e) => {
     query = e.target.value;
     rows();
   };
@@ -389,13 +389,38 @@ document.addEventListener("click", (e) => {
   if (d.command) command(d.command);
 });
 document.addEventListener("keydown", (e) => {
+  if ($("#glass-settings").matches(":popover-open")) return;
   if (e.ctrlKey || e.altKey || e.metaKey || e.target.matches("input,select")) return;
   if (e.key === "/") {
     e.preventDefault();
     go("board");
-    $("input").focus();
+    $(".search input").focus();
   }
   if (e.key === "Escape") go("board");
   if (e.key === "ArrowLeft" || e.key === "ArrowRight") card(index + (e.key === "ArrowLeft" ? -1 : 1));
 });
 refresh();
+
+const settings = $("#glass-settings");
+function applyGlass() {
+  for (const control of settings.querySelectorAll("input")) {
+    const value = control.value + (control.id === "blur" ? "px" : "%");
+    document.documentElement.style.setProperty("--" + control.id, value);
+    control.previousElementSibling.value = value;
+    try {
+      localStorage.setItem("studio.glass." + control.id, control.value);
+    } catch {
+      /* Browsers may disable storage. Keep the current tab usable. */
+    }
+  }
+}
+for (const control of settings.querySelectorAll("input")) {
+  try {
+    control.value = localStorage.getItem("studio.glass." + control.id) ?? control.defaultValue;
+  } catch {
+    /* Use the form defaults. */
+  }
+}
+settings.oninput = applyGlass;
+settings.onreset = () => queueMicrotask(applyGlass);
+applyGlass();

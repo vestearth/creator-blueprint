@@ -107,6 +107,11 @@ Set `STUDIO_PORT` to change the port. Stop with Ctrl+C. Use a trusted checkout
 on a private machine. The server checks host and origin but has no user login.
 Other local processes can read the catalog. Do not proxy it onto a network.
 
+Use **Adjust glass** (the sliders icon on phones) to set background blur
+and opacity. Preferences stay in this browser on this local origin. Reset
+defaults restores 26 px blur and 60% opacity. The lounge photograph is an
+AI-generated Studio background served locally. It never enters content exports.
+
 - **Content Board** reads the current checkout. Filter by platform or archive,
   press `/` to search, click a title for preview or the next action for review.
   Package stage comes from YAML. A published or approved item can still have

@@ -107,6 +107,30 @@ test(
     await send("Page.navigate", { url: base });
     await wait(() => evaluate('!!document.querySelector(".title")'));
     await shot("board");
+    await click("#adjust");
+    await wait(() => evaluate('document.querySelector("#glass-settings").matches(":popover-open")'));
+    await evaluate(`for (const [id, value] of [["blur", 14], ["opacity", 55]]) {
+      const control = document.getElementById(id);
+      control.value = value;
+      control.dispatchEvent(new Event("input", {bubbles:true}));
+    }`);
+    const glassStyle = 'getComputedStyle(document.querySelector("main"))';
+    assert.match(await evaluate(glassStyle + ".backdropFilter"), /blur\(14px\)/);
+    assert.match(await evaluate(glassStyle + ".backgroundColor"), /0\.55/);
+    await shot("glass");
+    await send("Page.reload");
+    await wait(() =>
+      evaluate(
+        '!!document.querySelector(".title") && !document.querySelector("#glass-settings").matches(":popover-open")',
+      ),
+    );
+    assert.equal(await evaluate('document.querySelector("#blur").value'), "14");
+    assert.equal(await evaluate('document.querySelector("#opacity").value'), "55");
+    await click("#adjust");
+    await click("#glass-settings [type=reset]");
+    assert.match(await evaluate(glassStyle + ".backdropFilter"), /blur\(26px\)/);
+    assert.match(await evaluate(glassStyle + ".backgroundColor"), /0\.6\)/);
+    await click("#adjust");
     await click("[data-filter=archive]");
     assert.equal(await evaluate('document.querySelectorAll(".row").length'), 2);
     await click("[data-filter=all]");

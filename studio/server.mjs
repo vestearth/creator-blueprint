@@ -117,6 +117,7 @@ export function studio(root = home) {
           ["index.html", "text/html; charset=utf-8"],
           ["app.js", "text/javascript"],
           ["style.css", "text/css"],
+          ["lounge.jpg", "image/jpeg"],
         ]);
         if (mime.has(page)) return send(200, read(home, "studio/" + page), mime.get(page));
         if (Object.hasOwn(fonts, page)) return send(200, read(home, fonts[page]), "font/woff2");
