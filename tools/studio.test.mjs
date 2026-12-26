@@ -32,13 +32,29 @@ async function api(t, root) {
     });
   return { get, post };
 }
-test("board separates archive and recorded approval from verification and rights", () => {
+test("board separates archive and recorded approval from verification and rights", (t) => {
   const rows = catalog(repo);
   assert.deepEqual(
     rows.filter((x) => x.state === "archived").map((x) => x.id),
     ["003-mcp", "002-ai-agent"],
   );
-  const x = rows.find((x) => x.id === "010-agent-control");
+  const published = rows.find((x) => x.id === "010-agent-control");
+  assert.equal(published.state, "published");
+  assert.equal(published.core, "published");
+  assert.equal(published.pending, 10);
+  assert.equal(published.checks.rights_checked, "Unrecorded");
+  assert.equal(published.status, "not-recorded");
+
+  // Keep the previous pre-publication case independent of the live publication record.
+  const root = fixture(t);
+  const dir = "content/010-agent-control";
+  fs.cpSync(path.join(repo, dir), path.join(root, dir), { recursive: true });
+  const file = path.join(root, dir, "outputs/x-article/package.yaml");
+  const draft = fs.readFileSync(file, "utf8")
+    .replace(/^state: published$/m, "state: ready-to-publish")
+    .replace(/^  (published_at|url): .+$/gm, "  $1: null");
+  fs.writeFileSync(file, draft);
+  const x = inspect(root, "010-agent-control", "x-article").row;
   assert.equal(x.state, "ready-to-publish");
   assert.equal(x.checks.human_editorial_approval, "Passed");
   assert.equal(x.checks.rights_checked, "Unrecorded");

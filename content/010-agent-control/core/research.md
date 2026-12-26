@@ -8,7 +8,7 @@ This ledger is filled only from the approved article draft and the sources
 listed in that draft. The linked pages were not reopened while recording this
 item. Access dates were not recorded.
 
-This item is approved and not published.
+Published on X on 2026-12-24.
 
 ## Research question
 

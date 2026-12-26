@@ -2,7 +2,7 @@
 id: "010"
 title: "ให้คนยังคุม AI agent ได้ เริ่มจากดูว่า agent ประกอบด้วยอะไร"
 channel: tech
-state: ready-to-publish
+state: published
 owner: vestearth
 created: "not-recorded"
 ---
@@ -13,8 +13,8 @@ Filled from the approved X Article draft and its sources section only.
 Pre-publication brief dates and earlier workflow states were not recorded in
 this repository.
 
-This item is approved and not published. An account check on 2026-12-22 found
-it not published on @vestearth.
+Published on [@vestearth](https://x.com/vestearth/status/2136116962480603502) on 2026-12-24.
+The account check on 2026-12-22 preceded publication.
 
 ## Objective
 

@@ -1,6 +1,6 @@
 schema_version: 1
 platform: x-article
-state: ready-to-publish
+state: published
 title: "ให้คนยังคุม AI agent ได้ เริ่มจากดูว่า agent ประกอบด้วยอะไร"
 draft_file: article-draft.md
 feed_post_file: feed-post.md
@@ -37,10 +37,10 @@ source_notes:
   - "Draft sources section remains in article-draft.md"
 publication:
   target_account: "@vestearth"
-  published_at: null
-  url: null
+  published_at: "2026-12-24T22:09:05+07:00"
+  url: "https://x.com/vestearth/status/2136116962480603502"
   article_url: null
-  package_version: "x-article-010-draft-2026-12-22-hook-build-payoff"
+  package_version: "x-article-010-2026-12-24"
 checks:
   verification_passed: null
   phone_readability_checked: null
@@ -55,16 +55,16 @@ checks:
   no_internal_company_data: null
   human_publish_approval: true
 publication_notes:
-  - "State ready-to-publish means approved but not published."
-  - "publication.target_account is the intended account. published_at, url, and article_url are null because this article is not published."
+  - "The @vestearth Articles tab and post confirmed the title and opening on 2026-12-26."
+  - "X displayed 22:09 on 2026-12-24 in Bangkok. Seconds were derived from the post ID. A separate article URL was not confirmed."
   - "An account check on 2026-12-22 found this title not published on @vestearth."
   - "Sichol approved this draft on 2026-12-22, writing \"ผมอนุมัติบทความทั้งหมดไว้แล้ว\" and later \"ผมอนุมัติ และบทความที่ Draft ไว้ด้วย\". Approval is not publication."
   - "human_editorial_approval and human_publish_approval are true from that 2026-12-22 approval. The other checks remain null because they were not recorded. null is not a pass."
   - "The PNG files listed above are present in this package after recording. That observation is not a recorded pre-publish rendered_assets_present check."
   - "article-draft.md is the Hook, Build, Payoff revision of the earlier draft, including the sources section."
   - "On 2026-12-22, article-draft.md was replaced with the Hook, Build, Payoff revision that Sichol reviewed in chat. Sichol replied \"โอเคครับ\" at 13:39 UTC+7 to the request to replace the earlier draft with that revision."
-  - "feed-post.md is the draft feed post for this X Article: the opening hook, a short summary, and the source names, following the caption structure in platforms/x-article.yaml. It is not published."
+  - "feed-post.md is the draft feed post for this X Article: the opening hook, a short summary, and the source names, following the caption structure in platforms/x-article.yaml. A separate feed post was not verified."
   - "The [รูปปก: cover.png] marker was removed from the body of article-draft.md. cover.png remains the image for the X Article top cover slot only."
   - "cover.png is recorded for the X Article top cover slot only. Inline images are parts.png then control-three.png. No other image was added."
-  - "package_version was assigned when recording the approved unpublished draft."
+  - "The previous draft version was x-article-010-draft-2026-12-22-hook-build-payoff."
   - "Metrics were not recorded."

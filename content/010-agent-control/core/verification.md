@@ -2,7 +2,7 @@
 
 Status: `not-recorded`
 
-This item is approved and not published. No verification record was found in
+Published on X on 2026-12-24. No verification record was found in
 this repository. Claims below are listed from the approved draft only. Linked
 sources were not reopened during recording.
 
@@ -57,4 +57,4 @@ Open issues:
 - Human editorial review evidence for verification was not recorded. Draft approval is recorded in `outputs/x-article/`.
 - Source pages were not reopened while this repository record was created.
 - Asset usage basis for `cover.png`, `parts.png`, and `control-three.png` was not recorded.
-- This article is not published.
+- Publication on 2026-12-24 does not establish completion of the missing checks.
