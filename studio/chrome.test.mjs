@@ -1,0 +1,170 @@
+// Run explicitly with node --test studio/chrome.test.mjs (requires local Chrome).
+import test from "node:test";
+import assert from "node:assert/strict";
+import { spawn } from "node:child_process";
+import fs from "node:fs";
+import path from "node:path";
+import os from "node:os";
+import { once } from "node:events";
+import { setTimeout as delay } from "node:timers/promises";
+import { studio } from "./server.mjs";
+
+test(
+  "Chrome: desktop and phone, article, filters, carousel, validation and real temporary render",
+  { timeout: 150000 },
+  async (t) => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), "studio-browser-fixture-"));
+    t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+    const repo = path.resolve(import.meta.dirname, "..");
+    for (const dir of [
+      "content",
+      "channels/tech/design/themes",
+      "platforms",
+      "assets/001-keyboard-layout",
+      ...fs.readdirSync(path.join(repo, "exports")).map((id) => "exports/" + id + "/lemon8"),
+    ]) {
+      const source = path.join(repo, dir);
+      if (fs.existsSync(source)) fs.cpSync(source, path.join(root, dir), { recursive: true });
+    }
+    const server = studio(root).listen(0, "127.0.0.1");
+    await once(server, "listening");
+    t.after(() => server.close());
+    const base = "http://127.0.0.1:" + server.address().port;
+    const profile = fs.mkdtempSync(path.join(os.tmpdir(), "studio-test-"));
+    const chrome = spawn(
+      process.env.CHROME_PATH || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+      [
+        "--headless=new",
+        "--disable-background-networking",
+        "--no-first-run",
+        "--remote-debugging-port=0",
+        "--user-data-dir=" + profile,
+        "about:blank",
+      ],
+      { stdio: "ignore" },
+    );
+    t.after(async () => {
+      if (chrome.exitCode === null && !chrome.signalCode) {
+        chrome.kill();
+        await once(chrome, "exit");
+      }
+      fs.rmSync(profile, { recursive: true, force: true, maxRetries: 3 });
+    });
+    async function wait(fn, n = 100) {
+      for (let i = 0; i < n; i++) {
+        if (await fn()) return;
+        await delay(100);
+      }
+      assert.fail("Timeout: " + fn);
+    }
+    const portFile = path.join(profile, "DevToolsActivePort");
+    await wait(() => fs.existsSync(portFile));
+    const port = fs.readFileSync(portFile, "utf8").split("\n")[0];
+    const pages = await (await fetch("http://127.0.0.1:" + port + "/json/list")).json();
+    const ws = new WebSocket(pages.find((p) => p.type === "page").webSocketDebuggerUrl);
+    await once(ws, "open");
+    t.after(() => ws.close());
+    let id = 0;
+    const calls = new Map();
+    ws.onmessage = (e) => {
+      const m = JSON.parse(e.data);
+      if (calls.has(m.id)) {
+        calls.get(m.id)(m);
+        calls.delete(m.id);
+      }
+    };
+    async function send(method, params = {}) {
+      const reply = new Promise((resolve) => calls.set(++id, resolve));
+      ws.send(JSON.stringify({ id, method, params }));
+      const m = await reply;
+      assert.ifError(m.error);
+      return m.result;
+    }
+    const evaluate = async (expression) => {
+      const answer = await send("Runtime.evaluate", { expression, returnByValue: true, awaitPromise: true });
+      assert.equal(answer.exceptionDetails, undefined, answer.exceptionDetails?.exception?.description);
+      return answer.result.value;
+    };
+    const click = (s) => evaluate("document.querySelector(" + JSON.stringify(s) + ").click()");
+    const size = (width, height) =>
+      send("Emulation.setDeviceMetricsOverride", {
+        width,
+        height,
+        mobile: width < 600,
+        deviceScaleFactor: 1,
+      });
+    const shot = async (name) => {
+      await evaluate("document.fonts.ready.then(()=>true)");
+      await wait(() => evaluate("[...document.images].every(x=>x.complete && x.naturalWidth>0)"));
+      assert.equal(await evaluate("document.documentElement.scrollWidth<=innerWidth"), true, name);
+      if (process.env.STUDIO_SHOTS)
+        fs.writeFileSync(
+          path.join(process.env.STUDIO_SHOTS, name + ".png"),
+          Buffer.from((await send("Page.captureScreenshot")).data, "base64"),
+        );
+    };
+    await size(1440, 1000);
+    await send("Page.navigate", { url: base });
+    await wait(() => evaluate('!!document.querySelector(".title")'));
+    await shot("board");
+    await click("[data-filter=archive]");
+    assert.equal(await evaluate('document.querySelectorAll(".row").length'), 2);
+    await click("[data-filter=all]");
+    await click('[data-preview^="010"]');
+    assert.equal(await evaluate('document.querySelectorAll("article img").length'), 3);
+    await shot("article");
+    await size(390, 844);
+    await shot("article-phone");
+    await click("nav [data-view=review]");
+    assert.ok(await evaluate('document.body.innerText.includes("Unrecorded")'));
+    assert.equal(await evaluate('document.querySelectorAll("[data-command]").length'), 0);
+    await click("[data-view=board]");
+    await shot("board-phone");
+    await evaluate(
+      'const p=document.querySelector("#platform");p.value="lemon8";p.dispatchEvent(new Event("change"))',
+    );
+    assert.equal(await evaluate('document.querySelectorAll(".row").length'), 3);
+    await click('[data-preview^="006"]');
+    await click('[data-step="1"]');
+    assert.match(await evaluate('document.querySelector(".phone").alt'), /02.png/);
+    await shot("cards-phone");
+    await size(1280, 960);
+    await shot("cards");
+    await click("nav [data-view=review]");
+    await shot("review");
+    for (const name of ["validate", "render", "validate"]) {
+      await click("[data-command=" + name + "]");
+      await wait(() => evaluate('!!document.querySelector(".log")'), 1200);
+      const message = await evaluate('document.querySelector("[role=status]").innerText');
+      assert.match(
+        message,
+        /completed · exit 0/,
+        await evaluate('document.querySelector(".log").innerText.slice(0,900)'),
+      );
+      console.log(message);
+    }
+    assert.ok(await evaluate('document.body.innerText.includes("temporary render")'));
+    await click("[data-command=reset]");
+    await wait(() => evaluate('!document.body.innerText.includes("temporary render")'));
+    const out = path.join(root, "content/006-keyboard-profile/outputs/lemon8");
+    fs.appendFileSync(path.join(out, "cards.json"), " ");
+    await click("#refresh");
+    await wait(() => evaluate('document.body.innerText.includes("Stale exports")'));
+    assert.ok(await evaluate('document.querySelector("[data-command=export]").disabled'));
+    fs.unlinkSync(path.join(root, "exports/006-keyboard-profile/lemon8/006-keyboard-profile-lemon8-01.png"));
+    await click("#refresh");
+    await wait(() => evaluate('document.body.innerText.includes("Missing exports")'));
+    await click("nav [data-view=preview]");
+    assert.ok(await evaluate('document.body.innerText.includes("Missing card 1")'));
+    const x = path.join(root, "content/010-agent-control/outputs/x-article");
+    fs.unlinkSync(path.join(x, "review.md"));
+    fs.appendFileSync(path.join(x, "article-draft.md"), '\n<img id="unsafe" src="https://example.invalid/">');
+    await send("Page.reload");
+    await wait(() => evaluate('!!document.querySelector(".title")'));
+    await click('[data-preview^="010"]');
+    await wait(() => evaluate('document.body.innerText.includes("Missing review.md")'));
+    assert.ok(
+      await evaluate('document.body.innerText.includes("<img id=") && !document.querySelector("#unsafe")'),
+    );
+  },
+);

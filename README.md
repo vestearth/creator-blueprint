@@ -90,3 +90,55 @@ This repository has no dependency on `AI-office-agency`.
 The framework has succeeded when the pilot can move from a sourced canonical
 narrative through verification into a complete, rights-reviewed Lemon8 carousel
 package without putting Lemon8-specific rules into the core content.
+
+## Creator Studio (local)
+
+Use Node 24.14+ and npm. From this checkout, install the locked fonts and
+start the local server. If dependencies are already installed, just run
+`npm run studio`. The install below skips unrelated video binary downloads.
+
+```sh
+npm ci --ignore-scripts
+npm run studio
+```
+
+Open [Creator Studio](http://127.0.0.1:4317) using the numeric loopback address.
+Set `STUDIO_PORT` to change the port. Stop with Ctrl+C. Use a trusted checkout
+on a private machine. The server checks host and origin but has no user login.
+Other local processes can read the catalog. Do not proxy it onto a network.
+
+- **Content Board** reads the current checkout. Filter by platform or archive,
+  press `/` to search, click a title for preview or the next action for review.
+  Package stage comes from YAML. A published or approved item can still have
+  missing evidence. Needs attention includes these historical gaps. Use ↻
+  after editing the source files. Escape returns to the board.
+- **Preview Studio** shows ordered Lemon8 PNGs with manifest checks. Use the
+  arrow keys or thumbnails to change cards. X Article preview handles headings,
+  basic emphasis, inline code and the repository's Thai image markers. Links
+  and raw HTML stay inert. Expand the original Markdown for other syntax.
+- **Review & Export** shows recorded checks, source files and usage notes.
+  X review is manual. Lemon8 Render and Validate run the existing npm scripts
+  on a temporary snapshot. Render needs Chrome (or set `CHROME_PATH`).
+  Temporary previews are shared by tabs until Use original, a change to the
+  source snapshot, or server shutdown. Inspect new images yourself. Package
+  checks describe the recorded files and do not confer new human approval.
+- **Export ZIP** uses /usr/bin/zip on macOS. It requires ready-to-publish
+  Lemon8 metadata, no outstanding Studio issues and a fresh successful
+  validation of the exact snapshot. It downloads PNGs, the render manifest,
+  caption and package YAML for local use. YAML may contain private notes.
+  Archived packages are read-only. No action writes to content or exports,
+  records approval, publishes, replies or collects analytics.
+
+Scope is the current numeric ID and lowercase slug layout, package YAML
+subset, standard file names, PNG images and trusted repository render tools
+and themes. Unrecognized paths, linked files and card data containing
+`<` or `$` are restricted. The Studio reads files synchronously and keeps
+temporary renders in memory for a small personal library. X checks are
+displayed from package records without an automated X publication validator.
+
+Run `npm test` for existing and Studio API tests (requires zip and unzip).
+Run `node --test studio/chrome.test.mjs` for a separate headless Chrome test
+with a temporary browser profile and fixture copies of the current ten
+items. It exercises a real render and validation and expects the current
+sample IDs, states and counts. Set `STUDIO_SHOTS` to an existing local
+directory to save screenshots.

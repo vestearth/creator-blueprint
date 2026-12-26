@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Creator Studio</title>
+  <link rel="stylesheet" href="/style.css" />
+  <script type="module" src="/app.js"></script>
+  <header>
+    <div class="wrap">
+      <strong
+        ><svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true">
+          <rect width="36" height="36" rx="9" fill="#2156df" />
+          <path
+            d="M8 12 18 7 28 12 18 17Z M8 18 18 23 28 18 M8 24 18 29 28 24"
+            fill="none"
+            stroke="white"
+            stroke-width="2.5"
+            stroke-linejoin="round"
+          /></svg
+        >Creator Studio</strong
+      >
+      <nav>
+        <button data-view="board">Content Board</button><button data-view="preview">Preview Studio</button
+        ><button data-view="review">Review &amp; Export</button>
+      </nav>
+      <small class="local">Local only</small
+      ><button id="refresh" title="Reload files" aria-label="Reload files">↻</button>
+    </div>
+  </header>
+  <main class="wrap">Reading content…</main>
+</html>
