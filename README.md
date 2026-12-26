@@ -110,7 +110,8 @@ Other local processes can read the catalog. Do not proxy it onto a network.
 Switch light themes in the header without leaving the selected item.
 [A · Crystal](http://127.0.0.1:4317/#a) starts with 3 px blur and 24% white tint.
 [B · Cream](http://127.0.0.1:4317/#b) uses 11 px blur and 40% warm tint.
-The first visit after this update opens A unless a theme link is used.
+B is the default. Previously saved A preferences switch to B once on upgrade.
+Select A again to keep it on future visits. Direct theme links take precedence.
 Use **Adjust glass** (the sliders icon on phones) for fine tuning or to
 return to Clear dark or Frosted. Clear dark starts at 4 px blur and 14% tint opacity. Frosted keeps the earlier 26 px and 60% defaults.
 Each mode remembers its own values in this browser. Reset defaults affects

@@ -106,7 +106,19 @@ test(
     await size(1440, 1000);
     await send("Page.navigate", { url: base });
     await wait(() => evaluate('!!document.querySelector(".title")'));
+    assert.equal(await evaluate("document.documentElement.dataset.glass"), "cream");
     await shot("board");
+    await evaluate(`localStorage.removeItem("studio.glass.theme.v2");
+      localStorage.setItem("studio.glass.theme", "crystal");
+      window.beforeReload = true`);
+    await send("Page.reload");
+    await wait(() => evaluate('!window.beforeReload && !!document.querySelector(".title")'));
+    assert.equal(await evaluate("document.documentElement.dataset.glass"), "cream");
+    await click('header [data-mode="crystal"]');
+    assert.equal(await evaluate("document.documentElement.dataset.glass"), "crystal");
+    await evaluate("window.beforeReload = true");
+    await send("Page.reload");
+    await wait(() => evaluate('!window.beforeReload && !!document.querySelector(".title")'));
     await shot("light-a");
     const headingColor = 'getComputedStyle(document.querySelector("h1")).color';
     const lightInk = await evaluate(headingColor);
@@ -220,7 +232,7 @@ test(
     fs.unlinkSync(path.join(x, "review.md"));
     fs.appendFileSync(path.join(x, "article-draft.md"), '\n<img id="unsafe" src="https://example.invalid/">');
     await send("Page.reload");
-    await wait(() => evaluate('!!document.querySelector(".title")'));
+    await wait(() => evaluate('!window.beforeReload && !!document.querySelector(".title")'));
     await click('[data-preview^="010"]');
     await wait(() => evaluate('document.body.innerText.includes("Missing review.md")'));
     assert.ok(

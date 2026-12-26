@@ -412,9 +412,12 @@ const defaults = {
 };
 const preferences = structuredClone(defaults);
 const storageKey = (name) => (name === "frosted" ? "studio.glass." : "studio.glass." + name + ".");
-let mode = "crystal";
+// Earlier versions saved Crystal even when the user never picked a theme.
+const themeKey = "studio.glass.theme.v2";
+let mode = "cream";
 try {
-  const saved = localStorage.getItem("studio.glass.theme");
+  const previous = localStorage.getItem("studio.glass.theme");
+  const saved = localStorage.getItem(themeKey) ?? (previous === "crystal" ? "cream" : previous);
   if (Object.hasOwn(defaults, saved)) mode = saved;
   for (const name of Object.keys(defaults)) {
     for (const { id } of sliders) {
@@ -434,7 +437,7 @@ function applyGlass() {
     preferences[mode][control.id] = control.value;
   }
   try {
-    localStorage.setItem("studio.glass.theme", mode);
+    localStorage.setItem(themeKey, mode);
     const key = storageKey(mode);
     for (const { id, value } of sliders) localStorage.setItem(key + id, value);
   } catch {
