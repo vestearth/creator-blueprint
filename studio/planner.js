@@ -105,6 +105,7 @@ export function planner({ main, esc, modal, label, go, lookup }) {
  )}</select>
  ${active ? button(action, action === "plan" ? "+ Schedule" : "+ Record post", "", "primary") : ""}</div>
  ${warnings}
+ ${view === "performance" ? lemonEntry(posts) : ""}
  ${
    view === "calendar"
      ? calendar(posts)
@@ -116,12 +117,45 @@ export function planner({ main, esc, modal, label, go, lookup }) {
       filter = e.target.value;
       draw();
     };
+    const quick = main.querySelector("#lemon-entry");
+    if (quick)
+      quick.onsubmit = (e) => {
+        e.preventDefault();
+        form("sample", quick.elements.post.value);
+      };
     const pick = main.querySelector("#metric");
     if (pick)
       pick.onchange = (e) => {
         metric = e.target.value;
         draw();
       };
+  }
+  function lemonEntry(posts) {
+    const editable = posts.filter((p) => item(p.owner).platform === "lemon8" && !archived(item(p.owner)));
+    if (!editable.length) return "";
+    const choices = editable.map((p) => [
+      p.id,
+      tag(p.owner) +
+        " · " +
+        display(p.at) +
+        " · " +
+        item(p.owner).title +
+        " · " +
+        p.account +
+        " · " +
+        p.id.split(":")[1],
+    ]);
+    return `<form id="lemon-entry" class="pbar sheet">
+      <strong><span class="badge lemon">Lemon8</span> กรอกสถิติ</strong>
+      <select name="post" aria-label="เลือกโพสต์ Lemon8" required>${options(choices, editable[0].id)}</select>
+      <button class="btn primary">กรอกยอด</button></form>`;
+  }
+  function counts(p) {
+    const platform = item(p.owner).platform;
+    const thai = { Views: "ยอดดู", Likes: "ถูกใจ", Saves: "บันทึก", Shares: "แชร์", Comments: "ความคิดเห็น" };
+    const lemon = platform === "lemon8";
+    return `<p>${lemon ? "กรอกยอดสะสมที่เห็นใน Lemon8 เว้นช่องที่ไม่ทราบไว้ ถ้ายอดเป็นศูนย์ให้ใส่ 0" : "Enter cumulative totals. Leave unknown values blank."}</p>
+      <div class="counts">${book.metrics[platform].map((k) => `<label>${lemon ? thai[k] : k}<input name="${k}" type="number" inputmode="numeric" min="0" step="1" placeholder="—"></label>`).join("")}</div>`;
   }
   function card(p) {
     const i = item(p.owner);
@@ -137,11 +171,12 @@ export function planner({ main, esc, modal, label, go, lookup }) {
   function form(type, ref = "", plan) {
     const p = book.posts.find((x) => x.id === ref);
     const owner = p?.owner || plan?.owner || ref;
+    const lemonSample = p && item(owner).platform === "lemon8";
     const choices = book.items.filter((i) => !archived(i));
     if (owner && !choices.some((i) => i.owner === owner)) return;
     const box = modal(
       {
-        sample: "Add snapshot",
+        sample: lemonSample ? "กรอกสถิติ Lemon8" : "Add snapshot",
         post: "Record publication",
         plan: plan ? "Edit schedule" : "Schedule a post",
       }[type],
@@ -157,10 +192,10 @@ export function planner({ main, esc, modal, label, go, lookup }) {
       initial,
     )}</select></label>
  ${p ? `<p>${esc(p.account)} · ${display(p.at)} · ${esc(p.version)}</p>` : ""}
- <label>${{ sample: "Observed", post: "Published", plan: "Planned" }[type]} · Bangkok (UTC+7)<input type="datetime-local" name="at" value="${when}" required></label>
+ <label>${{ sample: lemonSample ? "เวลาที่ดูสถิติ" : "Observed", post: "Published", plan: "Planned" }[type]} · Bangkok (UTC+7)<input type="datetime-local" name="at" value="${when}" required></label>
  ${type === "post" ? `<div id="match"></div>${input("url", "Full post URL · x.com or www.lemon8-app.com", "url")}${input("account", "Account")}${input("version", "Package version")}<label><input type="checkbox" name="confirmed" required> I published this post manually.</label><p>Records history only. Review and approval stay unchanged.</p>` : ""}
- ${p ? `<p>Enter cumulative totals. Leave unknown values blank.</p><div class="counts">${book.metrics[item(owner).platform].map((k) => `<label>${k}<input name="${k}" type="number" min="0" step="1"></label>`).join("")}</div>` : ""}
- <p role="alert"></p><button class="btn primary">Save ${type === "sample" ? "snapshot" : type === "plan" ? "schedule" : "record"}</button>
+ ${p ? counts(p) : ""}
+ <p role="alert"></p><button class="btn primary">${lemonSample ? "บันทึกสถิติ" : type === "sample" ? "Save snapshot" : type === "plan" ? "Save schedule" : "Save record"}</button>
  ${plan && type === "plan" ? '<button type="button" class="btn" id="cancel-plan">Remove schedule</button>' : ""}</form>`;
     const f = box.querySelector("form");
     if (type === "post") {
@@ -200,7 +235,16 @@ export function planner({ main, esc, modal, label, go, lookup }) {
             book.metrics[item(owner).platform].filter((k) => data[k] !== "").map((k) => [k, Number(data[k])]),
           );
         }
+        if (lemonSample && !Object.keys(body.values).length) throw Error("กรอกตัวเลขอย่างน้อย 1 ช่อง");
         await submit(body);
+        if (lemonSample) {
+          const note = document.createElement("p");
+          note.setAttribute("role", "status");
+          note.textContent = "บันทึกสถิติ Lemon8 " + tag(owner) + " แล้ว · " + display(body.at) + " ICT";
+          const picker = main.querySelector("#lemon-entry");
+          if (picker) picker.elements.post.value = p.id;
+          main.querySelector(".planner .pbar").after(note);
+        }
         dialog.close();
         dialog.remove();
       } catch (e) {

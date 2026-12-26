@@ -177,7 +177,10 @@ AI-generated Studio background served locally. It never enters content exports.
   from edits and leaves the board stage and outstanding checks intact.
 - **Performance** shows a reminder dot and outstanding 7- and 30-day
   check-ins when you open or refresh Studio. No background notifications
-  are sent. Use **+ Snapshot** at any time for cumulative counts. Leave
+  are sent. For Lemon8, choose a post in **กรอกสถิติ** and click **กรอกยอด**.
+  Enter totals manually and confirm the observation time. The picker lists
+  active Lemon8 posts and follows the platform filter. No screenshot,
+  account connection or API credit is needed. Use **+ Snapshot** at any time for cumulative counts. Leave
   unknown values blank. A later snapshot clears elapsed reminders for
   that post but keeps its actual observation time. Select a metric for
   latest totals and growth charts. Archived items have no active reminders.

@@ -345,6 +345,34 @@ test(
     }
     assert.equal(await evaluate('document.querySelectorAll(".growth circle").length'), 2);
     assert.deepEqual(await due(), ["#006 · Lemon8 · Day 30 · 2025-05-04"]);
+    assert.equal(
+      await evaluate('document.querySelector("#lemon-entry").elements.post.value'),
+      "lemon8:111111",
+    );
+    assert.equal(
+      await evaluate('document.querySelector("#lemon-entry").textContent.includes("#002")'),
+      false,
+    );
+    await click("#lemon-entry button");
+    await visible("#activity .counts");
+    await shot("lemon-manual-phone");
+    await click("#activity .primary");
+    assert.match(await evaluate('document.querySelector("#activity [role=alert]").textContent'), /อย่างน้อย/);
+    await fill("#activity [name=at]", "2025-04-13T12:00");
+    await fill("#activity [name=Saves]", "0");
+    await fill("#activity [name=Likes]", "34");
+    await fill("#activity [name=Shares]", "8");
+    await fill("#activity [name=Comments]", "2");
+    await click("#activity .primary");
+    await submitted();
+    assert.match(await evaluate('document.querySelector(".planner [role=status]").textContent'), /#006/);
+    const history = await (await fetch(base + "/api/activity")).json();
+    assert.deepEqual(history.posts.find((p) => p.id === "lemon8:111111").samples.at(-1).values, {
+      Saves: 0,
+      Likes: 34,
+      Shares: 8,
+      Comments: 2,
+    });
     await shot("performance-phone");
     await size(1440, 1000);
     await shot("performance");

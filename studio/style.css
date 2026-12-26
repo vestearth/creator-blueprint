@@ -1533,3 +1533,18 @@ nav .has-due::after {
     }
   }
 }
+#lemon-entry {
+  padding: 14px;
+  margin-top: 18px;
+}
+#lemon-entry select {
+  flex: 1 1 260px;
+  min-width: 0;
+  text-overflow: ellipsis;
+}
+#lemon-entry .lemon {
+  margin-right: 6px;
+}
+.counts input {
+  min-width: 0;
+}
