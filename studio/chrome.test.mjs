@@ -136,6 +136,7 @@ test(
     await click('header [data-mode="crystal"]');
     await shot("light-a-phone");
     for (const [suffix, name] of [
+      ["#dark", "frosted"],
       ["#b", "cream"],
       ["#a", "crystal"],
     ]) {
@@ -149,7 +150,18 @@ test(
     assert.equal(await evaluate("document.documentElement.dataset.glass"), "clear");
     await shot("clear-settings");
     await click('[data-mode="frosted"]');
-    assert.equal(lightInk, await evaluate(headingColor), "Light glass uses the same dark text as Frosted");
+    assert.equal(await evaluate(headingColor), "rgb(226, 232, 240)", "Glass Dark UI uses light text");
+    assert.equal(
+      await evaluate('document.querySelector(`[data-mode="frosted"]`).textContent'),
+      "Glass Dark UI",
+    );
+    assert.equal(
+      await evaluate('getComputedStyle(document.querySelector("main"),"::before").maskComposite'),
+      "exclude, exclude",
+    );
+    await click('[data-mode="cream"]');
+    assert.equal(lightInk, await evaluate(headingColor), "Light glass keeps its original dark text");
+    await click('[data-mode="frosted"]');
     await evaluate(`for (const [id, value] of [["blur", 14], ["opacity", 55]]) {
       const control = document.getElementById(id);
       control.value = value;
@@ -171,6 +183,12 @@ test(
     await click("#glass-settings [type=reset]");
     assert.match(await evaluate(glassStyle + ".backdropFilter"), /blur\(26px\)/);
     assert.match(await evaluate(glassStyle + ".backgroundColor"), /0\.6\)/);
+    await click("#adjust");
+    await shot("dark-board");
+    await size(390, 844);
+    await shot("dark-phone");
+    await size(1440, 1000);
+    await click("#adjust");
     await click('[data-mode="clear"]');
     assert.match(await evaluate(glassStyle + ".backdropFilter"), /blur\(4px\)/);
     assert.match(await evaluate(glassStyle + ".backgroundColor"), /0\.14/);

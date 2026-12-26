@@ -113,7 +113,10 @@ Switch light themes in the header without leaving the selected item.
 B is the default. Previously saved A preferences switch to B once on upgrade.
 Select A again to keep it on future visits. Direct theme links take precedence.
 Use **Adjust glass** (the sliders icon on phones) for fine tuning or to
-return to Clear dark or Frosted. Clear dark starts at 4 px blur and 14% tint opacity. Frosted keeps the earlier 26 px and 60% defaults.
+return to Clear dark or [Glass Dark UI](http://127.0.0.1:4317/#dark). Clear dark starts at 4 px blur and 14% tint opacity.
+Glass Dark UI replaces Frosted, preserving its saved sliders and 26 px / 60% defaults.
+The dark navy surfaces and masked outlines follow [Meng To’s Aura reference](https://www.aura.build/skills/35ee149a-f31b-48d3-aa0e-6796354963dc/glass-dark-ui).
+Select B to return to Cream.
 Each mode remembers its own values in this browser. Reset defaults affects
 only the selected mode. The system reduced transparency setting takes priority. The lounge photograph is an
 AI-generated Studio background served locally. It never enters content exports.

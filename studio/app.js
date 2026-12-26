@@ -488,7 +488,7 @@ function applyGlass() {
     preferences[mode][control.id] = control.value;
   }
   try {
-    localStorage.setItem(themeKey, mode);
+    if (location.hash !== "#dark") localStorage.setItem(themeKey, mode);
     const key = storageKey(mode);
     for (const { id, value } of sliders) localStorage.setItem(key + id, value);
   } catch {
@@ -508,13 +508,21 @@ function selectMode(name) {
 }
 for (const button of modes)
   button.onclick = () => {
-    if (["#a", "#b"].includes(location.hash)) history.replaceState(null, "", location.pathname);
+    if (["#a", "#b", "#dark"].includes(location.hash)) history.replaceState(null, "", location.pathname);
     selectMode(button.dataset.mode);
   };
 settings.oninput = applyGlass;
 settings.onreset = () => queueMicrotask(applyGlass);
 function openTheme() {
-  selectMode(location.hash === "#a" ? "crystal" : location.hash === "#b" ? "cream" : mode);
+  selectMode(
+    location.hash === "#dark"
+      ? "frosted"
+      : location.hash === "#a"
+        ? "crystal"
+        : location.hash === "#b"
+          ? "cream"
+          : mode,
+  );
 }
 window.addEventListener("hashchange", openTheme);
 openTheme();
