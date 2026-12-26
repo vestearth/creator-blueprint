@@ -262,6 +262,77 @@ test(
         "",
       );
     };
+    await click('header [data-mode="cream"]');
+    await size(1440, 1000);
+    await click("nav [data-view=history]");
+    await visible(".record");
+    assert.equal(await evaluate('document.querySelectorAll(".record").length'), 8);
+    await shot("history");
+    await size(390, 844);
+    await shot("history-phone");
+    await size(1440, 1000);
+    await click("nav [data-view=calendar]");
+    await visible(".days");
+    await click("[data-act=plan]");
+    await fill("#activity [name=owner]", "006-keyboard-profile/lemon8");
+    await fill("#activity [name=at]", "2025-04-03T12:30");
+    await click("#activity .primary");
+    await submitted();
+    await visible("[data-drag]");
+    await shot("calendar");
+    await size(390, 844);
+    await shot("month-phone");
+    await size(1440, 1000);
+    await evaluate(`{
+      const drag=document.querySelector("[data-drag]");
+      const dataTransfer=new DataTransfer();
+      drag.dispatchEvent(new DragEvent("dragstart",{bubbles:true,dataTransfer}));
+      document.querySelector('[data-ref="2025-04-04"]').dispatchEvent(new DragEvent("drop",{bubbles:true,dataTransfer}))
+    }`);
+    await visible('[data-ref="2025-04-04"] [data-drag]');
+    await click("[data-ref=week]");
+    assert.equal(await evaluate('document.querySelectorAll(".date").length'), 7);
+    await size(390, 844);
+    await shot("calendar-phone");
+    await click("[data-act=link]");
+    assert.equal(await evaluate('document.querySelectorAll("#activity").length'), 1);
+    await fill("#activity [name=url]", "https://www.lemon8-app.com/@sample/111111");
+    await fill("#activity [name=account]", "@sample");
+    await fill("#activity [name=version]", "fixture-1");
+    await fill("#activity [name=at]", "2025-04-04T13:30");
+    await click("#activity [name=confirmed]");
+    await click("#activity .primary");
+    await submitted();
+    await visible(".Posted");
+    assert.equal(await evaluate('document.querySelectorAll("[data-drag]").length'), 0);
+    await click("nav [data-view=performance]");
+    await visible(".growth");
+    const due = () =>
+      evaluate(
+        `Array.from(document.querySelectorAll('.remind [data-ref="lemon8:111111"]'),el=>el.textContent)`,
+      );
+    assert.deepEqual(await due(), [
+      "#006 · Lemon8 · Day 7 · 2025-04-11",
+      "#006 · Lemon8 · Day 30 · 2025-05-04",
+    ]);
+    for (const [at, count] of [
+      ["2025-04-11T14:00", "0"],
+      ["2025-04-12T10:00", "125"],
+    ]) {
+      await click('[data-act=sample][data-ref="lemon8:111111"]');
+      await fill("#activity [name=at]", at);
+      await fill("#activity [name=Views]", count);
+      await click("#activity .primary");
+      await submitted();
+    }
+    assert.equal(await evaluate('document.querySelectorAll(".growth circle").length'), 2);
+    assert.deepEqual(await due(), ["#006 · Lemon8 · Day 30 · 2025-05-04"]);
+    await shot("performance-phone");
+    await size(1440, 1000);
+    await shot("performance");
+    await click("nav [data-view=history]");
+    await visible(".record");
+    assert.equal(await evaluate('document.querySelectorAll(".record").length'), 9);
     await click("nav [data-view=board]");
     await click('header [data-mode="cream"]');
     await click("[data-layout=kanban]");

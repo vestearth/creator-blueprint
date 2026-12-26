@@ -1,3 +1,4 @@
+import { planner } from "./planner.js";
 const $ = (s) => document.querySelector(s);
 const main = $("main");
 const esc = (value) =>
@@ -305,7 +306,13 @@ function detail(r) {
         : r.platform === "core"
           ? documentPanel("Core script", r.docs["core-script.md"])
           : article(r)
-      : context + actions(r) + log + checks) +
+      : context +
+        (!archive(r) && r.platform !== "core"
+          ? '<button class="btn" data-record="' + key(r) + '">Record a published post</button>'
+          : "") +
+        actions(r) +
+        log +
+        checks) +
     '</section><aside class="sheet pad">' +
     (preview
       ? context + '<button class="btn primary" data-view="review">Review &amp; Export →</button>'
@@ -316,11 +323,20 @@ function detail(r) {
     "</aside></div>";
   $("#item").onchange = (e) => go(view, e.target.value);
 }
+const workspace = planner({
+  main,
+  esc,
+  modal,
+  label,
+  go,
+  lookup: (owner) => items.find((i) => key(i) === owner),
+});
 function draw() {
   document
     .querySelectorAll("nav button")
     .forEach((b) => b.setAttribute("aria-pressed", b.dataset.view === view));
   const r = items.find((x) => key(x) === current);
+  if (workspace.show(view)) return;
   if (view === "board" || !r) board();
   else detail(r);
 }
@@ -339,6 +355,7 @@ async function refresh() {
     if (!items.some((x) => key(x) === current)) current = items.length ? key(items[0]) : null;
     index = 0;
     draw();
+    workspace.refreshDue();
   } catch (e) {
     main.textContent = e.message;
   }
@@ -405,6 +422,7 @@ document.addEventListener("click", (e) => {
       btn,
       items.find((x) => key(x) === current),
     );
+  if (d.record) workspace.record(d.record);
   if (d.view) go(d.view);
   if (d.filter) {
     filter = d.filter;

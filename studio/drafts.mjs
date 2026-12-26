@@ -55,7 +55,10 @@ function source(root, id, platform) {
     hash.update(JSON.stringify([name, content]));
     docs[name] = content;
   }
+  const ledger = read(root, base + "activity.json")?.toString() ?? "[]";
+  hash.update(ledger);
   const editable =
+    !JSON.parse(ledger).some((event) => event.type === "post") &&
     pkg.state === "draft" &&
     !!pkg.checks &&
     pkg.checks.human_editorial_approval === false &&

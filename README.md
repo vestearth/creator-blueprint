@@ -105,7 +105,7 @@ npm run studio
 Open [Creator Studio](http://127.0.0.1:4317) using the numeric loopback address.
 Set `STUDIO_PORT` to change the port. Stop with Ctrl+C. Use a trusted checkout
 on a private machine. The server checks host and origin but has no user login.
-Other local processes can read the catalog and submit draft changes. Do not proxy it onto a network.
+Other local processes can read the catalog and submit draft and activity changes. Do not proxy it onto a network.
 
 Switch light themes in the header without leaving the selected item.
 [A · Crystal](http://127.0.0.1:4317/#a) starts with 3 px blur and 24% white tint.
@@ -158,9 +158,39 @@ AI-generated Studio background served locally. It never enters content exports.
   Lemon8 metadata, no outstanding Studio issues and a fresh successful
   validation of the exact snapshot. It downloads PNGs, the render manifest,
   caption and package YAML for local use. YAML may contain private notes.
-  Archived packages are read-only. Only draft creation and explicit saves
-  write content. Studio never records approval, publishes, replies, changes
-  repository exports or collects analytics.
+  Archived packages are read-only. Studio never records approval, publishes,
+  replies, changes repository exports or fetches remote metrics.
+
+### Publication history, performance and calendar
+
+- **Publishing History** combines existing YAML publication records with new
+  manual records, including posts from archived items. Use **Record post**
+  here or in Review & Export. Confirm the account, package version, actual
+  time and full HTTPS post URL. Use an X status link or the expanded
+  Lemon8 /@handle/number link. Short links are not resolved. Open a post
+  link only if you want to visit the platform. Reposting the same story
+  with a new post ID creates an independent record. Reusing an ID on the
+  same platform is rejected. Recording history protects the original draft
+  from edits and leaves the board stage and outstanding checks intact.
+- **Performance** shows a reminder dot and outstanding 7- and 30-day
+  check-ins when you open or refresh Studio. No background notifications
+  are sent. Use **+ Snapshot** at any time for cumulative counts. Leave
+  unknown values blank. A later snapshot clears elapsed reminders for
+  that post but keeps its actual observation time. Select a metric for
+  latest totals and growth charts. Archived items have no active reminders.
+- **Calendar** uses Bangkok time (UTC+7). Select a day, schedule a post,
+  then drag the planned entry or use Edit to change the date and time.
+  Switch between Month and Week. A blue mark denotes a plan, green a post
+  and amber a check-in. Select the planned date and choose Record post
+  to link the actual publication, even when posted late. Only plans move.
+
+Studio stores new entries in an ordered JSON array in each platform's
+`content/<id>-<slug>/outputs/<platform>/activity.json`. Existing package YAML
+and review notes remain unchanged. Back up the activity files alongside
+your drafts. They contain personal data. Each save checks the current
+package and activity revisions before replacing the file. Refresh and
+reopen the form after a conflict. Use a single Studio server per checkout.
+There is no automatic import of historical metrics from free-form notes.
 
 Scope is the current numeric ID and lowercase slug layout, package YAML
 subset, standard file names, PNG images and trusted repository render tools

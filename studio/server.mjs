@@ -1,3 +1,4 @@
+import { activity } from "./activity.mjs";
 import { openDraft, payload, writeDraft } from "./drafts.mjs";
 import http from "node:http";
 import fs from "node:fs";
@@ -116,12 +117,14 @@ export function studio(root = home) {
         const page = url === "/" ? "index.html" : url.slice(1);
         const mime = new Map([
           ["index.html", "text/html; charset=utf-8"],
+          ["planner.js", "text/javascript"],
           ["app.js", "text/javascript"],
           ["style.css", "text/css"],
           ["lounge.jpg", "image/jpeg"],
         ]);
         if (mime.has(page)) return send(200, read(home, "studio/" + page), mime.get(page));
         if (Object.hasOwn(fonts, page)) return send(200, read(home, fonts[page]), "font/woff2");
+        if (url === "/api/activity") return send(200, activity(root));
         if (url === "/api/items") return send(200, catalog(root, renders));
         const draft = url.match(/^\/api\/draft\/([a-z0-9-]+)\/(x-article|lemon8)$/);
         if (draft) return send(200, openDraft(root, draft[1], draft[2]));
@@ -135,6 +138,11 @@ export function studio(root = home) {
       }
       if (method === "POST") {
         if (headers.origin !== origin || headers["x-studio"] !== "1") return reject();
+        if (url === "/api/activity") {
+          const data = await payload(req);
+          if (busy) return send(409, { log: "A command is running" });
+          return send(200, activity(root, data));
+        }
         if (url === "/api/draft") {
           const data = await payload(req);
           if (busy) return send(409, { log: "A command is running" });

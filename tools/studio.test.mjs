@@ -30,7 +30,7 @@ async function api(t, root) {
       method: "POST",
       headers: { origin, "x-studio": "1", "if-match": version, ...extra },
     });
-  return { get, post };
+  return { get, post, origin };
 }
 test("board separates archive and recorded approval from verification and rights", (t) => {
   const rows = catalog(repo);
@@ -50,7 +50,8 @@ test("board separates archive and recorded approval from verification and rights
   const dir = "content/010-agent-control";
   fs.cpSync(path.join(repo, dir), path.join(root, dir), { recursive: true });
   const file = path.join(root, dir, "outputs/x-article/package.yaml");
-  const draft = fs.readFileSync(file, "utf8")
+  const draft = fs
+    .readFileSync(file, "utf8")
     .replace(/^state: published$/m, "state: ready-to-publish")
     .replace(/^  (published_at|url): .+$/gm, "  $1: null");
   fs.writeFileSync(file, draft);
@@ -267,4 +268,141 @@ test("Card writes allow just text and keep pending gates and render metadata int
   assert.equal(row.draftCards[1].order, 2);
   assert.equal(row.draftCards[0].title, "New title");
   assert.equal(row.checks.human_editorial_approval, "Pending");
+});
+
+test("publication history, repeated posts, samples and rescheduling are local and revision checked", async (t) => {
+  const root = fixture(t);
+  const owner = id + "/lemon8";
+  const file = path.join(root, out, "package.yaml");
+  const original = fs.readFileSync(file, "utf8");
+  const archive = "002-ai-agent";
+  fs.cpSync(path.join(repo, "content", archive), path.join(root, "content", archive), { recursive: true });
+  const { get, origin } = await api(t, root);
+  const load = async () => (await get("/api/activity")).json();
+  let data = await load();
+  assert.equal(data.posts.length, 1);
+  const send = async (body, status = 200, source = origin) => {
+    const response = await fetch(origin + "/api/activity", {
+      method: "POST",
+      headers: { "content-type": "application/json", origin: source, "x-studio": "1" },
+      body: JSON.stringify({ owner, revision: data.revision, ...body }),
+    });
+    const result = await response.json();
+    assert.equal(response.status, status, result.log);
+    if (status === 200) data = result;
+  };
+  const plan = { type: "plan", at: "2024-03-01T15:00:00Z" };
+  await send(plan, 403, "https://example.org");
+  await send({ ...plan, owner: "../test" }, 403);
+  await send({ ...plan, owner: archive + "/lemon8" }, 403);
+  await send({ ...plan, at: "bad" }, 400);
+  const old = data.revision;
+  await send(plan);
+  await send({ ...plan, revision: old }, 409);
+  const planId = data.plans[0].id;
+  await send({ ...plan, plan: planId, at: "2024-03-02T15:00:00Z" });
+  assert.equal(data.plans.length, 1);
+  assert.equal(data.plans[0].at, "2024-03-02T15:00:00Z");
+  const post = {
+    type: "post",
+    url: "https://www.lemon8-app.com/@test/123",
+    account: "@test",
+    version: "v1",
+    at: "2024-03-03T12:00:00Z",
+    confirmed: true,
+  };
+  await send({ ...post, confirmed: false }, 400);
+  await send({ ...post, url: "javascript:alert(1)" }, 400);
+  await send({ ...post, url: "https://x.com/test/status/123" }, 400);
+  await send({ ...post, plan: planId });
+  assert.equal(data.plans.length, 0);
+  await send({ ...post, url: post.url + "?region=th" }, 409);
+  await send({ ...post, url: post.url + "4" });
+  assert.equal(data.posts.length, 3);
+  const sample = { type: "sample", post: "lemon8:123", at: "2024-03-10T12:00:00Z", values: { Views: 0 } };
+  await send({ ...sample, values: { Views: -1 } }, 400);
+  await send({ ...sample, values: {} }, 400);
+  await send({ ...sample, at: plan.at }, 400);
+  await send(sample);
+  await send(sample, 409);
+  await send({ ...sample, values: { Likes: 1 }, at: "2024-04-12T12:00:00Z" });
+  const posts = (await load()).posts;
+  assert.deepEqual(
+    posts.find((p) => p.id === sample.post).samples.map((s) => s.values),
+    [{ Views: 0 }, { Likes: 1 }],
+  );
+  assert.equal(posts.find((p) => p.id === "lemon8:1234").samples.length, 0);
+  assert.equal(fs.readFileSync(file, "utf8"), original);
+  await send(plan);
+  await send({ type: "cancel", at: plan.at, plan: data.plans[0].id });
+  assert.equal(data.plans.length, 0);
+  fs.appendFileSync(file, "\n");
+  await send(plan, 409);
+  const ledger = path.join(root, out, "activity.json");
+  fs.unlinkSync(ledger);
+  fs.symlinkSync(file, ledger);
+  await send(plan, 500);
+  assert.equal(fs.readFileSync(file, "utf8"), original + "\n");
+});
+
+test("recording a publication protects previously editable drafts", async (t) => {
+  const root = fixture(t);
+  const { openDraft, writeDraft } = await import("../studio/drafts.mjs");
+  const { activity } = await import("../studio/activity.mjs");
+  fs.cpSync(path.join(repo, "templates"), path.join(root, "templates"), { recursive: true });
+  const platform = "x-article";
+  const created = writeDraft(root, {
+    action: "create",
+    title: "Activity sample",
+    slug: "activity",
+    platform,
+  });
+  const before = openDraft(root, created.id, platform);
+  assert.ok(before.editable);
+  activity(root, {
+    revision: activity(root).revision,
+    owner: created.id + "/" + platform,
+    type: "post",
+    at: "2024-03-10T12:00:00Z",
+    url: "https://x.com/sample/status/123",
+    version: "v1",
+    account: "@sample",
+    confirmed: true,
+  });
+  assert.equal(openDraft(root, created.id, platform).editable, false);
+  assert.throws(
+    () =>
+      writeDraft(root, {
+        action: "save",
+        id: created.id,
+        platform,
+        file: "article-draft.md",
+        text: "edited",
+        revision: before.revision,
+      }),
+    /changed/,
+  );
+});
+
+test("a later YAML publication matching Studio history keeps the same post and its snapshots", async (t) => {
+  const root = fixture(t);
+  const { activity } = await import("../studio/activity.mjs");
+  const owner = id + "/lemon8";
+  const at = "2024-01-01T00:00:00Z";
+  const url = "https://www.lemon8-app.com/@sample/456";
+  const save = (event) => activity(root, { owner, revision: activity(root).revision, ...event });
+  save({ type: "post", confirmed: true, at, url, account: "@sample", version: "v1" });
+  save({ type: "sample", at, post: "lemon8:456", values: { Views: 4 } });
+  const file = path.join(root, out, "package.yaml");
+  fs.writeFileSync(
+    file,
+    fs
+      .readFileSync(file, "utf8")
+      .replace('target_account: ""', 'target_account: "@sample"')
+      .replace("published_at: null", 'published_at: "' + at + '"')
+      .replace("url: null", 'url: "' + url + '"'),
+  );
+  const book = activity(root);
+  assert.equal(book.posts.length, 1);
+  assert.equal(book.posts[0].samples[0].values.Views, 4);
 });
