@@ -1,0 +1,20 @@
+[
+  ["KB-001", "001-keyboard-layout"],
+  ["KB-002", "004-keyboard-switch"],
+  ["KB-003", "006-keyboard-profile"],
+  ["KB-004", "018-keycap-fit"],
+  ["AI-001", "002-ai-agent"],
+  ["AI-002", "003-mcp"],
+  ["AI-003", "005-agent-autoloop"],
+  ["AI-004", "007-agent-mistakes-checks"],
+  ["AI-005", "008-ai-skill"],
+  ["AI-006", "009-workflow-vs-agent"],
+  ["AI-007", "010-agent-control"],
+  ["AI-008", "011-first-skill"],
+  ["AI-009", "012-mcp-now"],
+  ["AI-010", "013-context"],
+  ["AI-011", "014-multi-ai"],
+  ["AI-012", "015-agent-vs-agentic"],
+  ["AI-013", "016-dev-roles-2027"],
+  ["AI-014", "017-weekly-ai-2026-12-28"]
+]

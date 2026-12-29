@@ -129,7 +129,13 @@ AI-generated Studio background served locally. It never enters content exports.
 - **Kanban** groups the same filtered records by the recorded stage. Empty
   stages show their counts above the lanes. Switching to Table keeps the
   search and filters. Neither view moves items through approval.
-- **New Content** takes a title, platform and unique lowercase ASCII slug.
+- **Series numbers** group Keyboard (KB) and AI on the board, highest number
+  first within each series. Search for `KB-002`, `#004` or `004-keyboard-switch`
+  to find the same story. Use Archived for archived packages. Multiple outputs
+  share one story number. Publication history stays in date order.
+- **New Content** takes a title, platform, optional series and unique lowercase ASCII slug.
+  Choose the series independently of the platform. No series keeps just the global ID.
+  Save as new draft takes the next number in the original series.
   Create draft writes a new numbered content folder immediately. It uses
   templates/core and the platform templates for X Article or Lemon8.
   Closing the editor leaves this starter on disk. Complete the source ledger,
@@ -189,6 +195,17 @@ AI-generated Studio background served locally. It never enters content exports.
   Switch between Month and Week. A blue mark denotes a plan, green a post
   and amber a check-in. Select the planned date and choose Record post
   to link the actual publication, even when posted late. Only plans move.
+
+[studio/series.json](studio/series.json) reserves original folder IDs and
+display numbers for the initial 18 stories, including drafts and archives.
+Numbers follow the original editorial sequence, independent of publication dates.
+Keep the pairs stable even in partial checkouts. For later stories Studio writes
+`series_id: "KB-005"` (for example) in the new core brief's front matter.
+Use that field for manual additions too. Assign each story once. Duplicate
+numbers or invalid assignments show a warning and block new drafts until corrected.
+Use one working checkout for allocation. Separate checkouts cannot see each
+other's new drafts. Keep the original folder ID for paths, CLI commands, public
+references and history. Series numbers never rewrite covers, captions or exports.
 
 Studio stores new entries in an ordered JSON array in each platform's
 `content/<id>-<slug>/outputs/<platform>/activity.json`. Existing package YAML

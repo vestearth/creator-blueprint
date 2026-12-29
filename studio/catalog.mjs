@@ -44,8 +44,57 @@ export function list(root, relative) {
   const dir = safe(root, relative, true);
   return dir ? fs.readdirSync(dir, { withFileTypes: true }) : [];
 }
+// Reserve historical aliases even when the checkout has only part of the library.
+// New drafts carry their own alias so the existing atomic folder write is sufficient.
+export function seriesIndex(root, entries) {
+  const aliases = new Map();
+  const used = new Set();
+  const numbers = new Map();
+  const highest = { AI: 0, KB: 0 };
+  function reserve(id) {
+    const number = Number(id.split("-")[0]);
+    if (!Number.isSafeInteger(number)) throw Error("Invalid content number: " + id);
+    if (numbers.has(number) && numbers.get(number) !== id)
+      throw Error("Duplicate content number: " + id + " and " + numbers.get(number));
+    numbers.set(number, id);
+  }
+  function assign(alias, id) {
+    const match = typeof alias === "string" && /^(AI|KB)-(\d{3,})$/.exec(alias);
+    const n = Number(match?.[2]);
+    if (!Number.isSafeInteger(n) || n < 1 || String(n).padStart(3, "0") !== match[2])
+      throw Error("Invalid series number for " + id);
+    if (aliases.has(id) || used.has(alias)) throw Error("Duplicate series assignment: " + alias + " / " + id);
+    aliases.set(id, alias);
+    used.add(alias);
+    highest[match[1]] = Math.max(highest[match[1]], n);
+  }
+  const records = JSON.parse(read(root, "studio/series.json") ?? "[]");
+  if (!Array.isArray(records)) throw Error("Expected a list in studio/series.json");
+  for (const pair of records) {
+    if (!Array.isArray(pair) || pair.length !== 2 || typeof pair[1] !== "string" || !idPattern.test(pair[1]))
+      throw Error("Invalid entry in studio/series.json");
+    reserve(pair[1]);
+    assign(...pair);
+  }
+  for (const entry of entries) {
+    if (!entry.isDirectory() || !idPattern.test(entry.name)) continue;
+    reserve(entry.name);
+    const brief = read(root, "content/" + entry.name + "/core/brief.md")?.toString();
+    const header = brief?.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/)?.[1] ?? "";
+    for (const [line] of header.matchAll(/^series_id:.*$/gm))
+      assign(parsePackageYaml(line).series_id, entry.name);
+  }
+  return { aliases, highest, maxId: Math.max(0, ...numbers.keys()) };
+}
 export function catalog(root, renders) {
-  return list(root, "content")
+  const entries = list(root, "content");
+  let series;
+  try {
+    series = seriesIndex(root, entries);
+  } catch (error) {
+    series = { error: error.message };
+  }
+  return entries
     .filter((d) => d.isDirectory() && idPattern.test(d.name))
     .sort((a, b) => b.name.localeCompare(a.name))
     .flatMap(({ name: id }) => {
@@ -56,9 +105,12 @@ export function catalog(root, renders) {
       } catch {
         platforms = ["core"];
       }
-      return (platforms.length ? platforms : ["core"]).map(
-        (platform) => inspect(root, id, platform, renders).row,
-      );
+      return (platforms.length ? platforms : ["core"]).map((platform) => {
+        const { row } = inspect(root, id, platform, renders);
+        if (series.error) row.seriesError = series.error;
+        else if (series.aliases.has(id)) row.seriesId = series.aliases.get(id);
+        return row;
+      });
     });
 }
 export function inspect(root, id, platform, renders = new Map()) {

@@ -10,7 +10,7 @@ const esc = (value) =>
 const label = (p) => ({ "x-article": "X Article", lemon8: "Lemon8", core: "Core" })[p];
 const key = (r) => r.id + "/" + r.platform;
 const archive = (r) => r.state === "archived";
-const num = (r) => "#" + r.id.split("-")[0];
+const num = (r) => (r.seriesId ? r.seriesId + " · " : "") + "#" + r.id.split("-")[0];
 const badge = (r) =>
   '<span class="badge ' + (r.platform === "lemon8" ? "lemon" : "") + '">' + label(r.platform) + "</span>";
 const words = (s) => esc(s).replaceAll(/[_-]/g, " ");
@@ -50,6 +50,14 @@ function board() {
     '<div class="heading"><h1>Content Board</h1><div class="board-tools"><label class="search"><svg viewBox="0 0 24 24" width="19" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input type="search" placeholder="Search titles or IDs" aria-label="Search titles or IDs" value="' +
     esc(query) +
     '"><kbd>/</kbd></label><button class="btn primary" id="new-content">＋ New Content</button></div></div><div class="controls"><div id="filters"></div><div class="board-tools"><div class="layout"><button data-layout="table">Table</button><button data-layout="kanban">Kanban</button></div><select aria-label="Platform" id="platform"><option value="">All platforms</option><option value="lemon8">Lemon8</option><option value="x-article">X Article</option><option value="core">Core only</option></select></div></div><section class="sheet" id="list"></section>';
+  if (items[0]?.seriesError) {
+    const warning = document.createElement("p");
+    warning.className = "notice";
+    warning.setAttribute("role", "alert");
+    warning.textContent =
+      "Showing original IDs. Resolve numbering before creating drafts. " + items[0].seriesError;
+    $("#list").before(warning);
+  }
   $("#platform").value = platform;
   $("#platform").onchange = (e) => {
     platform = e.target.value;
@@ -103,7 +111,7 @@ function rows() {
           "<span><small>" +
           num(r) +
           " · " +
-          esc(r.id.slice(num(r).length)) +
+          esc(r.id.replace(/^\d+-/, "")) +
           "</small>" +
           esc(r.title) +
           "</span></button>" +
@@ -329,6 +337,7 @@ const workspace = planner({
   modal,
   label,
   go,
+  num,
   lookup: (owner) => items.find((i) => key(i) === owner),
 });
 function draw() {
@@ -352,6 +361,7 @@ async function refresh() {
     const res = await fetch("/api/items");
     if (!res.ok) throw Error("Cannot read catalog");
     items = await res.json();
+    items.sort((a, b) => (b.seriesId || "").localeCompare(a.seriesId || "", "en", { numeric: true }));
     if (!items.some((x) => key(x) === current)) current = items.length ? key(items[0]) : null;
     index = 0;
     draw();
@@ -684,7 +694,7 @@ window.addEventListener("beforeunload", (e) => {
 function newContent() {
   const box = modal("New Content");
   box.innerHTML =
-    '<form id="create"><label>Title<input name="title" required maxlength="180" placeholder="What will readers learn?"></label><label>Platform<select name="platform"><option value="x-article">X Article · AI</option><option value="lemon8">Lemon8 · Keyboards</option></select></label><label>Folder slug<input name="slug" required maxlength="70" pattern="[a-z0-9]+(-[a-z0-9]+)*" placeholder="keyboard-guide"></label><p>Studio assigns the next ID and creates a new core and draft. Verification and approval start pending.</p><p role="alert"></p><button class="btn primary">Create draft</button></form>';
+    '<form id="create"><label>Title<input name="title" required maxlength="180" placeholder="What will readers learn?"></label><label>Platform<select name="platform"><option value="x-article">X Article</option><option value="lemon8">Lemon8</option></select></label><label>Series<select name="series"><option value="">No series</option><option value="KB">Keyboard · KB</option><option value="AI">AI</option></select></label><label>Folder slug<input name="slug" required maxlength="70" pattern="[a-z0-9]+(-[a-z0-9]+)*" placeholder="keyboard-guide"></label><p>Studio assigns the next content ID and a separate number for the selected series. Verification and approval start pending.</p><p role="alert"></p><button class="btn primary">Create draft</button></form>';
   const form = box.querySelector("form");
   const { title, slug } = form.elements;
   let custom = false;

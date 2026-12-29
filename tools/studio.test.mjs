@@ -171,6 +171,128 @@ async function draftFixture(t) {
   return { root, write, open, get };
 }
 const newX = { action: "create", title: "ทดสอบ AI", slug: "test-ai", platform: "x-article" };
+
+const inventory = [
+  "001-keyboard-layout",
+  "002-ai-agent",
+  "003-mcp",
+  "004-keyboard-switch",
+  "005-agent-autoloop",
+  "006-keyboard-profile",
+  "007-agent-mistakes-checks",
+  "008-ai-skill",
+  "009-workflow-vs-agent",
+  "010-agent-control",
+  "011-first-skill",
+  "012-mcp-now",
+  "013-context",
+  "014-multi-ai",
+  "015-agent-vs-agentic",
+  "016-dev-roles-2027",
+  "017-weekly-ai-2026-12-28",
+  "018-keycap-fit",
+];
+
+test("Studio numbers the 18 stories by series across archives and platforms, preserving IDs", async (t) => {
+  const { root, get, write, open } = await draftFixture(t);
+  fs.mkdirSync(path.join(root, "studio"));
+  fs.copyFileSync(path.join(repo, "studio/series.json"), path.join(root, "studio/series.json"));
+  for (const name of inventory) fs.mkdirSync(path.join(root, "content", name), { recursive: true });
+  fs.mkdirSync(path.join(root, "content/003-mcp/outputs/lemon8"), { recursive: true });
+  fs.mkdirSync(path.join(root, "content/003-mcp/outputs/x-article"));
+  const rows = await (await get("/api/items")).json();
+  assert.equal(rows.length, 19);
+  const labels = new Map(rows.map((r) => [r.id, r.seriesId]));
+  assert.deepEqual(
+    inventory.map((name) => labels.get(name)),
+    [
+      "KB-001",
+      "AI-001",
+      "AI-002",
+      "KB-002",
+      "AI-003",
+      "KB-003",
+      "AI-004",
+      "AI-005",
+      "AI-006",
+      "AI-007",
+      "AI-008",
+      "AI-009",
+      "AI-010",
+      "AI-011",
+      "AI-012",
+      "AI-013",
+      "AI-014",
+      "KB-004",
+    ],
+  );
+  assert.equal(rows.filter((r) => r.seriesId === "AI-002").length, 2);
+  assert.equal(new Set(labels.values()).size, 18);
+  assert.equal(rows.find((r) => r.id === id).canExport, true);
+  assert.equal((await write({ ...newX, series: "KB-003" })).status, 400);
+  const first = await (await write({ ...newX, platform: "lemon8", series: "AI" })).json();
+  assert.equal(first.id, "019-test-ai");
+  const second = await (await write({ ...newX, slug: "kb", series: "KB" })).json();
+  assert.equal(second.id, "020-kb");
+  const original = { id, platform: "lemon8" };
+  const { docs, revision } = await open(original);
+  const copy = await (
+    await write({
+      ...original,
+      action: "copy",
+      slug: "profile-copy",
+      title: "Copy",
+      revision,
+      file: "caption.md",
+      text: "Copy",
+      cards: JSON.parse(docs["cards.json"]).cards.map(() => ({})),
+    })
+  ).json();
+  const after = catalog(root);
+  assert.deepEqual(
+    [first, second, copy].map((x) => after.find((r) => r.id === x.id).seriesId),
+    ["AI-015", "KB-005", "KB-006"],
+  );
+  assert.equal((await open(original)).revision, revision);
+});
+
+test("A partial catalog reserves missing numbers and rejects conflicting series metadata", async (t) => {
+  const { root, write } = await draftFixture(t);
+  fs.mkdirSync(path.join(root, "studio"));
+  const map = path.join(root, "studio/series.json");
+  fs.writeFileSync(
+    map,
+    JSON.stringify([
+      ["AI-014", "017-weekly"],
+      ["KB-004", "018-keycap-fit"],
+    ]),
+  );
+  const created = await (await write({ ...newX, series: "KB" })).json();
+  assert.equal(created.id, "019-test-ai");
+  const rows = catalog(root);
+  assert.equal(rows.find((r) => r.id === created.id).seriesId, "KB-005");
+  assert.equal(rows.find((r) => r.id === id).seriesId, undefined);
+  for (const conflict of [
+    [["KB-005", id]],
+    [
+      ["AI-001", id],
+      ["KB-001", id],
+    ],
+    [
+      ["KB-001", id],
+      ["KB-001", "007-two"],
+    ],
+    [["KB-001", "6-other"]],
+    [["KB-000", id]],
+    [["AI-01", id]],
+    [["OTHER-001", id]],
+  ]) {
+    fs.writeFileSync(map, JSON.stringify(conflict));
+    assert.equal((await write({ ...newX, slug: "blocked", series: "AI" })).status, 409);
+    assert.ok(catalog(root).every((r) => r.seriesError && !r.seriesId));
+  }
+});
+
 test("New content is unique and unapproved, and stale draft saves fail closed", async (t) => {
   const { root, write, open } = await draftFixture(t);
   const created = await (await write(newX)).json();

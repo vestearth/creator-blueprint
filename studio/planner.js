@@ -6,10 +6,10 @@ const instant = (value) => new Date(value + ":00+07:00").toISOString();
 const titles = { history: "Publishing History", performance: "Performance", calendar: "Calendar" };
 const byDate = (a, b) => Date.parse(b.at) - Date.parse(a.at);
 const archived = (item) => item.state === "archived";
-const tag = (owner) => "#" + owner.split("-")[0];
 const dueAt = (post, n) => Date.parse(post.at) + n * day;
 const pending = (post, n) => !post.samples.some((s) => Date.parse(s.at) >= dueAt(post, n));
-export function planner({ main, esc, modal, label, go, lookup }) {
+export function planner({ main, esc, modal, label, go, lookup, num }) {
+  const tag = (owner) => num(lookup(owner) ?? { id: owner });
   let book,
     view,
     request = 0,

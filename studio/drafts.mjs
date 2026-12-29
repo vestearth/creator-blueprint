@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { createHash, randomUUID } from "node:crypto";
-import { idPattern, list, read, safe } from "./catalog.mjs";
+import { idPattern, list, read, safe, seriesIndex } from "./catalog.mjs";
 import { parsePackageYaml } from "../tools/lib/lemon8.mjs";
 
 const platforms = {
@@ -129,7 +129,15 @@ function create(root, data, from) {
     "Slug already exists. Choose another.",
     409,
   );
-  const next = 1 + Math.max(0, ...entries.map((e) => Number(e.name.match(/^(\d+)-/)?.[1] || 0)));
+  let index;
+  try {
+    index = seriesIndex(root, entries);
+  } catch (error) {
+    check(false, error.message, 409);
+  }
+  const series = from ? index.aliases.get(data.id)?.split("-")[0] : data.series;
+  check(series === undefined || series === "" || series === "AI" || series === "KB", "Invalid series");
+  const next = 1 + Math.max(index.maxId, ...entries.map((e) => Number(e.name.match(/^(\d+)-/)?.[1] || 0)));
   check(Number.isSafeInteger(next));
   const number = String(next).padStart(3, "0");
   const id = number + "-" + slug;
@@ -137,8 +145,16 @@ function create(root, data, from) {
   for (const name of ["brief.md", "research.md", "core-script.md", "verification.md"])
     files["core/" + name] = template(root, "core/" + name);
   const titleLine = "title: " + JSON.stringify(title.trim());
+  let idLine = 'id: "' + number + '"';
+  if (series) {
+    const n = index.highest[series] + 1;
+    check(Number.isSafeInteger(n), "Series number out of range", 409);
+    const alias = series + "-" + String(n).padStart(3, "0");
+    idLine += '\nseries_id: "' + alias + '"';
+  }
+  check(files["core/brief.md"].includes('id: ""'), "Missing brief ID", 409);
   files["core/brief.md"] = files["core/brief.md"]
-    .replace('id: ""', 'id: "' + number + '"')
+    .replace('id: ""', idLine)
     .replace('title: ""', () => titleLine)
     .replace('created: ""', 'created: "' + new Date().toLocaleDateString("sv-SE") + '"');
   const out = "outputs/" + platform + "/";

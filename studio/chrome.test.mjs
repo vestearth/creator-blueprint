@@ -34,6 +34,16 @@ test(
           filter: (src) => path.basename(src) !== "activity.json",
         });
     }
+    // Mix numbered stories with legacy ones that have no series metadata.
+    fs.mkdirSync(path.join(root, "studio"));
+    fs.writeFileSync(
+      path.join(root, "studio/series.json"),
+      JSON.stringify([
+        ["KB-001", "001-keyboard-layout"],
+        ["KB-002", "004-keyboard-switch"],
+        ["AI-007", "010-agent-control"],
+      ]),
+    );
     const server = studio(root).listen(0, "127.0.0.1");
     await once(server, "listening");
     t.after(() => server.close());
@@ -116,6 +126,22 @@ test(
     await wait(() => evaluate('!!document.querySelector(".title")'));
     assert.equal(await evaluate("document.documentElement.dataset.glass"), "cream");
     await shot("board");
+    assert.deepEqual(
+      await evaluate('Array.from(document.querySelectorAll(".title small"), s => s.textContent).slice(0,3)'),
+      ["KB-002 · #004 · keyboard-switch", "KB-001 · #001 · keyboard-layout", "AI-007 · #010 · agent-control"],
+    );
+    for (const query of ["kb-002", "#004", "004-keyboard-switch", ""]) {
+      await evaluate(`{
+        const input = document.querySelector(".search input");
+        input.value = "${query}";
+        input.dispatchEvent(new Event("input"));
+      }`);
+      if (query)
+        assert.deepEqual(
+          await evaluate('Array.from(document.querySelectorAll(".title"), b => b.dataset.preview)'),
+          ["004-keyboard-switch/lemon8"],
+        );
+    }
     await evaluate(`localStorage.removeItem("studio.glass.theme.v2");
       localStorage.setItem("studio.glass.theme", "crystal");
       window.beforeReload = true`);
@@ -413,6 +439,7 @@ test(
     await click("#new-content");
     await fill("#create [name=title]", "ทดสอบ AI");
     await fill("#create [name=slug]", "editor-test");
+    await fill("#create [name=series]", "AI");
     await click("#create button");
     await visible("#markdown");
     await fill("#markdown", "# บทความ\n\n**ตัวอย่าง** <img id=evil>");
@@ -474,6 +501,7 @@ test(
     await click("#new-content");
     await fill("#create [name=title]", "Keyboard sample");
     await fill("#create select", "lemon8");
+    await fill("#create [name=series]", "KB");
     await click("#create button");
     await visible("[data-field=title]");
     await fill("[data-field=title]", "Cover test");
@@ -488,6 +516,17 @@ test(
     await click("nav [data-view=board]");
     await click("[data-layout=kanban]");
     assert.equal(await evaluate('document.querySelectorAll(".tile").length'), 11);
+    for (const [prefix, number] of [
+      ["011", "AI-008"],
+      ["012", "KB-003"],
+      ["013", "KB-004"],
+    ]) {
+      assert.ok(
+        await evaluate(
+          `document.querySelector('.tile [data-preview^="${prefix}"] small').textContent.startsWith("${number} · #${prefix}")`,
+        ),
+      );
+    }
     await shot("kanban-phone");
     await size(1440, 1000);
     await shot("kanban");
