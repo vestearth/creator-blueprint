@@ -38,10 +38,10 @@ source_notes:
   - "Full source ledger: ../../core/research.md"
   - "Card mapping: source-notes.md"
 publication:
-  target_account: ""
+  target_account: "@sichol_korjitmate"
   scheduled_at: null
-  published_at: null
-  url: null
+  published_at: "2026-09-22T03:18:19+07:00"
+  url: "https://www.lemon8-app.com/@sichol_korjitmate/7688066023974568456?region=th"
   package_version: "lemon8-ai-signal-map-v4-freeze-2026-09-22"
 checks:
   verification_passed: true
@@ -60,3 +60,6 @@ review_notes:
   - "No realistic synthetic media is present; recheck Lemon8 disclosure requirements immediately before publishing."
   - "Draft render may be reviewed before approval, but must not be published yet."
   - "2026-10-09: human verification and editorial approval recorded (Earth); disclosure checked against Lemon8 Thai community guidelines and supplemental terms, no AI or brand-mention label required."
+publication_notes:
+  - "Confirmed on the public EarTh profile and post on 2026-12-26. Published title: AI : Prompt vs Agent"
+  - "The Prompt → Answer and Goal → Loop → Done diagrams and caption match this item. Publication predates the approval recorded on 2026-10-09. The exact uploaded revision is unconfirmed. Keep this adaptation archived."

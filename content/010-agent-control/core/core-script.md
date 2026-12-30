@@ -6,7 +6,7 @@ This narrative is reconstructed from the approved X Article draft so the
 content item has a platform-independent core. The draft wording remains in
 `outputs/x-article/article-draft.md`. Claim IDs point to `research.md`.
 
-This item is approved and not published.
+Published on X on 2026-12-24.
 
 ## Working title
 

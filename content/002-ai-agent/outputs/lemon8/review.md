@@ -1,13 +1,19 @@
 # Lemon8 Review and Learning
 
-Status: `not-published`
+Status: `published` (archived adaptation)
 
 ## Publication
 
-- URL:
-- Published at:
-- Observation window:
-- Package version: `lemon8-ai-signal-map-v4-freeze-2026-09-22`
+- Account: EarTh (`@sichol_korjitmate`)
+- Published title: AI : Prompt vs Agent
+- URL: `https://www.lemon8-app.com/@sichol_korjitmate/7688066023974568456?region=th`
+- Published at: `2026-09-22T03:18:19+07:00`
+- Local package version: `lemon8-ai-signal-map-v4-freeze-2026-09-22`
+
+Verified on 2026-12-26 using the public Lemon8 post and its publication timestamp, converted to Bangkok time.
+The Prompt → Answer and Goal → Loop → Done diagrams and caption match this item. Publication predates the approval recorded on 2026-10-09. The exact uploaded revision is unconfirmed. Keep this adaptation archived.
+
+- Observation window: `pending`
 
 ## Performance
 
@@ -22,7 +28,7 @@ Status: `not-published`
 
 ## Card sequence observations
 
-Pending publication and a meaningful observation window.
+No sequence observations recorded.
 
 ## Qualitative audience feedback
 

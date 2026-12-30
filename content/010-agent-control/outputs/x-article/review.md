@@ -1,23 +1,28 @@
 # X Article Review and Learning
 
-Status: `ready-to-publish`
+Status: `published`
 
-This article is approved and not published. Do not infer a reusable lesson
-from an unpublished draft.
+Publication was confirmed on 2026-12-26 by matching the title and opening
+paragraph on the @vestearth Articles tab and the individual X post. The full
+body and images were not compared.
 
-## Draft / approval
+## Publication
 
-- Intended account: `@vestearth`
-- State: `ready-to-publish` (approved but not published)
+- Account: `@vestearth`
+- State: `published`
 - Title: `ให้คนยังคุม AI agent ได้ เริ่มจากดูว่า agent ประกอบด้วยอะไร`
-- published_at: `null`
-- X post URL: `null`
-- X Article URL: `null`
-- Package version: `x-article-010-draft-2026-12-22-hook-build-payoff`
+- Published at: `2026-12-24T22:09:05+07:00` (X displayed 22:09 Bangkok time, seconds from the post ID)
+- X post URL: `https://x.com/vestearth/status/2136116962480603502`
+- Separate X Article URL: unconfirmed
+- Package version: `x-article-010-2026-12-24`
+
+## Approval history
+
+- Draft version: `x-article-010-draft-2026-12-22-hook-build-payoff`
 - Account check on 2026-12-22 found this title not published on `@vestearth`
 - Approval: Sichol approved this draft on 2026-12-22 ("ผมอนุมัติบทความทั้งหมดไว้แล้ว", "ผมอนุมัติ และบทความที่ Draft ไว้ด้วย")
 - Revision: On 2026-12-22, the draft was replaced with the Hook, Build, Payoff revision. Sichol replied "โอเคครับ" at 13:39 UTC+7 when asked whether to replace the earlier draft in creator-blueprint with that revision.
-- Feed post: `feed-post.md` holds the draft feed post with a hook, a short summary, and the source. It is not published.
+- Feed post: `feed-post.md` holds the draft feed post with a hook, a short summary, and the source. A separate feed post was not verified.
 - Approval is not publication
 
 `cover.png` is recorded for the X Article top cover slot only. Inline images
@@ -48,11 +53,11 @@ remain not-recorded.
 
 | Metric | Result | Context |
 | --- | ---: | --- |
-| Views/reach | not-recorded | Article is not published |
-| Likes | not-recorded | Article is not published |
-| Reposts | not-recorded | Article is not published |
-| Replies | not-recorded | Article is not published |
-| Bookmarks | not-recorded | Article is not published |
+| Views/reach | not-recorded | No metrics recorded |
+| Likes | not-recorded | No metrics recorded |
+| Reposts | not-recorded | No metrics recorded |
+| Replies | not-recorded | No metrics recorded |
+| Bookmarks | not-recorded | No metrics recorded |
 
 ## Qualitative audience feedback
 
@@ -68,8 +73,7 @@ not-recorded
 
 ## What to change
 
-- Record verification, rights, disclosure, and the remaining publish checks before this X Article is published.
-- Record publication fields only after the article is actually published.
+- Keep missing pre-publication checks unrecorded unless supporting evidence becomes available.
 
 ## Next experiment
 
@@ -77,6 +81,6 @@ not-recorded
 
 ## Promotion decision
 
-- [x] Keep as content-specific observation. The article is not published.
+- [x] Keep as content-specific observation.
 - [ ] Candidate for `knowledge-base/creator/` after corroboration.
 - [ ] Repeated generic capability may justify an `ai-skill`.
