@@ -166,7 +166,7 @@ function article(r, draft = r.docs["article-draft.md"] || "Missing article-draft
     "</article>"
   );
 }
-const looks = { field: "Field Notes", pop: "Keycap Pop", graphite: "Graphite" };
+const looks = { field: "Original", pop: "Keycap Pop", graphite: "Graphite" };
 const proofs = new Map();
 function selected(r) {
   const choice = proofs.get(r.id);
@@ -175,10 +175,11 @@ function selected(r) {
 function selector(r) {
   if (!r.renderable || archive(r)) return "";
   const skin = selected(r);
-  return `<div class="looks" role="group" aria-label="Lemon8 card theme">${Object.entries(looks)
+  const skins = r.skins ?? Object.keys(looks);
+  return `<div class="looks" role="group" aria-label="Lemon8 card theme">${skins
     .map(
-      ([id, label], i) =>
-        `<button data-look="${id}" aria-pressed="${id === (skin || r.skin || "field")}" ${running ? "disabled" : ""}><b>${"ABC"[i]}</b>${label}</button>`,
+      (id, i) =>
+        `<button data-look="${id}" aria-pressed="${id === (skin || r.skin || "field")}" ${running ? "disabled" : ""}>${skins.length > 1 ? "<b>" + "ABC"[i] + "</b>" : ""}${looks[id]}</button>`,
     )
     .join("")}</div>
  <div class="proof-tools"><small aria-live="polite">${skin ? "Live preview" : r.session ? "Temporary render" : "Repository"} · ${looks[skin || r.skin || "field"]}</small>

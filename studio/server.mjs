@@ -1,4 +1,4 @@
-import { themes, prepare, preview } from "./card-themes.mjs";
+import { prepare, preview } from "./card-themes.mjs";
 import { activity } from "./activity.mjs";
 import { openDraft, payload, writeDraft } from "./drafts.mjs";
 import http from "node:http";
@@ -131,11 +131,12 @@ export function studio(root = home) {
         const proof = url.match(/^\/proof\/([a-z0-9-]+)\/([a-z]+)\/([a-f0-9]{64})\?card=([1-9]\d*)$/);
         if (proof) {
           const [, id, skin, version, number] = proof;
-          if (!idPattern.test(id) || !themes.includes(skin)) return reject();
+          if (!idPattern.test(id)) return reject();
           const snapshot = inspect(root, id, "lemon8", renders);
           const { row } = snapshot;
           if (
             !row.renderable ||
+            !row.skins.includes(skin) ||
             row.state === "archived" ||
             row.version !== version ||
             Number(number) > row.images.length
@@ -188,7 +189,7 @@ export function studio(root = home) {
         if (!row.validatable || row.state === "archived" || headers["if-match"] !== row.version)
           return send(409, { log: "Unavailable or changed. Refresh the board." });
         const skin = command === "render" ? (headers["x-card-theme"] ?? "field") : (row.skin ?? "field");
-        if (!themes.includes(skin) || (command !== "render" && headers["x-card-theme"] !== undefined))
+        if (!row.skins.includes(skin) || (command !== "render" && headers["x-card-theme"] !== undefined))
           return reject();
         if (command === "reset") {
           renders.delete(id);

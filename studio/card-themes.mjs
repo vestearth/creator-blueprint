@@ -1,3 +1,4 @@
+import { posix } from "node:path";
 import { readFileSync } from "node:fs";
 import { THEMES_DIR } from "../tools/lib/lemon8.mjs";
 
@@ -5,7 +6,6 @@ const local = (name) => readFileSync(new URL(name, import.meta.url), "utf8");
 const css = local("card-themes.css");
 const artwork = local("fit-art.js");
 const fitStyles = { pop: local("fit-pop.css"), graphite: local("fit-graphite.css") };
-export const themes = ["field", "pop", "graphite"];
 
 // Only modify the in-memory template used by the preview or the isolated npm job.
 export function prepare(snapshot, theme) {
@@ -44,12 +44,10 @@ export function preview(snapshot, theme, order, fonts) {
             )
           : [];
   }
-  const tokens = files.get(THEMES_DIR + "/switch-field-notes-v1/tokens.css");
-  if (tokens)
-    html = html.replace(
-      /<link rel="stylesheet" href="(?:\.\.\/switch-field-notes-v1\/)?tokens\.css">/,
-      () => "<style>" + tokens + "</style>",
-    );
+  html = html.replace(/<link rel="stylesheet" href="([^"]+\.css)">/g, (link, href) => {
+    const css = files.get(posix.join(THEMES_DIR, model.theme, href));
+    return css ? "<style>" + css + "</style>" : link;
+  });
   for (const [path, bytes] of fonts)
     html = html.replaceAll("../../../../../" + path, "data:font/woff2;base64," + bytes.toString("base64"));
   return Buffer.from(

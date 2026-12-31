@@ -1595,6 +1595,9 @@ nav .has-due::after {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
 }
+.looks button:only-child {
+  grid-column: 1 / -1;
+}
 .looks button {
   display: flex;
   flex-wrap: wrap;

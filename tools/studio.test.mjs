@@ -561,3 +561,49 @@ test("Card themes use versioned sandbox previews without changing the package", 
   fs.writeFileSync(pkg, fs.readFileSync(pkg, "utf8").replace("ready-to-publish", "archived"));
   assert.equal((await proof("pop", 1, row().version)).status, 403);
 });
+
+function previewModel(root, theme, template) {
+  const model = {
+    theme, series: "Test", series_label: "Test", profiles: ["Test"],
+    cards: [{
+      order: 1, template, eyebrow: "Test", title: "Test", lead: "Test", signal: "Test", footer: "Test",
+      labels: ["Test"], claim_refs: ["test"], asset_refs: ["test"],
+      viz_label: "Test", path_label: "Test", loop_label: "Test",
+    }],
+  };
+  fs.writeFileSync(path.join(root, out, "cards.json"), JSON.stringify(model));
+  const { row } = inspect(root, id, "lemon8");
+  assert.equal(row.renderable, true, row.issues.join(", "));
+  return row;
+}
+
+test("Live preview inlines the AI template's own stylesheet", async (t) => {
+  const root = fixture(t);
+  const { get } = await api(t, root);
+  const theme = "ai-signal-map-v1";
+  const row = previewModel(root, theme, "cover-loop");
+  const css = fs.readFileSync(path.join(root, "channels/tech/design/themes", theme, "tokens.css"), "utf8");
+  const response = await get(`/proof/${id}/field/${row.version}?card=1`);
+  assert.equal(response.status, 200);
+  const html = await response.text();
+  const embedded = css.replace(/\.\.\/\.\.\/\.\.\/\.\.\/\.\.\/(node_modules\/[^'"]+\.woff2)/g, (_, font) =>
+    "data:font/woff2;base64," + fs.readFileSync(path.join(repo, font)).toString("base64"),
+  );
+  assert.ok(html.includes("<style>" + embedded + "</style>"), "missing AI stylesheet or embedded fonts");
+  assert.doesNotMatch(html, /href="tokens\.css"/);
+});
+
+test("Live preview offers only original artwork on fixed-layout templates", async (t) => {
+  const root = fixture(t);
+  const { get, post } = await api(t, root);
+  for (const theme of ["connection-graphite-v1", "keycap-graphite-v1", "keycap-pop-v1", "sound-keycap-pop-v1"]) {
+    const row = previewModel(root, theme, "cover");
+    const proof = (skin) => get(`/proof/${id}/${skin}/${row.version}?card=1`);
+    assert.equal((await proof("field")).status, 200);
+    for (const skin of ["pop", "graphite"]) {
+      assert.equal((await proof(skin)).status, 403);
+      assert.equal((await post("render", row.version, { "x-card-theme": skin })).status, 403);
+    }
+    assert.deepEqual(row.skins, ["field"], theme);
+  }
+});

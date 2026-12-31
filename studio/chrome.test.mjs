@@ -292,6 +292,28 @@ test(
     await click("[data-command=reset]");
     await wait(() => evaluate('!document.body.innerText.includes("temporary render")'));
     const out = path.join(root, "content/006-keyboard-profile/outputs/lemon8");
+    const cardsFile = path.join(out, "cards.json");
+    const original = fs.readFileSync(cardsFile);
+    const illustrated = JSON.parse(original);
+    illustrated.theme = "keycap-pop-v1";
+    illustrated.series = "Test";
+    illustrated.cards = [{
+      order: 1, template: "cover", eyebrow: "Test", title: "Test", lead: "Test", signal: "Test",
+      footer: "Test", labels: ["Test"], claim_refs: ["test"], asset_refs: ["test"],
+    }];
+    fs.writeFileSync(cardsFile, JSON.stringify(illustrated));
+    await click("#refresh");
+    await wait(() => evaluate('document.body.innerText.includes("Invalid exports")'));
+    await click("nav [data-view=preview]");
+    assert.deepEqual(await evaluate('Array.from(document.querySelectorAll(".looks button"), b => b.textContent)'), ["Original"]);
+    await click("[data-look=field]");
+    await wait(() => evaluate('!!document.querySelector(".phone iframe")'));
+    await shot("illustrated");
+    await click("[data-look=off]");
+    await click("nav [data-view=review]");
+    fs.writeFileSync(cardsFile, original);
+    await click("#refresh");
+    await wait(() => evaluate('document.body.innerText.includes("Exports · Current")'));
     fs.appendFileSync(path.join(out, "cards.json"), " ");
     await click("#refresh");
     await wait(() => evaluate('document.body.innerText.includes("Stale exports")'));
