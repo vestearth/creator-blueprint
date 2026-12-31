@@ -369,6 +369,19 @@ test(
     await submitted();
     await visible(".Posted");
     assert.equal(await evaluate('document.querySelectorAll("[data-drag]").length'), 0);
+    // Plans use ISO timestamps, while reminders are calculated in milliseconds.
+    for (const [date, reminder] of [["2025-04-11", "Day 7"], ["2025-05-04", "Day 30"]]) {
+      for (const time of ["16:00", "09:00"]) {
+        await click("[data-act=plan]");
+        await fill("#activity [name=at]", date + "T" + time);
+        await click("#activity .primary");
+        await submitted();
+      }
+      assert.deepEqual(
+        await evaluate('Array.from(document.querySelectorAll(".entry .event"), el => el.textContent)'),
+        ["09:00 · Planned", "13:30 · " + reminder, "16:00 · Planned"],
+      );
+    }
     await click("nav [data-view=performance]");
     await visible(".growth");
     const due = () =>

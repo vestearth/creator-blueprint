@@ -4,7 +4,7 @@ const dateKey = (at) => stamp(at).slice(0, 10);
 const display = (at) => stamp(at).replace("T", " · ");
 const instant = (value) => new Date(value + ":00+07:00").toISOString();
 const titles = { history: "Publishing History", performance: "Performance", calendar: "Calendar" };
-const byDate = (a, b) => Date.parse(b.at) - Date.parse(a.at);
+const byDate = (a, b) => new Date(b.at).getTime() - new Date(a.at).getTime();
 const archived = (item) => item.state === "archived";
 const dueAt = (post, n) => Date.parse(post.at) + n * day;
 const pending = (post, n) => !post.samples.some((s) => Date.parse(s.at) >= dueAt(post, n));
