@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "name": "connection-graphite-v1",
+  "description": "Graphite · keyboard connectivity diagrams",
+  "template": "lemon8-cards.html",
+  "canvas": {
+    "width": 1080,
+    "height": 1440
+  },
+  "model_fields": [
+    "series"
+  ],
+  "card_fields": [
+    "order",
+    "template",
+    "eyebrow",
+    "title",
+    "lead",
+    "signal",
+    "footer",
+    "labels",
+    "claim_refs",
+    "asset_refs"
+  ],
+  "templates": {
+    "cover": [],
+    "bluetooth": [],
+    "receiver": [],
+    "cable": [],
+    "latency": [],
+    "desk": [],
+    "decision": []
+  }
+}

@@ -14,6 +14,8 @@ import {
 } from "../tools/lib/lemon8.mjs";
 
 export const idPattern = /^\d+-[a-z0-9]+(?:-[a-z0-9]+)*$/;
+// The alternate styles target .card or main, not the illustrated poster templates.
+const restylable = new Set(["tech-field-note-v0", "switch-field-notes-v1", "profile-field-notes-v1", "ai-signal-map-v1"]);
 const png = /^[a-zA-Z0-9][a-zA-Z0-9_-]*\.png$/;
 const core = ["brief.md", "core-script.md", "research.md", "verification.md"];
 const gates = "platforms/lemon8-publish-gates.json";
@@ -222,6 +224,7 @@ export function inspect(root, id, platform, renders = new Map()) {
       if (spec.template !== "lemon8-cards.html" || !take(dir + spec.template))
         throw Error("Invalid theme template");
       const theme = loadTheme(root, model.theme);
+      row.skins = restylable.has(model.theme) ? ["field", "pop", "graphite"] : ["field"];
       if (row.state === "draft" && Array.isArray(model.cards)) row.draftCards = model.cards;
       const errors = checkModel(model, theme);
       if (errors.length && row.state === "draft") {
@@ -256,6 +259,9 @@ export function inspect(root, id, platform, renders = new Map()) {
         for (const [name, bytes] of render.outputs) files.set(exp + name, bytes);
         result = render.result;
         row.session = true;
+        row.skin = render.skin;
+        if (row.skin && row.skin !== "field")
+          issues.push("Alternate artwork · review only. Original approval does not cover this theme.");
         row.version = createHash("sha256")
           .update(row.version)
           .update(files.get(exp + MANIFEST_NAME))

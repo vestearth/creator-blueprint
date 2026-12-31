@@ -22,7 +22,16 @@ const state = (r) =>
   "</span>";
 const image = (r, name, cls = "") =>
   name
-    ? '<img class="' + cls + '" alt="' + esc(name) + '" src="/image/' + key(r) + "/" + esc(name) + '">'
+    ? '<img class="' +
+      cls +
+      '" alt="' +
+      esc(name) +
+      '" src="/image/' +
+      key(r) +
+      "/" +
+      esc(name) +
+      (r.version ? "?v=" + r.version : "") +
+      '">'
     : '<span class="empty">No image</span>';
 let layout = "table";
 let items = [],
@@ -157,22 +166,44 @@ function article(r, draft = r.docs["article-draft.md"] || "Missing article-draft
     "</article>"
   );
 }
+const looks = { field: "Original", pop: "Keycap Pop", graphite: "Graphite" };
+const proofs = new Map();
+function selected(r) {
+  const choice = proofs.get(r.id);
+  return choice && choice.version === r.version ? choice.skin : null;
+}
+function selector(r) {
+  if (!r.renderable || archive(r)) return "";
+  const skin = selected(r);
+  const skins = r.skins ?? Object.keys(looks);
+  return `<div class="looks" role="group" aria-label="Lemon8 card theme">${skins
+    .map(
+      (id, i) =>
+        `<button data-look="${id}" aria-pressed="${id === (skin || r.skin || "field")}" ${running ? "disabled" : ""}>${skins.length > 1 ? "<b>" + "ABC"[i] + "</b>" : ""}${looks[id]}</button>`,
+    )
+    .join("")}</div>
+ <div class="proof-tools"><small aria-live="polite">${skin ? "Live preview" : r.session ? "Temporary render" : "Repository"} · ${looks[skin || r.skin || "field"]}</small>
+ ${skin ? `<button class="btn" data-look="off" ${running ? "disabled" : ""}>Back to PNGs</button>` : ""}
+ <button class="btn primary" data-command="render" ${running ? "disabled" : ""}>Render cards</button></div>`;
+}
 function carousel(r) {
+  const skin = selected(r);
   const n = r.images.length;
   if (!n && r.draftCards?.length)
     return "<small>Draft text · not rendered</small>" + r.draftCards.map(cardPreview).join("");
   if (!n) return "<p>No card previews available</p>";
   return (
     '<div class="viewer">' +
+    selector(r) +
     (r.exports !== "Current"
       ? '<div class="notice">' + esc(r.exports) + " exports · Check before use</div>"
-      : r.session
-        ? "<small>Temporary render</small>"
-        : "") +
+      : "") +
     '<div class="slide"><button data-step="-1" aria-label="Previous card">‹</button>' +
-    (r.images[index]
-      ? image(r, r.images[index], "phone")
-      : '<span class="phone empty">Missing card ' + (index + 1) + "</span>") +
+    (skin
+      ? `<div class="phone proof"><iframe title="${looks[skin]} · Card ${index + 1}" sandbox="allow-scripts" src="/proof/${r.id}/${skin}/${r.version}?card=${index + 1}"></iframe></div>`
+      : r.images[index]
+        ? image(r, r.images[index], "phone")
+        : '<span class="phone empty">Missing card ' + (index + 1) + "</span>") +
     '<button data-step="1" aria-label="Next card">›</button></div><small>Card ' +
     (index + 1) +
     " / " +
@@ -188,7 +219,7 @@ function carousel(r) {
           '" data-card="' +
           i +
           '">' +
-          (name ? image(r, name) : "—") +
+          (skin ? i + 1 : name ? image(r, name) : "—") +
           "</button>",
       )
       .join("") +
@@ -209,10 +240,13 @@ function actions(r) {
     text +
     "</button>";
   return (
+    (selected(r)
+      ? "<p>Preview only · " + looks[selected(r)] + ". Render to validate this artwork or return to PNGs.</p>"
+      : "") +
     '<div class="actions">' +
-    button("render", "Render cards", r.renderable) +
-    button("validate", "Validate", r.validatable) +
-    button("export", "Export ZIP", r.canExport) +
+    button("render", "Render · " + looks[selected(r) || r.skin || "field"], r.renderable) +
+    button("validate", "Validate", r.validatable && !selected(r)) +
+    button("export", "Export ZIP", r.canExport && !selected(r)) +
     (r.session ? button("reset", "Use original", true) : "") +
     "</div><p>Render creates a temporary copy. Export runs validation again and requires a ready-to-publish record with all checks passed. Review any new render before use.</p>"
   );
@@ -262,7 +296,7 @@ function detail(r) {
     (r.platform === "lemon8"
       ? "<br>Exports · " +
         esc(r.exports || "Unavailable") +
-        (r.session ? " (temporary render)" : " (repository)")
+        (r.session ? " (temporary render · " + looks[r.skin] + ")" : " (repository)")
       : "") +
     "</p>" +
     (issues.length ? '<div class="notice">' + issues.map(esc).join("<br>") + "</div>" : "");
@@ -310,7 +344,7 @@ function detail(r) {
     '<div class="split"><section class="sheet pad">' +
     (preview
       ? r.platform === "lemon8"
-        ? carousel(r)
+        ? carousel(r) + log
         : r.platform === "core"
           ? documentPanel("Core script", r.docs["core-script.md"])
           : article(r)
@@ -378,8 +412,13 @@ async function command(name) {
   try {
     const res = await fetch("/api/" + name + "/" + r.id, {
       method: "POST",
-      headers: { "X-Studio": "1", "If-Match": r.version },
+      headers: {
+        "X-Studio": "1",
+        "If-Match": r.version,
+        ...(name === "render" ? { "X-Card-Theme": selected(r) || r.skin || "field" } : {}),
+      },
     });
+    if (res.ok && ["render", "reset"].includes(name)) proofs.delete(r.id);
     if (name === "export" && res.ok) {
       const a = document.createElement("a");
       a.href = URL.createObjectURL(await res.blob());
@@ -444,6 +483,16 @@ document.addEventListener("click", (e) => {
     if (item?.state === "draft" && item.platform !== "core")
       edit(item, item.platform === "lemon8" ? "cards.json" : "article-draft.md");
     else go("review", d.review);
+  }
+  if (d.look) {
+    const r = items.find((x) => key(x) === current);
+    if (d.look === "off") proofs.delete(r.id);
+    else proofs.set(r.id, { skin: d.look, version: r.version });
+    result = null;
+    draw();
+    $(d.look === "off" ? ".looks [aria-pressed=true]" : "[data-look=" + d.look + "]").focus({
+      preventScroll: true,
+    });
   }
   if (d.step) card(index + Number(d.step));
   if (d.card) card(Number(d.card));

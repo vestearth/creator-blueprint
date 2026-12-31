@@ -252,6 +252,27 @@ test(
     await click('[data-step="1"]');
     assert.match(await evaluate('document.querySelector(".phone").alt'), /02.png/);
     await shot("cards-phone");
+    for (const skin of ["field", "pop", "graphite"]) {
+      await click("[data-look=" + skin + "]");
+      assert.ok((await evaluate('document.querySelector(".phone iframe").src')).includes("/" + skin + "/"));
+      assert.match(await evaluate('document.querySelector(".phone iframe").src'), /card=2$/);
+      assert.ok(await evaluate("document.documentElement.scrollWidth <= innerWidth"));
+    }
+    await shot("graphite-phone");
+    await click("[data-command=render]");
+    await wait(() => evaluate('!!document.querySelector(".log")'), 1200);
+    assert.match(
+      await evaluate('document.querySelector(".proof-tools").innerText'),
+      /Temporary render · Graphite/,
+    );
+    await click("nav [data-view=review]");
+    assert.equal(await evaluate('document.querySelector("[data-command=export]").disabled'), true);
+    await click("[data-command=validate]");
+    await wait(() => evaluate('!!document.querySelector(".log")'), 1200);
+    assert.match(await evaluate('document.querySelector("[role=status]").innerText'), /completed · exit 0/);
+    await click("[data-command=reset]");
+    await wait(() => evaluate('!document.body.innerText.includes("temporary render")'));
+    await click("nav [data-view=preview]");
     await size(1280, 960);
     await shot("cards");
     await click("nav [data-view=review]");
@@ -271,6 +292,28 @@ test(
     await click("[data-command=reset]");
     await wait(() => evaluate('!document.body.innerText.includes("temporary render")'));
     const out = path.join(root, "content/006-keyboard-profile/outputs/lemon8");
+    const cardsFile = path.join(out, "cards.json");
+    const original = fs.readFileSync(cardsFile);
+    const illustrated = JSON.parse(original);
+    illustrated.theme = "keycap-pop-v1";
+    illustrated.series = "Test";
+    illustrated.cards = [{
+      order: 1, template: "cover", eyebrow: "Test", title: "Test", lead: "Test", signal: "Test",
+      footer: "Test", labels: ["Test"], claim_refs: ["test"], asset_refs: ["test"],
+    }];
+    fs.writeFileSync(cardsFile, JSON.stringify(illustrated));
+    await click("#refresh");
+    await wait(() => evaluate('document.body.innerText.includes("Invalid exports")'));
+    await click("nav [data-view=preview]");
+    assert.deepEqual(await evaluate('Array.from(document.querySelectorAll(".looks button"), b => b.textContent)'), ["Original"]);
+    await click("[data-look=field]");
+    await wait(() => evaluate('!!document.querySelector(".phone iframe")'));
+    await shot("illustrated");
+    await click("[data-look=off]");
+    await click("nav [data-view=review]");
+    fs.writeFileSync(cardsFile, original);
+    await click("#refresh");
+    await wait(() => evaluate('document.body.innerText.includes("Exports · Current")'));
     fs.appendFileSync(path.join(out, "cards.json"), " ");
     await click("#refresh");
     await wait(() => evaluate('document.body.innerText.includes("Stale exports")'));

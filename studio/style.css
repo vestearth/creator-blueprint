@@ -1588,3 +1588,86 @@ nav .has-due::after {
 .counts input {
   min-width: 0;
 }
+
+/* Lemon8 artwork controls are independent of the Studio glass theme. */
+.looks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.looks button:only-child {
+  grid-column: 1 / -1;
+}
+.looks button {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 10px 4px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.looks b {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 34px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #f4f1e8 78%, #2457ff 78%);
+  color: #111827;
+}
+[data-look="pop"] b {
+  background: linear-gradient(135deg, #ff654e 72%, #ffdf55 72%);
+  color: #241318;
+}
+[data-look="graphite"] b {
+  background: linear-gradient(135deg, #292d31 72%, #d3ff50 72%);
+  color: white;
+}
+.looks [aria-pressed="true"] {
+  box-shadow: inset 0 0 0 2px var(--ink);
+  background: var(--panel);
+}
+.proof-tools {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 14px 0;
+}
+.proof-tools small {
+  margin-right: auto;
+}
+.proof {
+  overflow: hidden;
+  position: relative;
+  background: #242426;
+}
+.proof iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+  pointer-events: none;
+}
+.proof ~ button {
+  flex-shrink: 0;
+}
+.viewer:has(.proof) .strip button {
+  min-width: 32px;
+  min-height: 36px;
+}
+@media (max-width: 680px) {
+  .looks button {
+    flex-direction: column;
+    font-size: 12px;
+  }
+  .proof-tools small {
+    width: 100%;
+  }
+}

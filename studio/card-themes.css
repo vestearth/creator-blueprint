@@ -1,0 +1,82 @@
+[data-skin="pop"] {
+  --surface: radial-gradient(#481b192b 2px, transparent 2.5px) 0 0/19px 19px, #ff654e;
+  --text: #241318;
+  --highlight: #241318;
+  --bar: #ffdf55;
+  --sheet: #fff6dc;
+  --shadow: 12px 14px #241318;
+}
+[data-skin="graphite"] {
+  --surface: radial-gradient(ellipse at 60% 40%, #414449, #1a1c20 60%, #0e1012);
+  --text: #f3f5f6;
+  --highlight: #d3ff50;
+  --bar: #d3ff50;
+  --sheet: #eff1f3;
+  --shadow: 0 24px 40px #0006;
+}
+body[data-skin] :is(.card, main:not(#app)) {
+  background: var(--surface);
+  color: var(--text);
+}
+body[data-skin] .card:before {
+  display: none;
+}
+body[data-skin] :is(.card, main:not(#app)) > :is(.title, .lead, .note, .footer, footer, p:not(.signal), h1) {
+  color: var(--text);
+  border-color: currentColor;
+}
+body[data-skin] :is(.eyebrow, .num, .count, main:not(#app) > header) {
+  color: var(--highlight);
+  background: none;
+}
+body[data-skin] :is(.card > .signal, main:not(#app) > aside, .choice span:last-child) {
+  background: var(--bar);
+  color: #17191c;
+}
+body[data-skin] :is(.panel, table, main:not(#app) > article) {
+  background: var(--sheet);
+  color: #17191c;
+  box-shadow: var(--shadow);
+}
+body[data-skin] main:not(#app) > article {
+  border-radius: 22px;
+  padding: 0 18px;
+  margin: 20px 0;
+}
+body[data-skin] .choice span {
+  border-color: var(--highlight);
+}
+body[data-skin="graphite"] .signal {
+  transform: none;
+  border-radius: 6px;
+}
+body[data-skin="pop"] .panel {
+  border: 5px solid #241318;
+}
+body[data-skin] .card .footer {
+  color: var(--text);
+}
+
+/* Keep the original diagrams legible on both backgrounds. */
+body[data-skin] main.cover:not(#app) > article {
+  background: #222f46;
+}
+body[data-skin]
+  .card:has(.top)
+  :is(
+    .item,
+    .anatomy-track,
+    .switch-hero,
+    .color-example,
+    .alternate,
+    .dimension,
+    .system-tag,
+    .choice,
+    .recap-step,
+    .comparison-table
+  ) {
+  color: #17191c;
+}
+body[data-skin] .card :is(.comparison-note, .cover-art-note) {
+  color: var(--text);
+}

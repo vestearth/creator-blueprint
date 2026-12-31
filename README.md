@@ -154,7 +154,13 @@ AI-generated Studio background served locally. It never enters content exports.
   excludes Claim/source notes. Check these sections before manual posting.
   Copying a draft never counts as review or authorization to publish.
 - **Preview Studio** shows ordered Lemon8 PNGs with manifest checks. Use the
-  arrow keys or thumbnails to change cards. X Article preview handles headings,
+  arrow keys or thumbnails to change cards. Choose Original for a live
+  preview of the package artwork. Templates that support alternate styles
+  also offer B Keycap Pop and C Graphite. Use Back to
+  PNGs to cancel or Render cards to generate a temporary set. B and C are
+  review-only and cannot inherit approval or be exported as a publication ZIP.
+  The choice is scoped to this item and tab until render or reload.
+  X Article preview handles headings,
   basic emphasis, inline code and the repository's Thai image markers. Links
   and raw HTML stay inert. Expand the original Markdown for other syntax.
 - **Review & Export** shows recorded checks, source files and usage notes.
