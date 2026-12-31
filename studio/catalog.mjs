@@ -256,6 +256,9 @@ export function inspect(root, id, platform, renders = new Map()) {
         for (const [name, bytes] of render.outputs) files.set(exp + name, bytes);
         result = render.result;
         row.session = true;
+        row.skin = render.skin;
+        if (row.skin && row.skin !== "field")
+          issues.push("Alternate artwork · review only. Original approval does not cover this theme.");
         row.version = createHash("sha256")
           .update(row.version)
           .update(files.get(exp + MANIFEST_NAME))

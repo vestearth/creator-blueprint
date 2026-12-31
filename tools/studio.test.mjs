@@ -531,3 +531,33 @@ test("a later YAML publication matching Studio history keeps the same post and i
   assert.equal(book.posts.length, 1);
   assert.equal(book.posts[0].samples[0].values.Views, 4);
 });
+
+test("Card themes use versioned sandbox previews without changing the package", async (t) => {
+  const root = fixture(t);
+  const { get, post } = await api(t, root);
+  const row = () => inspect(root, id, "lemon8").row;
+  const { version } = row();
+  const proof = (theme, n = 1, v = version) => get("/proof/" + id + "/" + theme + "/" + v + "?card=" + n);
+  for (const skin of ["field", "pop", "graphite"]) {
+    const res = await proof(skin, 2);
+    assert.equal(res.status, 200);
+    assert.match(res.headers.get("content-security-policy"), /sandbox allow-scripts; default-src 'none'/);
+    const page = await res.text();
+    assert.match(page, /data:font\/woff2;base64/);
+    assert.ok(!page.includes("__CARD_DATA__"));
+    assert.equal(page.includes('dataset.skin="' + skin + '"'), skin !== "field");
+  }
+  assert.equal(row().version, version);
+  for (const response of [
+    await proof("blue"),
+    await proof("pop", 999),
+    await proof("graphite", 1, "0".repeat(64)),
+    await proof("..%2Ffield"),
+    await post("render", version, { "x-card-theme": "../bad" }),
+    await post("export", version, { "x-card-theme": "pop" }),
+  ])
+    assert.ok([403, 404].includes(response.status));
+  const pkg = path.join(root, out, "package.yaml");
+  fs.writeFileSync(pkg, fs.readFileSync(pkg, "utf8").replace("ready-to-publish", "archived"));
+  assert.equal((await proof("pop", 1, row().version)).status, 403);
+});

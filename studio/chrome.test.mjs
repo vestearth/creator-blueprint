@@ -252,6 +252,27 @@ test(
     await click('[data-step="1"]');
     assert.match(await evaluate('document.querySelector(".phone").alt'), /02.png/);
     await shot("cards-phone");
+    for (const skin of ["field", "pop", "graphite"]) {
+      await click("[data-look=" + skin + "]");
+      assert.ok((await evaluate('document.querySelector(".phone iframe").src')).includes("/" + skin + "/"));
+      assert.match(await evaluate('document.querySelector(".phone iframe").src'), /card=2$/);
+      assert.ok(await evaluate("document.documentElement.scrollWidth <= innerWidth"));
+    }
+    await shot("graphite-phone");
+    await click("[data-command=render]");
+    await wait(() => evaluate('!!document.querySelector(".log")'), 1200);
+    assert.match(
+      await evaluate('document.querySelector(".proof-tools").innerText'),
+      /Temporary render · Graphite/,
+    );
+    await click("nav [data-view=review]");
+    assert.equal(await evaluate('document.querySelector("[data-command=export]").disabled'), true);
+    await click("[data-command=validate]");
+    await wait(() => evaluate('!!document.querySelector(".log")'), 1200);
+    assert.match(await evaluate('document.querySelector("[role=status]").innerText'), /completed · exit 0/);
+    await click("[data-command=reset]");
+    await wait(() => evaluate('!document.body.innerText.includes("temporary render")'));
+    await click("nav [data-view=preview]");
     await size(1280, 960);
     await shot("cards");
     await click("nav [data-view=review]");

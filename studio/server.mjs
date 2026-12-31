@@ -1,3 +1,4 @@
+import { themes, prepare, preview } from "./card-themes.mjs";
 import { activity } from "./activity.mjs";
 import { openDraft, payload, writeDraft } from "./drafts.mjs";
 import http from "node:http";
@@ -29,7 +30,8 @@ for (const [family, subset, weights] of [
       weight +
       "-normal.woff2";
 }
-async function action(snapshot, command, renders) {
+async function action(snapshot, command, renders, skin) {
+  if (skin !== "field") prepare(snapshot, skin);
   const { row, files, exp, out } = snapshot;
   const { id, version } = row;
   const cwd = fs.mkdtempSync(path.join(os.tmpdir(), "creator-studio-"));
@@ -69,7 +71,7 @@ async function action(snapshot, command, renders) {
       }
       if (!outputs.has(MANIFEST_NAME) || !result.errors.every((e) => !e.includes("rendered asset missing")))
         throw Error("Incomplete render");
-      renders.set(id, { version, outputs, result });
+      renders.set(id, { version, outputs, result, skin });
     }
     if (command === "export") {
       const names = [
@@ -126,13 +128,40 @@ export function studio(root = home) {
         if (Object.hasOwn(fonts, page)) return send(200, read(home, fonts[page]), "font/woff2");
         if (url === "/api/activity") return send(200, activity(root));
         if (url === "/api/items") return send(200, catalog(root, renders));
+        const proof = url.match(/^\/proof\/([a-z0-9-]+)\/([a-z]+)\/([a-f0-9]{64})\?card=([1-9]\d*)$/);
+        if (proof) {
+          const [, id, skin, version, number] = proof;
+          if (!idPattern.test(id) || !themes.includes(skin)) return reject();
+          const snapshot = inspect(root, id, "lemon8", renders);
+          const { row } = snapshot;
+          if (
+            !row.renderable ||
+            row.state === "archived" ||
+            row.version !== version ||
+            Number(number) > row.images.length
+          )
+            return reject();
+          const page = preview(
+            snapshot,
+            skin,
+            Number(number),
+            Object.values(fonts).map((file) => [file, read(home, file)]),
+          );
+          res.setHeader(
+            "Content-Security-Policy",
+            "sandbox allow-scripts; default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:; frame-ancestors 'self'; base-uri 'none'; form-action 'none'",
+          );
+          return send(200, page, "text/html; charset=utf-8");
+        }
         const draft = url.match(/^\/api\/draft\/([a-z0-9-]+)\/(x-article|lemon8)$/);
         if (draft) return send(200, openDraft(root, draft[1], draft[2]));
-        const match = url.match(/^\/image\/([\da-z-]+)\/(lemon8|x-article)\/([\w-]+\.png)$/);
+        const match = url.match(
+          /^\/image\/([\da-z-]+)\/(lemon8|x-article)\/([\w-]+\.png)(?:\?v=([a-f0-9]{64}))?$/,
+        );
         if (match && idPattern.test(match[1])) {
           const [, id, platform, name] = match;
           const { row, files, out, exp } = inspect(root, id, platform, renders);
-          if (row.images.includes(name))
+          if ((!match[4] || match[4] === row.version) && row.images.includes(name))
             return send(200, files.get((platform === "lemon8" ? exp : out) + name), "image/png");
         }
       }
@@ -158,6 +187,9 @@ export function studio(root = home) {
         const { row } = snapshot;
         if (!row.validatable || row.state === "archived" || headers["if-match"] !== row.version)
           return send(409, { log: "Unavailable or changed. Refresh the board." });
+        const skin = command === "render" ? (headers["x-card-theme"] ?? "field") : (row.skin ?? "field");
+        if (!themes.includes(skin) || (command !== "render" && headers["x-card-theme"] !== undefined))
+          return reject();
         if (command === "reset") {
           renders.delete(id);
           return send(200, { log: "Showing repository files" });
@@ -167,7 +199,7 @@ export function studio(root = home) {
         busy = true;
         try {
           const source = command === "render" && row.session ? inspect(root, id, "lemon8") : snapshot;
-          const result = await action(source, command, renders);
+          const result = await action(source, command, renders, skin);
           if (command === "export") {
             res.setHeader("Content-Disposition", 'attachment; filename="' + id + '.zip"');
             return send(200, result, "application/zip");
