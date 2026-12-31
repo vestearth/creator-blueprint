@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:thai;src:url(../../../../../node_modules/@fontsource/noto-sans-thai/files/noto-sans-thai-thai-700-normal.woff2);font-weight:700}
+@font-face{font-family:mono;src:url(../../../../../node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-700-normal.woff2);font-weight:700}
+*{box-sizing:border-box}body{margin:0;color:#251519;font:700 42px/1.34 thai,Arial}
+#poster{position:relative;width:1080px;height:1440px;overflow:hidden;background:#ff654e;padding:74px}
+header,footer{display:flex;justify-content:space-between;align-items:center}
+header{font:700 29px mono;letter-spacing:1px;border-bottom:5px solid;padding-bottom:19px}
+header b{font:900 34px Arial;letter-spacing:-1px}
+h1{margin:43px 0 12px;font-size:77px;letter-spacing:-2px;line-height:1.18}
+p{font-size:39px;margin:20px 0 0}
+#art{position:absolute;left:74px;top:475px;width:932px;height:625px;overflow:visible}
+#dots{position:absolute;width:1400px;left:-150px;top:422px;height:720px;background:radial-gradient(#46151561 2.6px, transparent 3px) 0 0/16px 16px;transform:rotate(-9deg);mask-image:linear-gradient(transparent,black 34%,black 68%,transparent);pointer-events:none}
+aside{position:absolute;left:74px;bottom:168px;font-size:40px;background:#ffdf49;box-shadow:6px 7px #251519;border:4px solid;padding:12px 24px;transform:rotate(-1.2deg);line-height:1.3}
+footer{position:absolute;left:74px;right:74px;bottom:73px;font-size:29px;border-top:3px solid;padding-top:19px}
+footer i{height:20px;width:88px;background:repeating-linear-gradient(115deg,#251519 0 6px,transparent 6px 12px)}
+.cover h1{font-size:108px;letter-spacing:-5px;margin:38px 0 0}
+.cover p{font-size:77px;line-height:1.2;margin:0;letter-spacing:-2px}
+.cover #art{top:439px}
+.cover aside{font-size:46px}
+:is(.bass,.flow,.snap) h1{font:1000 165px/.95 Arial;letter-spacing:-10px;color:#fff3d7;text-shadow:0 8px #29171a;margin:46px 0 21px -5px}
+:is(.bass,.flow,.snap) p{font-size:58px;letter-spacing:-1px;margin:0}
+:is(.bass,.flow,.snap) #art{top:450px}
+.flow h1{color:#9ff1e6}.bass h1{color:#ffe570}
+#poster :is(h1,p){position:relative}
+</style></head>
+<body><div id="poster"><div id="dots"></div><header><b></b><span></span><span></span></header>
+<h1></h1><p></p><svg xmlns="http://www.w3.org/2000/svg" id="art" viewBox="0 0 932 625"><defs>
+<pattern id="speck" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="2" fill="#251519" opacity=".23"/></pattern>
+</defs><g id="draw" stroke-linejoin="round" stroke-linecap="round"></g></svg>
+<aside></aside><footer><span></span><i></i></footer></div>
+<script type="application/json" id="data">__CARD_DATA__</script>
+<script>
+const m=JSON.parse(document.querySelector("#data").textContent);
+const c=m.cards[Number(new URLSearchParams(location.search).get("card")||1)-1];
+const q=s=>document.querySelector(s), L=c.labels;
+q("#poster").className=c.template;
+q("header b").textContent=m.series+" ✳";
+q("header span").textContent=c.eyebrow;
+q("header span:last-child").textContent=String(c.order).padStart(2,"0")+" / "+String(m.cards.length).padStart(2,"0");
+q("h1").style.whiteSpace="pre-line";
+q("h1").textContent=c.title;
+q("p").textContent=c.lead;
+q("aside").style.whiteSpace="pre-line";
+q("aside").textContent=c.signal;
+q("footer span").textContent=c.footer;
+const ink="#251519",milk="#fff4d8",y="#ffdf49",amber="#eaa02e",aqua="#83e4d9",red="#ff654e";
+const esc=t=>String(t).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;");
+const path=(d,fill="none",w=6,stroke=ink)=>`<path d="${d}" fill="${fill}" stroke="${stroke}" stroke-width="${w}"/>`;
+const rect=(x,y,w,h,r,fill=milk,sw=5)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${ink}" stroke-width="${sw}"/>`;
+const circle=(x,y,r,fill,sw=5)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="${ink}" stroke-width="${sw}"/>`;
+const text=(x,y,t,size=40,color=ink,align="start")=>`<text x="${x}" y="${y}" text-anchor="${align}" font-size="${size}" fill="${color}">${esc(t)}</text>`;
+const group=(x,y,scale,rot,inner)=>`<g transform="translate(${x} ${y}) rotate(${rot}) scale(${scale})">${inner}</g>`;
+const card=(x,y,w,h,bg=milk)=>rect(x+9,y+12,w,h,25,ink)+rect(x,y,w,h,25,bg);
+const arrow=(x,y,r,s=1)=>group(x,y,s,r,path("M-60 -14 H3 V-43 L62 0 3 43 V14 H-60Z",milk,6));
+const spark=(x,y,s)=>group(x,y,s,0,path("M0 -44 Q2 -3 36 0 Q2 3 0 44 Q-2 3 -36 0 Q-2 -3 0 -44Z",milk,4));
+const colors=[y,aqua,milk], shadows=[amber,"#3b9999","#d2a688"];
+const mid=(x,y,t,size=40,color=ink)=>text(x,y,t,size,color,"middle");
+function key(x,top,w,h,i,rot,label,size){
+ const l=-w/2,t=-h/2,bg=colors[i];
+ return group(x,top,1,rot,
+ rect(l+7,t+24,w,h,36,ink)+rect(l,t+11,w,h,36,shadows[i],7)+rect(l,t-10,w,h-10,36,bg,7)+
+ path("M"+(l+20)+" "+(t+44)+" q0 -32 32 -32 h"+(w*.52),"none",6,"#ffffffab")+
+ mid(0,size*.28-10,label,size));
+}
+function glyph(i,x,y0,s){
+ let a="";
+ if(i===0){
+  for(const r of [58,96,134]) a+=path("M-"+r+" 0 Q0 "+(r*.97)+" "+r+" 0","none",16,ink).replace(' d=', ' transform="translate(0 '+(r-110)+')" d=');
+ }else if(i===1){
+  for(const offset of [-35,0,35])a+=group(0,offset,1,0,path("M-139 0 Q-72 -73 0 0 T139 0","none",16));
+ }else{
+  a=path("M-143 42 L-85 -32 -47 32 10 -61 47 20 114 -38 144 24","none",18);
+ }
+ return group(x,y0,s,0,a);
+}
+function burst(x,top,s,fill){
+ const pts=Array.from({length:32},(_,i)=>{const angle=i*Math.PI/16,r=i%2?127:172;return (i?"L":"M")+Math.cos(angle)*r+" "+Math.sin(angle)*r}).join(" ");
+ return group(x,top,s,-5,path(pts+"Z",fill,7));
+}
+function waves(x,top,rot){
+ return group(x,top,1,rot,path("M0 -42 Q44 0 0 42 M23 -70 Q97 0 23 70 M47 -94 Q148 0 47 94","none",13));
+}
+function headphones(){
+ return path("M-176 35 V-18 A176 176 0 0 1 176 -18 V35","none",51,ink)+
+ path("M-176 35 V-18 A176 176 0 0 1 176 -18 V35","none",35,milk)+
+ rect(-213,-46,76,153,27,ink)+rect(137,-46,76,153,27,ink)+
+ rect(-235,-36,63,125,22,y)+rect(172,-36,63,125,22,y);
+}
+function icon(i){
+ if(i===0){
+ let keys="";
+ for(let j=0;j<4;j++)keys+=rect(-74+38*j,-25,31,29,6,j===2?y:milk,4);
+ return rect(-95,-47,190,111,14,ink)+rect(-95,-54,190,110,14,aqua)+keys+rect(-56,15,112,24,5,milk,4);
+ }
+ if(i===1)return rect(-81,-4,162,32,6,y)+path("M-62 30 V69 M62 30 V69 M-33 -6 V-32 M33 -6 V-32","none",10)+rect(-62,-58,124,35,8,aqua);
+ return rect(-33,-66,66,94,33,y)+path("M-52 -17 V-5 A52 52 0 0 0 52 -5 V-17 M0 47 V68 M-36 69 H36 M-12 -42 H12 M-12 -25 H12 M-12 -8 H12","none",7);
+}
+let a="";
+switch(c.template){
+case "cover":
+ for(let i=0;i<3;i++){
+  const yy=113+i*202;
+  a+=group(466,yy,1,[-5,3,-4][i],key(0,0,798,160,i,0,"",1)+text(-348,23,L[i],91)+glyph(i,236,-16,.74));
+ }
+ a+=spark(43,64,.84)+spark(875,504,1.18)+spark(892,422,.48);break;
+case "bass":case "flow":case "snap":{
+ const i=["bass","flow","snap"].indexOf(c.template);
+ if(i===0)a+=waves(173,208,180)+waves(757,208,0)+path("M261 353 Q471 425 678 353 M316 393 Q471 446 618 393","none",12);
+ if(i===1)a+=group(470,192,2.96,0,path("M-141 0 C-90 -119 -49 128 8 1 S121 -61 140 29","none",38,ink)+path("M-141 0 C-90 -119 -49 128 8 1 S121 -61 140 29","none",33,aqua)+path("M-141 0 C-90 -119 -49 128 8 1 S121 -61 140 29","none",9,milk));
+ if(i===2)a+=group(467,208,1,0,'<g transform="scale(2.42 1.19)">'+burst(0,0,1,y)+'</g>');
+ a+=key(465,191,475,240,i,[-6,5,-7][i],L[0],i===0?120:100);
+ a+=spark(223,52,.81)+spark(721,329,.91)+spark(781,289,.48);
+ a+=card(9,449,897,171,colors[i])+text(48,515,L[1],39)+text(48,581,L[2],43);
+ break;
+}
+case "blend":
+ for(let i=0;i<2;i++){
+ const x=8+486*i;
+ a+=card(x,32,417,510,colors[i])+rect(x+90,65,237,66,30,ink)+mid(x+208,111,L[4*i],36,milk)+mid(x+208,211,L[4*i+1],39)+glyph(i,x+209,303,.86)+mid(x+208,433,L[4*i+2],42)+mid(x+208,505,L[4*i+3],53);
+ }
+ a+=circle(461,298,51,ink)+mid(461,320,"+",70,milk);break;
+case "setup":
+ for(let i=0;i<3;i++){
+ const yy=9+i*201;
+ a+=card(8,yy,905,170)+group(149,yy+85,.88,-6,icon(i))+text(282,yy+71,L[i*2],46)+text(282,yy+131,L[i*2+1],35);
+ }break;
+case "quiz":
+ for(let i=0;i<3;i++){
+ const yy=73+i*150;
+ a+=key(462,yy,879,115,i,0,"",1)+glyph(i,151,yy-11,.5)+text(272,yy+8,L[2*i],46)+text(851,yy+8,L[2*i+1],48,ink,"end");
+ }
+ a+=rect(20,480,887,129,22,ink)+group(135,552,.32,0,headphones())+text(245,534,L[6],36,milk)+text(245,584,L[7],36,y);break;
+}
+q("#draw").innerHTML=a;
+</script></body></html>

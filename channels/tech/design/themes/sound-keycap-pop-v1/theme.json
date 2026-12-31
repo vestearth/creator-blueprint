@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "name": "sound-keycap-pop-v1",
+  "description": "Keycap Pop · illustrated keyboard sound guide",
+  "template": "lemon8-cards.html",
+  "canvas": {
+    "width": 1080,
+    "height": 1440
+  },
+  "model_fields": [
+    "series"
+  ],
+  "card_fields": [
+    "order",
+    "template",
+    "eyebrow",
+    "title",
+    "lead",
+    "signal",
+    "footer",
+    "labels",
+    "claim_refs",
+    "asset_refs"
+  ],
+  "templates": {
+    "cover": [],
+    "bass": [],
+    "flow": [],
+    "snap": [],
+    "blend": [],
+    "setup": [],
+    "quiz": []
+  }
+}
